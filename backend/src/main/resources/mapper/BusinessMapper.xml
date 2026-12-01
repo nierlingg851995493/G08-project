@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="edu.campus.shuxun.mapper.BusinessMapper">
+ <sql id="bookFilters"><where>
+  <if test="!includeDisabled">b.enabled=1</if>
+  <if test="q!=null and q!=''">AND (b.title LIKE CONCAT('%',#{q},'%') OR b.author LIKE CONCAT('%',#{q},'%') OR b.isbn=#{q})</if>
+  <if test="categoryId!=null">AND b.category_id=#{categoryId}</if>
+  <if test="kind!=null and kind!=''">AND b.kind=#{kind}</if>
+  <if test="courseId!=null">AND EXISTS(SELECT 1 FROM course_book cb WHERE cb.book_id=b.id AND cb.course_id=#{courseId})</if>
+ </where></sql>
+ <sql id="bookColumns">b.*,cat.name AS category_name,COALESCE(c.total_copies,0) AS total_copies,COALESCE(c.available_copies,0) AS available_copies</sql>
+ <sql id="bookJoins">FROM book b JOIN book_category cat ON cat.id=b.category_id LEFT JOIN (SELECT book_id,COUNT(*) AS total_copies,SUM(status='AVAILABLE') AS available_copies FROM book_copy GROUP BY book_id)c ON c.book_id=b.id</sql>
+ <select id="books" resultType="edu.campus.shuxun.vo.Views$BookView">SELECT <include refid="bookColumns"/><include refid="bookJoins"/><include refid="bookFilters"/> ORDER BY b.id DESC LIMIT #{size} OFFSET #{offset}</select>
+ <select id="bookCount" resultType="long">SELECT COUNT(*) FROM book b <include refid="bookFilters"/></select>
+ <select id="book" resultType="edu.campus.shuxun.vo.Views$BookView">SELECT <include refid="bookColumns"/><include refid="bookJoins"/> WHERE b.id=#{id}</select>
+ <sql id="reservationJoins">FROM reservation r JOIN sys_user u ON u.id=r.user_id JOIN book b ON b.id=r.book_id LEFT JOIN book_copy c ON c.id=r.copy_id LEFT JOIN borrow_record br ON br.reservation_id=r.id</sql>
+ <sql id="reservationFilters"><where>
+  <if test="owner!=null">r.user_id=#{owner}</if>
+  <if test="status!=null and status!=''">AND r.status=#{status}</if>
+  <if test="q!=null and q!=''">AND (b.title LIKE CONCAT('%',#{q},'%') OR u.display_name LIKE CONCAT('%',#{q},'%'))</if>
+  <if test="overdue!=null and overdue">AND r.status='BORROWED' AND br.returned_at IS NULL AND br.due_at &lt; #{now}</if>
+ </where></sql>
+ <sql id="reservationColumns">r.*,u.display_name,b.title,c.barcode,br.borrowed_at,br.due_at,br.returned_at,(r.status='BORROWED' AND br.returned_at IS NULL AND br.due_at &lt; #{now}) AS overdue</sql>
+ <select id="reservations" resultType="edu.campus.shuxun.vo.Views$ReservationView">SELECT <include refid="reservationColumns"/><include refid="reservationJoins"/><include refid="reservationFilters"/> ORDER BY r.id DESC LIMIT #{size} OFFSET #{offset}</select>
+ <select id="reservationCount" resultType="long">SELECT COUNT(*) <include refid="reservationJoins"/><include refid="reservationFilters"/></select>
+ <select id="reservation" resultType="edu.campus.shuxun.vo.Views$ReservationView">SELECT <include refid="reservationColumns"/><include refid="reservationJoins"/> WHERE r.id=#{id}</select>
+</mapper>

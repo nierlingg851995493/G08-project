@@ -1,0 +1,44 @@
+server:
+  port: ${SERVER_PORT:8080}
+  address: ${SERVER_ADDRESS:127.0.0.1}
+spring:
+  application:
+    name: shuxun-library
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 12
+  jackson:
+    default-property-inclusion: non_null
+  sql:
+    init:
+      mode: never
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+app:
+  jwt-secret: ${JWT_SECRET}
+  token-hours: ${TOKEN_HOURS:8}
+  pickup-hours: ${PICKUP_HOURS:24}
+  borrow-days: ${BORROW_DAYS:30}
+  overdue-daily-fee: ${OVERDUE_DAILY_FEE:0.50}
+  max-active: ${MAX_ACTIVE:5}
+  demo-password: ${DEMO_PASSWORD:}
+knife4j:
+  # Keep doc.html UI; disable the optional 4.5.0 ordering customizer, which is
+  # incompatible with Springdoc 2.8's changed group-config API.
+  enable: false
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+logging:
+  level:
+    root: INFO
+    edu.campus.shuxun: INFO
