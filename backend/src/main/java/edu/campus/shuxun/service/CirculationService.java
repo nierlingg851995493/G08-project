@@ -64,6 +64,7 @@ public class CirculationService {
   }
 
   private void move(Reservation r, String next, Long actor, String remark) {
+    // 状态与日志共用调用方事务，写日志失败也会撤销本次库存变更。
     String old = r.getStatus();
     r.setStatus(next);
     r.setUpdatedAt(now());
@@ -140,6 +141,7 @@ public class CirculationService {
       throw BizException.conflict("申请人存在逾期借阅");
     Book b = business.lockBook(r.getBookId());
     if (!b.getEnabled()) throw BizException.conflict("书目已下架");
+    // 审核通过时锁定一册可借实物，同名书的其他副本仍可流通。
     BookCopy c = business.allocateCopy(r.getBookId());
     if (c == null) throw BizException.conflict("暂无可借副本，请稍后处理或驳回申请");
     copy(c.getId(), "AVAILABLE", "RESERVED");
@@ -264,16 +266,21 @@ public class CirculationService {
 
   @Transactional
   public void resolve(Long incidentId, String remark) {
-    Incident preview = incidents.selectById(incidentId);
-    if (preview == null) throw BizException.notFound();
-    locked(preview.getReservationId());
-    Incident x = incidents.selectById(incidentId);
-    if (!"OPEN".equals(x.getStatus())) throw BizException.conflict("该异常已经处理");
-    x.setStatus("RESOLVED");
-    x.setHandlerId(CurrentUser.id());
-    x.setResolution(remark);
-    x.setResolvedAt(now());
-    incidents.updateById(x);
+    Incident incident = incidents.selectById(incidentId);
+    if (incident == null) throw BizException.notFound();
+    locked(incident.getReservationId());
+    // 把旧状态写进 UPDATE 条件，避免并发结算时按旧快照覆盖第一位馆员的处理记录。
+    int updated =
+        incidents.update(
+            null,
+            new UpdateWrapper<Incident>()
+                .eq("id", incidentId)
+                .eq("status", "OPEN")
+                .set("status", "RESOLVED")
+                .set("handler_id", CurrentUser.id())
+                .set("resolution", remark)
+                .set("resolved_at", now()));
+    if (updated != 1) throw BizException.conflict("该异常已经处理");
     audit.operation(CurrentUser.id(), "RESOLVE_INCIDENT", "incident", incidentId, "模拟处罚/赔偿登记完成");
   }
 

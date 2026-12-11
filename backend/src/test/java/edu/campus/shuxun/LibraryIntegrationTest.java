@@ -536,6 +536,39 @@ class LibraryIntegrationTest {
   }
 
   @Test
+  void concurrentIncidentResolutionRecordsOneSettlement() throws Exception {
+    Account reader = account();
+    long reservationId = reserve(reader, book());
+    borrow(reservationId);
+    long incidentId =
+        data(
+                send(
+                    post("/api/reservations/" + reservationId + "/incidents"),
+                    reader.token,
+                    Map.of("type", "LOST", "reason", "模拟遗失")),
+                200)
+            .path("id")
+            .asLong();
+    var endpoint = "/api/incidents/" + incidentId + "/resolution";
+    var codes =
+        race(
+            () -> send(post(endpoint), staff, Map.of("remark", "馆员确认")).getResponse().getStatus(),
+            () -> send(post(endpoint), admin, Map.of("remark", "管理员确认")).getResponse().getStatus());
+    assertEquals(List.of(200, 409), codes.stream().sorted().toList());
+    assertEquals(
+        codes.get(0) == 200 ? "馆员确认" : "管理员确认",
+        db.queryForObject(
+            "SELECT resolution FROM incident_record WHERE id=?", String.class, incidentId));
+    assertEquals(
+        1,
+        db.queryForObject(
+            "SELECT COUNT(*) FROM operation_log WHERE action='RESOLVE_INCIDENT' AND target_id=?",
+            Integer.class,
+            incidentId));
+    action(reservationId, "archive");
+  }
+
+  @Test
   void statisticsMatchDatabaseAndRejectInvalidDateRange() throws Exception {
     String date = java.time.LocalDate.now(java.time.ZoneId.of("Asia/Shanghai")).toString();
     JsonNode r =
