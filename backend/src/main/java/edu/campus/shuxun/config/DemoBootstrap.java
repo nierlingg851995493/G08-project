@@ -1,6 +1,6 @@
 package edu.campus.shuxun.config;
 
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import edu.campus.shuxun.entity.User;
 import edu.campus.shuxun.mapper.UserMapper;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,10 +34,11 @@ public class DemoBootstrap implements ApplicationRunner {
         || password.getBytes(java.nio.charset.StandardCharsets.UTF_8).length > 72)
       throw new IllegalArgumentException(
           "DEMO_PASSWORD must contain 10..64 characters and at most 72 UTF-8 bytes");
-    String hash = encoder.encode(password);
-    for (User u : users.selectList(new QueryWrapper<User>().eq("password_hash", "UNINITIALIZED"))) {
-      u.setPasswordHash(hash);
-      users.updateById(u);
-    }
+    // 只更新尚未初始化的行。并发启动时，后到的实例不会覆盖已设置的密码。
+    users.update(
+        null,
+        new UpdateWrapper<User>()
+            .eq("password_hash", "UNINITIALIZED")
+            .set("password_hash", encoder.encode(password)));
   }
 }

@@ -24,6 +24,7 @@ public class CatalogService {
   private final BusinessMapper business;
   private final AuditService audit;
 
+  @Transactional(readOnly = true)
   public PageView<BookView> list(String q, Long cat, String kind, Long course, int page, int size) {
     boolean all = !CurrentUser.student();
     return new PageView<>(

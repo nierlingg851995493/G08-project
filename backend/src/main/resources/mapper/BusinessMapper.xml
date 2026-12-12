@@ -13,15 +13,67 @@
  <select id="books" resultType="edu.campus.shuxun.vo.Views$BookView">SELECT <include refid="bookColumns"/><include refid="bookJoins"/><include refid="bookFilters"/> ORDER BY b.id DESC LIMIT #{size} OFFSET #{offset}</select>
  <select id="bookCount" resultType="long">SELECT COUNT(*) FROM book b <include refid="bookFilters"/></select>
  <select id="book" resultType="edu.campus.shuxun.vo.Views$BookView">SELECT <include refid="bookColumns"/><include refid="bookJoins"/> WHERE b.id=#{id}</select>
- <sql id="reservationJoins">FROM reservation r JOIN sys_user u ON u.id=r.user_id JOIN book b ON b.id=r.book_id LEFT JOIN book_copy c ON c.id=r.copy_id LEFT JOIN borrow_record br ON br.reservation_id=r.id</sql>
+ <!-- 先按单据汇总异常，避免同一笔借阅同时发生逾期和遗失时出现重复行。 -->
+ <sql id="workflowJoins">
+  FROM reservation r
+  LEFT JOIN borrow_record br ON br.reservation_id = r.id
+  LEFT JOIN (
+   SELECT reservation_id, COUNT(*) AS open_count
+   FROM incident_record WHERE status = 'OPEN' GROUP BY reservation_id
+  ) i ON i.reservation_id = r.id
+ </sql>
+ <sql id="reservationJoins">
+  <include refid="workflowJoins"/>
+  JOIN sys_user u ON u.id = r.user_id
+  JOIN book b ON b.id = r.book_id
+  LEFT JOIN book_copy c ON c.id = r.copy_id
+ </sql>
+ <sql id="isOverdue">
+  r.status = 'BORROWED' AND br.returned_at IS NULL AND br.due_at &lt; #{now}
+ </sql>
+ <select id="overdueCount" resultType="long">
+  SELECT COUNT(*) FROM reservation r JOIN borrow_record br ON br.reservation_id = r.id
+  WHERE <include refid="isOverdue"/>
+  <if test="owner != null">AND r.user_id = #{owner}</if>
+ </select>
+ <select id="summary" resultType="edu.campus.shuxun.vo.Views$QueueSummary">
+  SELECT COUNT(CASE WHEN r.status = 'PENDING' THEN 1 END) AS pending,
+         COUNT(CASE WHEN r.status = 'READY' THEN 1 END) AS ready,
+         COUNT(CASE WHEN r.status = 'BORROWED' THEN 1 END) AS borrowed,
+         COUNT(CASE WHEN <include refid="isOverdue"/> THEN 1 END) AS overdue,
+         COUNT(i.reservation_id) AS unresolved
+  <include refid="workflowJoins"/>
+  <if test="owner != null">WHERE r.user_id = #{owner}</if>
+ </select>
  <sql id="reservationFilters"><where>
   <if test="owner!=null">r.user_id=#{owner}</if>
   <if test="status!=null and status!=''">AND r.status=#{status}</if>
-  <if test="q!=null and q!=''">AND (b.title LIKE CONCAT('%',#{q},'%') OR u.display_name LIKE CONCAT('%',#{q},'%'))</if>
-  <if test="overdue!=null and overdue">AND r.status='BORROWED' AND br.returned_at IS NULL AND br.due_at &lt; #{now}</if>
+  <if test="q!=null and q!=''">
+   AND (LOCATE(#{q}, b.title) > 0 OR LOCATE(#{q}, u.display_name) > 0 OR c.barcode = #{q}
+        OR CONCAT('SX-', LPAD(r.id, GREATEST(6, CHAR_LENGTH(r.id)), '0')) = #{q})
+  </if>
+  <if test="overdue">AND <include refid="isOverdue"/></if>
+  <if test="unresolved">AND i.open_count > 0</if>
  </where></sql>
- <sql id="reservationColumns">r.*,u.display_name,b.title,c.barcode,br.borrowed_at,br.due_at,br.returned_at,(r.status='BORROWED' AND br.returned_at IS NULL AND br.due_at &lt; #{now}) AS overdue</sql>
+ <sql id="reservationColumns">
+  r.id, r.user_id, r.book_id, r.copy_id, r.status, r.note, r.pickup_deadline, r.created_at,
+  u.display_name, b.title, c.barcode, c.location, br.borrowed_at, br.due_at, br.returned_at,
+  COALESCE(i.open_count, 0) AS open_incidents, (<include refid="isOverdue"/>) AS overdue
+ </sql>
  <select id="reservations" resultType="edu.campus.shuxun.vo.Views$ReservationView">SELECT <include refid="reservationColumns"/><include refid="reservationJoins"/><include refid="reservationFilters"/> ORDER BY r.id DESC LIMIT #{size} OFFSET #{offset}</select>
  <select id="reservationCount" resultType="long">SELECT COUNT(*) <include refid="reservationJoins"/><include refid="reservationFilters"/></select>
  <select id="reservation" resultType="edu.campus.shuxun.vo.Views$ReservationView">SELECT <include refid="reservationColumns"/><include refid="reservationJoins"/> WHERE r.id=#{id}</select>
+ <!-- 每个副本在外层最多出现一次。期间借出两次的同一册，贡献两次借出和一册库存。 -->
+ <select id="countsByKind" resultType="edu.campus.shuxun.mapper.BusinessMapper$KindCounts">
+  SELECT b.kind, COALESCE(SUM(history.loans), 0) AS loans,
+         COUNT(CASE WHEN c.status IN ('AVAILABLE','RESERVED','ON_LOAN','REPAIR') THEN 1 END) AS stock
+  FROM book b
+  LEFT JOIN book_copy c ON c.book_id = b.id
+  LEFT JOIN (
+   SELECT copy_id, COUNT(*) AS loans FROM borrow_record
+   WHERE borrowed_at >= #{start} AND borrowed_at &lt; #{end}
+   GROUP BY copy_id
+  ) history ON history.copy_id = c.id
+  GROUP BY b.kind ORDER BY b.kind DESC
+ </select>
 </mapper>

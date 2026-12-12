@@ -25,14 +25,27 @@ public class CirculationController {
   private final CirculationService service;
 
   @GetMapping("/reservations")
-  @Operation(summary = "关联查询预约、书目、学生与借阅信息")
+  @Operation(
+      summary = "关联查询预约、书目、学生与借阅信息",
+      description = "q 可输入书名、读者名、实物条码或 SX- 单号。overdue 与 unresolved 分别筛选逾期借阅和待处理异常。学生只可见本人单据。")
   public Result<PageView<ReservationView>> list(
-      @RequestParam(required = false) String status,
+      @RequestParam(required = false)
+          @Pattern(
+              regexp =
+                  "PENDING|READY|BORROWED|RETURNED|ARCHIVED|REJECTED|CANCELLED|EXPIRED|LOST_PENDING|")
+          String status,
       @RequestParam(required = false) @Size(max = 100) String q,
-      @RequestParam(required = false) Boolean overdue,
+      @RequestParam(defaultValue = "false") boolean overdue,
+      @RequestParam(defaultValue = "false") boolean unresolved,
       @RequestParam(defaultValue = "1") @Min(1) @Max(100000) int page,
       @RequestParam(defaultValue = "12") @Min(1) @Max(100) int size) {
-    return Result.ok(service.list(status, q, overdue, page, size));
+    return Result.ok(service.list(status, q, overdue, unresolved, page, size));
+  }
+
+  @GetMapping("/reservations/summary")
+  @Operation(summary = "按登录身份统计待办单量", description = "学生只统计本人。逾期是借阅中的子集，待处理异常按预约单去重。")
+  public Result<QueueSummary> summary() {
+    return Result.ok(service.summary());
   }
 
   @GetMapping("/reservations/{id}")

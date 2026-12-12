@@ -642,6 +642,167 @@ class LibraryIntegrationTest {
   }
 
   @Test
+  void disabledReaderCannotCollectAnApprovedBook() throws Exception {
+    Account reader = account();
+    long bookId = book(), id = reserve(reader, bookId);
+    action(id, "approval");
+    data(
+        send(
+            patch("/api/admin/users/" + reader.id + "/access"),
+            admin,
+            Map.of("role", "STUDENT", "enabled", false)),
+        200);
+    data(send(post("/api/reservations/" + id + "/checkout"), staff, null), 409);
+    assertEquals("READY", status(id));
+    assertEquals("RESERVED", copyStatus(bookId));
+    assertEquals(
+        0,
+        db.queryForObject(
+            "SELECT COUNT(*) FROM borrow_record WHERE reservation_id=?", Integer.class, id));
+    data(
+        send(
+            post("/api/reservations/" + id + "/cancellation"),
+            staff,
+            Map.of("remark", "账号暂停，撤销占用")),
+        200);
+    assertEquals("AVAILABLE", copyStatus(bookId));
+  }
+
+  @Test
+  void overdueAfterApprovalBlocksCheckoutUntilReturn() throws Exception {
+    Account reader = account();
+    long first = reserve(reader, book()), second = reserve(reader, book());
+    borrow(first);
+    action(second, "approval");
+    markOverdue(first);
+    data(send(post("/api/reservations/" + second + "/checkout"), staff, null), 409);
+    assertEquals("READY", status(second));
+    JsonNode summary = data(send(get("/api/reservations/summary"), reader.token, null), 200);
+    assertEquals(1, summary.path("ready").asInt());
+    assertEquals(1, summary.path("overdue").asInt());
+    action(first, "return");
+    action(second, "checkout");
+  }
+
+  private void markOverdue(long id) {
+    db.update(
+        "UPDATE borrow_record SET borrowed_at=DATE_SUB(NOW(),INTERVAL 31 DAY),"
+            + " due_at=DATE_SUB(NOW(),INTERVAL 2 HOUR) WHERE reservation_id=?",
+        id);
+  }
+
+  @Test
+  void queueDeduplicatesOpenIncidentsAndRestrictsReaders() throws Exception {
+    Account owner = account(), other = account();
+    long id = reserve(owner, book());
+    borrow(id);
+    markOverdue(id);
+    data(
+        send(
+            post("/api/reservations/" + id + "/incidents"),
+            owner.token,
+            Map.of("type", "LOST", "reason", "归还前遗失")),
+        200);
+    String endpoint = "/api/reservations?unresolved=true&q=SX-" + String.format("%06d", id);
+    JsonNode result = data(send(get(endpoint), staff, null), 200);
+    assertEquals(1, result.path("total").asInt());
+    JsonNode row = result.path("records").get(0);
+    assertEquals(2, row.path("openIncidents").asInt());
+    assertEquals("测试书架", row.path("location").asText());
+    String search =
+        "/api/reservations?unresolved=true&status=LOST_PENDING&q=" + row.path("barcode").asText();
+    assertEquals(1, data(send(get(search), owner.token, null), 200).path("total").asInt());
+    assertEquals(0, data(send(get(search), other.token, null), 200).path("total").asInt());
+    String summary = "/api/reservations/summary";
+    assertEquals(1, data(send(get(summary), owner.token, null), 200).path("unresolved").asInt());
+    assertEquals(0, data(send(get(summary), other.token, null), 200).path("unresolved").asInt());
+    for (long incident :
+        db.queryForList("SELECT id FROM incident_record WHERE reservation_id=?", Long.class, id)) {
+      data(
+          send(post("/api/incidents/" + incident + "/resolution"), staff, Map.of("remark", "处理完毕")),
+          200);
+    }
+    assertEquals(0, data(send(get(endpoint), staff, null), 200).path("total").asInt());
+    action(id, "archive");
+  }
+
+  @Test
+  void concurrentRetriesReuseOneRequestAndOneLog() throws Exception {
+    Account a = account();
+    long bookId = book();
+    String key = random();
+    Callable<Integer> request = () -> Math.toIntExact(reserve(a, bookId, key));
+    var ids = race(request, request);
+    assertEquals(ids.getFirst(), ids.getLast());
+    assertEquals(
+        1,
+        db.queryForObject(
+            "SELECT COUNT(*) FROM status_log WHERE reservation_id=?",
+            Integer.class,
+            ids.getFirst()));
+    assertEquals(
+        1,
+        db.queryForObject(
+            "SELECT COUNT(*) FROM operation_log WHERE action='STATE_PENDING' AND target_id=?",
+            Integer.class,
+            ids.getFirst()));
+  }
+
+  @Test
+  void turnoverCountsRepeatLoansOncePerCopyInDenominator() throws Exception {
+    Account reader = account();
+    long bookId = book();
+    for (int round = 0; round < 2; round++) {
+      long id = reserve(reader, bookId);
+      borrow(id);
+      action(id, "return");
+      action(id, "archive");
+    }
+    String day = db.queryForObject("SELECT CURRENT_DATE()", String.class);
+    String endpoint = "/api/statistics/turnover?start=" + day + "&end=" + day;
+    data(send(get(endpoint), reader.token, null), 403);
+    JsonNode result = data(send(get(endpoint), staff, null), 200);
+    assertEquals(2, result.path("byKind").size());
+    long allLoans = 0, allStock = 0;
+    for (JsonNode group : result.path("byKind")) {
+      String kind = group.path("kind").asText();
+      long loans =
+          db.queryForObject(
+              "SELECT COUNT(*) FROM borrow_record br JOIN reservation r ON r.id=br.reservation_id"
+                  + " JOIN book b ON b.id=r.book_id WHERE DATE(br.borrowed_at)=? AND b.kind=?",
+              Long.class,
+              day,
+              kind);
+      long copies =
+          db.queryForObject(
+              "SELECT COUNT(*) FROM book_copy c JOIN book b ON b.id=c.book_id WHERE b.kind=? AND"
+                  + " c.status NOT IN ('LOST','RETIRED')",
+              Long.class,
+              kind);
+      assertEquals(loans, group.path("borrowCount").asLong());
+      assertEquals(copies, group.path("currentCirculatingCopies").asLong());
+      assertEquals((double) loans / copies, group.path("turnover").asDouble(), 0.000051);
+      allLoans += loans;
+      allStock += copies;
+    }
+    assertEquals(allLoans, result.path("borrowCount").asLong());
+    assertEquals(allStock, result.path("currentCirculatingCopies").asLong());
+  }
+
+  @Test
+  void incorrectQueryAndMediaTypesReturnClientErrors() throws Exception {
+    data(send(get("/api/books?kind=MISSING"), staff, null), 400);
+    data(send(get("/api/books?categoryId=-1"), staff, null), 400);
+    data(send(get("/api/reservations?status=INVALID"), staff, null), 400);
+    data(
+        send(post("/api/auth/login").contentType("text/plain").content("invalid"), null, null),
+        415);
+    assertEquals(
+        406,
+        send(get("/api/books").accept("application/xml"), staff, null).getResponse().getStatus());
+  }
+
+  @Test
   void textbookCannotBecomeGeneralWhileLinkedToCourse() throws Exception {
     long b = book();
     data(send(post("/api/courses/1/books"), staff, Map.of("bookId", b)), 200);

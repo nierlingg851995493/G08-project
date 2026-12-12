@@ -1,5 +1,8 @@
 package edu.campus.shuxun.vo;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import lombok.Data;
@@ -11,6 +14,25 @@ public final class Views {
   public record LoginView(String token, String tokenType, long expiresIn, UserView user) {}
 
   public record PageView<T>(long total, int page, int size, List<T> records) {}
+
+  public record QueueSummary(
+      long pending, long ready, long borrowed, long overdue, long unresolved) {}
+
+  public record KindTurnover(
+      String kind,
+      long borrowCount,
+      long currentCirculatingCopies,
+      @JsonInclude(JsonInclude.Include.ALWAYS) BigDecimal turnover) {}
+
+  public record TurnoverView(
+      LocalDate start,
+      LocalDate end,
+      long borrowCount,
+      long currentCirculatingCopies,
+      @JsonInclude(JsonInclude.Include.ALWAYS) BigDecimal turnover,
+      String unit,
+      String definition,
+      List<KindTurnover> byKind) {}
 
   @Data
   public static class BookView {
@@ -39,6 +61,8 @@ public final class Views {
     private String displayName;
     private String title;
     private String barcode;
+    private String location;
+    private int openIncidents;
     private String status;
     private String note;
     private LocalDateTime pickupDeadline;

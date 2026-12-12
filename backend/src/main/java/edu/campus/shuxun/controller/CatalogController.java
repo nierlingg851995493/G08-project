@@ -28,9 +28,9 @@ public class CatalogController {
   @Operation(summary = "书目多条件分页查询")
   public Result<PageView<BookView>> books(
       @RequestParam(required = false) @Size(max = 100) String q,
-      @RequestParam(required = false) Long categoryId,
-      @RequestParam(required = false) String kind,
-      @RequestParam(required = false) Long courseId,
+      @RequestParam(required = false) @Positive Long categoryId,
+      @RequestParam(required = false) @Pattern(regexp = "TEXTBOOK|GENERAL|") String kind,
+      @RequestParam(required = false) @Positive Long courseId,
       @RequestParam(defaultValue = "1") @Min(1) @Max(100000) int page,
       @RequestParam(defaultValue = "12") @Min(1) @Max(100) int size) {
     return Result.ok(service.list(q, categoryId, kind, courseId, page, size));

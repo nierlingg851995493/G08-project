@@ -7,6 +7,7 @@ import edu.campus.shuxun.security.*;
 import edu.campus.shuxun.service.*;
 import edu.campus.shuxun.vo.Views.*;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -25,12 +26,14 @@ public class AuthController {
   private final AuthService service;
 
   @PostMapping("/register")
+  @SecurityRequirements
   @Operation(summary = "注册学生账号")
   public Result<UserView> register(@Valid @RequestBody Register d) {
     return Result.ok(service.register(d));
   }
 
   @PostMapping("/login")
+  @SecurityRequirements
   @Operation(summary = "登录获取 JWT")
   public Result<LoginView> login(@Valid @RequestBody Login d) {
     return Result.ok(service.login(d));

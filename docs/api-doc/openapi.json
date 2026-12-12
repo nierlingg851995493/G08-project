@@ -23,6 +23,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "更新图书分类",
+        "description": "允许角色为 ADMIN。",
         "operationId": "updateCategory",
         "parameters": [
           {
@@ -97,6 +98,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "更新书目信息",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "update",
         "parameters": [
           {
@@ -171,6 +173,7 @@
           "03 预约与借还流程"
         ],
         "summary": "关联查询预约、书目、学生与借阅信息",
+        "description": "q 可输入书名、读者名、实物条码或 SX- 单号。overdue 与 unresolved 分别筛选逾期借阅和待处理异常。学生只可见本人单据。",
         "operationId": "list",
         "parameters": [
           {
@@ -178,7 +181,8 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "pattern": "PENDING|READY|BORROWED|RETURNED|ARCHIVED|REJECTED|CANCELLED|EXPIRED|LOST_PENDING|"
             }
           },
           {
@@ -196,7 +200,17 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "boolean"
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "unresolved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
             }
           },
           {
@@ -242,6 +256,7 @@
           "03 预约与借还流程"
         ],
         "summary": "提交预约（支持幂等键）",
+        "description": "允许角色为 STUDENT。",
         "operationId": "reserve",
         "parameters": [
           {
@@ -283,6 +298,7 @@
           "03 预约与借还流程"
         ],
         "summary": "归还验收并计算模拟逾期处罚",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "returnBook",
         "parameters": [
           {
@@ -316,6 +332,7 @@
           "03 预约与借还流程"
         ],
         "summary": "驳回申请并记录原因",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "reject",
         "parameters": [
           {
@@ -402,6 +419,7 @@
           "03 预约与借还流程"
         ],
         "summary": "现场确认借出并创建借阅记录",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "checkout",
         "parameters": [
           {
@@ -478,6 +496,7 @@
           "03 预约与借还流程"
         ],
         "summary": "异常已处理后归档业务单",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "archive",
         "parameters": [
           {
@@ -511,6 +530,7 @@
           "03 预约与借还流程"
         ],
         "summary": "审核通过并占用副本",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "approve",
         "parameters": [
           {
@@ -544,6 +564,7 @@
           "03 预约与借还流程"
         ],
         "summary": "登记异常处理结果（模拟处罚与赔偿）",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "resolve",
         "parameters": [
           {
@@ -606,6 +627,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "新增课程",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "addCourse",
         "requestBody": {
           "content": {
@@ -637,6 +659,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "关联课程教材",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "link",
         "parameters": [
           {
@@ -680,6 +703,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "报废空闲副本",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "retire",
         "parameters": [
           {
@@ -713,6 +737,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "完成副本维修",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "repaired",
         "parameters": [
           {
@@ -765,6 +790,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "新增图书分类",
+        "description": "允许角色为 ADMIN。",
         "operationId": "addCategory",
         "requestBody": {
           "content": {
@@ -814,7 +840,8 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int64"
+              "format": "int64",
+              "exclusiveMinimum": 0
             }
           },
           {
@@ -822,7 +849,8 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "pattern": "TEXTBOOK|GENERAL|"
             }
           },
           {
@@ -831,7 +859,8 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "format": "int64"
+              "format": "int64",
+              "exclusiveMinimum": 0
             }
           },
           {
@@ -877,6 +906,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "新增书目",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "create",
         "requestBody": {
           "content": {
@@ -939,6 +969,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "登记实物副本",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "addCopy",
         "parameters": [
           {
@@ -1004,7 +1035,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/auth/logout": {
@@ -1056,7 +1088,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/books/{id}/availability": {
@@ -1065,6 +1098,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "上架或下架书目",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "enabled",
         "parameters": [
           {
@@ -1108,6 +1142,7 @@
           "04 用户与审计管理"
         ],
         "summary": "修改用户角色或账号状态",
+        "description": "允许角色为 ADMIN。",
         "operationId": "access",
         "parameters": [
           {
@@ -1150,7 +1185,8 @@
         "tags": [
           "05 借阅统计"
         ],
-        "summary": "借阅周转率及明确计算口径",
+        "summary": "分教材、普通图书与全馆计算借阅周转率",
+        "description": "允许角色为 LIBRARIAN、ADMIN。起止日期均计入，最长两年。期间借出次数除以当前有效馆藏册数，分母为零时周转率为 null。",
         "operationId": "turnover",
         "parameters": [
           {
@@ -1178,7 +1214,7 @@
             "content": {
               "*/*": {
                 "schema": {
-                  "$ref": "#/components/schemas/ResultMapStringObject"
+                  "$ref": "#/components/schemas/ResultTurnoverView"
                 }
               }
             }
@@ -1192,6 +1228,7 @@
           "05 借阅统计"
         ],
         "summary": "按日聚合借阅趋势",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "trend",
         "parameters": [
           {
@@ -1233,6 +1270,7 @@
           "05 借阅统计"
         ],
         "summary": "统计期间热门书目",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "popular",
         "parameters": [
           {
@@ -1274,6 +1312,7 @@
           "05 借阅统计"
         ],
         "summary": "实时业务概览",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "overview",
         "responses": {
           "200": {
@@ -1343,6 +1382,28 @@
         }
       }
     },
+    "/api/reservations/summary": {
+      "get": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "按登录身份统计待办单量",
+        "description": "学生只统计本人。逾期是借阅中的子集，待处理异常按预约单去重。",
+        "operationId": "summary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultQueueSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/health": {
       "get": {
         "tags": [
@@ -1361,7 +1422,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       }
     },
     "/api/auth/me": {
@@ -1391,6 +1453,7 @@
           "04 用户与审计管理"
         ],
         "summary": "分页查询用户（不含密码哈希）",
+        "description": "允许角色为 ADMIN。",
         "operationId": "users",
         "parameters": [
           {
@@ -1448,6 +1511,7 @@
           "04 用户与审计管理"
         ],
         "summary": "分页查询关键操作日志",
+        "description": "允许角色为 ADMIN。",
         "operationId": "logs",
         "parameters": [
           {
@@ -1495,6 +1559,7 @@
           "02 书目、馆藏与课程"
         ],
         "summary": "解除课程教材关联",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
         "operationId": "unlink",
         "parameters": [
           {
@@ -2162,7 +2227,26 @@
           "role"
         ]
       },
-      "ResultMapStringObject": {
+      "KindTurnover": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "borrowCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currentCirculatingCopies": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "turnover": {
+            "type": "number"
+          }
+        }
+      },
+      "ResultTurnoverView": {
         "type": "object",
         "properties": {
           "code": {
@@ -2172,8 +2256,43 @@
             "type": "string"
           },
           "data": {
-            "type": "object",
-            "additionalProperties": {}
+            "$ref": "#/components/schemas/TurnoverView"
+          }
+        }
+      },
+      "TurnoverView": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "end": {
+            "type": "string",
+            "format": "date"
+          },
+          "borrowCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "currentCirculatingCopies": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "turnover": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "definition": {
+            "type": "string"
+          },
+          "byKind": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KindTurnover"
+            }
           }
         }
       },
@@ -2192,6 +2311,21 @@
               "type": "object",
               "additionalProperties": {}
             }
+          }
+        }
+      },
+      "ResultMapStringObject": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {}
           }
         }
       },
@@ -2245,6 +2379,13 @@
           },
           "barcode": {
             "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "openIncidents": {
+            "type": "integer",
+            "format": "int32"
           },
           "status": {
             "type": "string"
@@ -2352,6 +2493,45 @@
           "createdAt": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "QueueSummary": {
+        "type": "object",
+        "properties": {
+          "pending": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "ready": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "borrowed": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "overdue": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "unresolved": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ResultQueueSummary": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/QueueSummary"
           }
         }
       },

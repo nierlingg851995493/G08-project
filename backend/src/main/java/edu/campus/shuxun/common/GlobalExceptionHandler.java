@@ -57,6 +57,17 @@ public class GlobalExceptionHandler {
     return ResponseEntity.status(409).body(Result.error("DATA_CONFLICT", "数据重复、引用不存在或仍被业务使用"));
   }
 
+  @ExceptionHandler(org.springframework.web.HttpMediaTypeNotSupportedException.class)
+  public ResponseEntity<Result<Void>> unsupportedContent() {
+    return ResponseEntity.status(415)
+        .body(Result.error("UNSUPPORTED_MEDIA_TYPE", "请使用 application/json 提交请求体"));
+  }
+
+  @ExceptionHandler(org.springframework.web.HttpMediaTypeNotAcceptableException.class)
+  public ResponseEntity<Void> unsupportedResponse() {
+    return ResponseEntity.status(406).build();
+  }
+
   @ExceptionHandler(ConcurrencyFailureException.class)
   public ResponseEntity<Result<Void>> concurrent(Exception e) {
     return ResponseEntity.status(409).body(Result.error("CONCURRENT_CONFLICT", "资源正在被处理，请刷新后重试"));

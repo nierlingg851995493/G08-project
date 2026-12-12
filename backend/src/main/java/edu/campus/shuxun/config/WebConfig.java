@@ -1,11 +1,13 @@
 package edu.campus.shuxun.config;
 
 import edu.campus.shuxun.security.AuthInterceptor;
+import edu.campus.shuxun.security.Roles;
 import io.swagger.v3.oas.models.*;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.security.*;
 import java.time.*;
 import lombok.RequiredArgsConstructor;
+import org.springdoc.core.customizers.OperationCustomizer;
 import org.springframework.context.annotation.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.web.servlet.config.annotation.*;
@@ -31,6 +33,20 @@ public class WebConfig implements WebMvcConfigurer {
   @Bean
   public Clock clock() {
     return Clock.system(ZoneId.of("Asia/Shanghai"));
+  }
+
+  @Bean
+  public OperationCustomizer documentRoles() {
+    // 直接从拦截器所用的注解读取，避免接口权限与文档各维护一份。
+    return (operation, handler) -> {
+      Roles roles = handler.getMethodAnnotation(Roles.class);
+      if (roles == null) roles = handler.getBeanType().getAnnotation(Roles.class);
+      if (roles != null) {
+        String description = operation.getDescription() == null ? "" : operation.getDescription();
+        operation.setDescription("允许角色为 " + String.join("、", roles.value()) + "。" + description);
+      }
+      return operation;
+    };
   }
 
   @Bean

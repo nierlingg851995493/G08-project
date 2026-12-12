@@ -3,6 +3,7 @@ package edu.campus.shuxun.service;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import edu.campus.shuxun.common.*;
+import edu.campus.shuxun.config.LoanRules;
 import edu.campus.shuxun.dto.Requests.*;
 import edu.campus.shuxun.entity.*;
 import edu.campus.shuxun.mapper.*;
@@ -12,7 +13,6 @@ import java.math.*;
 import java.time.*;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,23 +28,14 @@ public class CirculationService {
   private final BookMapper books;
   private final Clock clock;
 
-  @Value("${app.pickup-hours}")
-  private int pickupHours;
-
-  @Value("${app.borrow-days}")
-  private int borrowDays;
-
-  @Value("${app.max-active}")
-  private int maxActive;
-
-  @Value("${app.overdue-daily-fee}")
-  private BigDecimal dailyFee;
+  private final LoanRules rules;
 
   private static final List<String> ACTIVE =
       List.of("PENDING", "READY", "BORROWED", "LOST_PENDING");
 
   private LocalDateTime now() {
-    return LocalDateTime.now(clock);
+    // MySQL DATETIME 精确到秒，使逾期判定、展示和入库时间保持一致。
+    return LocalDateTime.now(clock).withNano(0);
   }
 
   private Reservation locked(Long id) {
@@ -75,17 +66,32 @@ public class CirculationService {
     audit.operation(actor, "STATE_" + next, "reservation", r.getId(), remark);
   }
 
-  public PageView<ReservationView> list(
-      String status, String q, Boolean overdue, int page, int size) {
-    Long owner = CurrentUser.student() ? CurrentUser.id() : null;
-    LocalDateTime n = now();
-    return new PageView<>(
-        business.reservationCount(owner, status, q, overdue, n),
-        page,
-        size,
-        business.reservations(owner, status, q, overdue, n, (page - 1) * size, size));
+  private Long readerScope() {
+    return CurrentUser.student() ? CurrentUser.id() : null;
   }
 
+  public QueueSummary summary() {
+    return business.summary(readerScope(), now());
+  }
+
+  @Transactional(readOnly = true)
+  public PageView<ReservationView> list(
+      String status, String q, boolean overdue, boolean unresolved, int page, int size) {
+    var query =
+        new BusinessMapper.ReservationQuery(
+            readerScope(),
+            status,
+            q == null ? null : q.strip(),
+            overdue,
+            unresolved,
+            now(),
+            (page - 1) * size,
+            size);
+    return new PageView<>(
+        business.reservationCount(query), page, size, business.reservations(query));
+  }
+
+  @Transactional(readOnly = true)
   public ReservationDetail detail(Long id) {
     ReservationView r = business.reservation(id, now());
     if (r == null) throw BizException.notFound();
@@ -102,7 +108,8 @@ public class CirculationService {
     if (key == null || !key.matches("[A-Za-z0-9_-]{8,64}"))
       throw new BizException(400, "INVALID_REQUEST_KEY", "Idempotency-Key 须为8至64位字母、数字、下划线或短横线");
     Long uid = CurrentUser.id();
-    business.lockUser(uid); // Serializes this student's limit check and inserts.
+    // 同一读者的预约按顺序检查限额。锁定后复查账号，避免请求等待期间权限已变更。
+    lockReader(uid);
     Reservation existing =
         reservations.selectOne(
             new QueryWrapper<Reservation>().eq("user_id", uid).eq("request_key", key));
@@ -113,11 +120,16 @@ public class CirculationService {
     }
     Book b = business.lockBook(d.bookId());
     if (b == null || !b.getEnabled()) throw BizException.conflict("书目不存在或已下架");
-    if (reservations.selectCount(
-            new QueryWrapper<Reservation>().eq("user_id", uid).in("status", ACTIVE))
-        >= maxActive) throw BizException.conflict("已达到有效预约与借阅上限");
-    if (business.reservationCount(uid, null, null, true, now()) > 0)
-      throw BizException.conflict("存在逾期借阅，请处理后再预约");
+    List<Reservation> active =
+        reservations.selectList(
+            new QueryWrapper<Reservation>()
+                .select("book_id")
+                .eq("user_id", uid)
+                .in("status", ACTIVE));
+    if (active.stream().anyMatch(row -> row.getBookId().equals(d.bookId())))
+      throw BizException.conflict("你已预约或借阅这本书，请在“我的借阅”中查看进度");
+    if (active.size() >= rules.maxActive()) throw BizException.conflict("已达到有效预约与借阅上限");
+    checkOverdue(uid);
     Reservation r = new Reservation();
     r.setUserId(uid);
     r.setBookId(d.bookId());
@@ -128,17 +140,26 @@ public class CirculationService {
     r.setUpdatedAt(now());
     reservations.insert(r);
     audit.status(r.getId(), null, "PENDING", uid, "提交预约");
+    audit.operation(uid, "STATE_PENDING", "reservation", r.getId(), "提交预约");
     return r;
+  }
+
+  private void lockReader(Long id) {
+    User reader = business.lockUser(id);
+    if (reader == null || !reader.getEnabled() || !"STUDENT".equals(reader.getRole()))
+      throw BizException.conflict("申请人账号不可借阅");
+  }
+
+  private void checkOverdue(Long id) {
+    if (business.overdueCount(id, now()) > 0) throw BizException.conflict("申请人有逾期未还图书，请先办理归还");
   }
 
   @Transactional
   public void approve(Long id) {
     Reservation r = locked(id);
     require(r, "PENDING");
-    User u = business.lockUser(r.getUserId());
-    if (!u.getEnabled() || !"STUDENT".equals(u.getRole())) throw BizException.conflict("申请人账号不可借阅");
-    if (business.reservationCount(u.getId(), null, null, true, now()) > 0)
-      throw BizException.conflict("申请人存在逾期借阅");
+    lockReader(r.getUserId());
+    checkOverdue(r.getUserId());
     Book b = business.lockBook(r.getBookId());
     if (!b.getEnabled()) throw BizException.conflict("书目已下架");
     // 审核通过时锁定一册可借实物，同名书的其他副本仍可流通。
@@ -146,7 +167,7 @@ public class CirculationService {
     if (c == null) throw BizException.conflict("暂无可借副本，请稍后处理或驳回申请");
     copy(c.getId(), "AVAILABLE", "RESERVED");
     r.setCopyId(c.getId());
-    r.setPickupDeadline(now().plusHours(pickupHours));
+    r.setPickupDeadline(now().plusHours(rules.pickupHours()));
     move(r, "READY", CurrentUser.id(), "审核通过，保留副本 " + c.getBarcode());
   }
 
@@ -169,6 +190,9 @@ public class CirculationService {
   public void checkout(Long id) {
     Reservation r = locked(id);
     require(r, "READY");
+    // 审核和领取可能相隔一天，期间读者可能已停用或有其他借阅逾期。
+    lockReader(r.getUserId());
+    checkOverdue(r.getUserId());
     if (!r.getPickupDeadline().isAfter(now())) throw BizException.conflict("已超过取书期限，不能借出");
     copy(r.getCopyId(), "RESERVED", "ON_LOAN");
     BorrowRecord l = new BorrowRecord();
@@ -176,7 +200,7 @@ public class CirculationService {
     l.setCopyId(r.getCopyId());
     l.setUserId(r.getUserId());
     l.setBorrowedAt(now());
-    l.setDueAt(now().plusDays(borrowDays));
+    l.setDueAt(l.getBorrowedAt().plusDays(rules.borrowDays()));
     loans.insert(l);
     move(r, "BORROWED", CurrentUser.id(), "现场核验并借出");
   }
@@ -189,12 +213,12 @@ public class CirculationService {
 
   private void overdue(Reservation r, BorrowRecord l, LocalDateTime end) {
     if (end.isAfter(l.getDueAt())) {
-      long seconds = Duration.between(l.getDueAt(), end).getSeconds();
-      long days = Math.max(1, (seconds + 86399) / 86400);
+      Duration delay = Duration.between(l.getDueAt(), end);
+      long days = delay.toDays() + (delay.minusDays(delay.toDays()).isZero() ? 0 : 1);
       addIncident(
           r,
           "OVERDUE",
-          dailyFee.multiply(BigDecimal.valueOf(days)),
+          rules.overdueDailyFee().multiply(BigDecimal.valueOf(days)),
           "逾期 " + days + " 天，按不足一天计一天计算（模拟处罚）");
     }
   }

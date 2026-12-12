@@ -26,7 +26,8 @@ public final class Requests {
       @NotBlank @Size(max = 80) String publisher,
       @NotBlank @Size(max = 40) String edition,
       @NotBlank @Pattern(regexp = "TEXTBOOK|GENERAL") String kind,
-      @NotNull @DecimalMin("0.00") @DecimalMax("99999.99") BigDecimal price,
+      @NotNull @DecimalMin("0.00") @DecimalMax("99999.99") @Digits(integer = 5, fraction = 2)
+          BigDecimal price,
       @Size(max = 1000) String description) {}
 
   public record CopyInput(

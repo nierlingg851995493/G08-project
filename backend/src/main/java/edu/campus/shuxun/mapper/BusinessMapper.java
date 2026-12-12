@@ -7,6 +7,9 @@ import java.util.*;
 import org.apache.ibatis.annotations.*;
 
 public interface BusinessMapper {
+  @Select("SELECT 1")
+  int ping();
+
   @Select("SELECT * FROM sys_user WHERE id=#{id} FOR UPDATE")
   User lockUser(Long id);
 
@@ -48,21 +51,29 @@ public interface BusinessMapper {
 
   BookView book(Long id);
 
-  List<ReservationView> reservations(
-      @Param("owner") Long owner,
-      @Param("status") String status,
-      @Param("q") String q,
-      @Param("overdue") Boolean overdue,
-      @Param("now") LocalDateTime now,
-      @Param("offset") int offset,
-      @Param("size") int size);
+  // owner 由服务端根据当前身份填入，分页和计数使用同一组筛选条件。
+  record ReservationQuery(
+      Long owner,
+      String status,
+      String q,
+      boolean overdue,
+      boolean unresolved,
+      LocalDateTime now,
+      int offset,
+      int size) {}
 
-  long reservationCount(
-      @Param("owner") Long owner,
-      @Param("status") String status,
-      @Param("q") String q,
-      @Param("overdue") Boolean overdue,
-      @Param("now") LocalDateTime now);
+  List<ReservationView> reservations(ReservationQuery query);
+
+  long reservationCount(ReservationQuery query);
+
+  QueueSummary summary(@Param("owner") Long owner, @Param("now") LocalDateTime now);
+
+  long overdueCount(@Param("owner") Long owner, @Param("now") LocalDateTime now);
+
+  record KindCounts(String kind, long loans, long stock) {}
+
+  List<KindCounts> countsByKind(
+      @Param("start") LocalDateTime start, @Param("end") LocalDateTime end);
 
   ReservationView reservation(@Param("id") Long id, @Param("now") LocalDateTime now);
 

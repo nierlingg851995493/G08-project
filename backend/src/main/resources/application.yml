@@ -10,6 +10,7 @@ spring:
     password: ${DB_PASSWORD}
     hikari:
       maximum-pool-size: 12
+      connection-timeout: 5000
   jackson:
     default-property-inclusion: non_null
   sql:

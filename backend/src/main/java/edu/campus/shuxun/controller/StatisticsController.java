@@ -45,8 +45,10 @@ public class StatisticsController {
   }
 
   @GetMapping("/turnover")
-  @Operation(summary = "借阅周转率及明确计算口径")
-  public Result<Map<String, Object>> turnover(
+  @Operation(
+      summary = "分教材、普通图书与全馆计算借阅周转率",
+      description = "起止日期均计入，最长两年。期间借出次数除以当前有效馆藏册数，分母为零时周转率为 null。")
+  public Result<TurnoverView> turnover(
       @RequestParam java.time.LocalDate start, @RequestParam java.time.LocalDate end) {
     return Result.ok(service.turnover(start, end));
   }
