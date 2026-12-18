@@ -1,0 +1,2987 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "书循 · 校园教材与图书借阅预约平台",
+    "description": "全部数据为模拟数据。正常流程：待审核→待领取→借阅中→已归还→已归档。",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Generated server url"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/categories/{id}": {
+      "put": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "更新图书分类",
+        "description": "允许角色为 ADMIN。",
+        "operationId": "updateCategory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{id}": {
+      "get": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "书目详情及可借副本数量",
+        "operationId": "book",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultBookView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "更新书目信息",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "update",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultBook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/password": {
+      "put": {
+        "tags": [
+          "01 认证与账户"
+        ],
+        "summary": "修改密码并使旧凭证失效",
+        "operationId": "password",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Password"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations": {
+      "get": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "关联查询预约、书目、学生与借阅信息",
+        "description": "q 可输入书名、读者名、实物条码或 SX- 单号。overdue 与 unresolved 分别筛选逾期借阅和待处理异常。学生只可见本人单据。",
+        "operationId": "list",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "PENDING|READY|BORROWED|RETURNED|ARCHIVED|REJECTED|CANCELLED|EXPIRED|LOST_PENDING|"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "overdue",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "unresolved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1,
+              "maximum": 100000,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 12,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageViewReservationView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "提交预约（支持幂等键）",
+        "description": "允许角色为 STUDENT。",
+        "operationId": "reserve",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reserve"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultReservation"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/return": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "归还验收并计算模拟逾期处罚",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "returnBook",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/rejection": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "驳回申请并记录原因",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "reject",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Remark"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/incidents": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "登记遗失或损坏异常",
+        "operationId": "incident",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultIncident"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/checkout": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "现场确认借出并创建借阅记录",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "checkout",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/cancellation": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "取消待审核或待领取预约",
+        "operationId": "cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Remark"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/archive": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "异常已处理后归档业务单",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "archive",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}/approval": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "审核通过并占用副本",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "approve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/incidents/{id}/resolution": {
+      "post": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "登记异常处理结果（模拟处罚与赔偿）",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolution"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses": {
+      "get": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "查询课程列表",
+        "operationId": "courses",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCourse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "新增课程",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "addCourse",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CourseInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCourse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/{id}/books": {
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "关联课程教材",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "link",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkBook"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/copies/{id}/retire": {
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "报废空闲副本",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "retire",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/copies/{id}/repair-completion": {
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "完成副本维修",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "repaired",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "查询图书分类",
+        "operationId": "categories",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListCategory"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "新增图书分类",
+        "description": "允许角色为 ADMIN。",
+        "operationId": "addCategory",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultCategory"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books": {
+      "get": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "书目多条件分页查询",
+        "operationId": "books",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "TEXTBOOK|GENERAL|"
+            }
+          },
+          {
+            "name": "courseId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1,
+              "maximum": 100000,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 12,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageViewBookView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "新增书目",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultBook"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{id}/copies": {
+      "get": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "查看馆藏副本与位置",
+        "operationId": "copies",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListBookCopy"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "登记实物副本",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "addCopy",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultBookCopy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "01 认证与账户"
+        ],
+        "summary": "注册学生账号",
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Register"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultUserView"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "01 认证与账户"
+        ],
+        "summary": "退出并使该用户全部旧凭证失效",
+        "operationId": "logout",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "01 认证与账户"
+        ],
+        "summary": "登录获取 JWT",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Login"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultLoginView"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/books/{id}/availability": {
+      "patch": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "上架或下架书目",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "enabled",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Enabled"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users/{id}/access": {
+      "patch": {
+        "tags": [
+          "04 用户与审计管理"
+        ],
+        "summary": "修改用户角色或账号状态",
+        "description": "允许角色为 ADMIN。",
+        "operationId": "access",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserAccess"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/statistics/turnover": {
+      "get": {
+        "tags": [
+          "05 借阅统计"
+        ],
+        "summary": "分教材、普通图书与全馆计算借阅周转率",
+        "description": "允许角色为 LIBRARIAN、ADMIN。起止日期均计入，最长两年。期间借出次数除以当前有效馆藏册数，分母为零时周转率为 null。",
+        "operationId": "turnover",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultTurnoverView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/statistics/trend": {
+      "get": {
+        "tags": [
+          "05 借阅统计"
+        ],
+        "summary": "按日聚合借阅趋势",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "trend",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/statistics/popular": {
+      "get": {
+        "tags": [
+          "05 借阅统计"
+        ],
+        "summary": "统计期间热门书目",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "popular",
+        "parameters": [
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultListMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/statistics/overview": {
+      "get": {
+        "tags": [
+          "05 借阅统计"
+        ],
+        "summary": "实时业务概览",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "overview",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/rules": {
+      "get": {
+        "tags": [
+          "06 系统状态与规则"
+        ],
+        "summary": "查看当前借阅规则",
+        "operationId": "rules",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultMapStringObject"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/{id}": {
+      "get": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "预约详情、状态时间线与异常记录",
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultReservationDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reservations/summary": {
+      "get": {
+        "tags": [
+          "03 预约与借还流程"
+        ],
+        "summary": "按登录身份统计待办单量",
+        "description": "学生只统计本人。逾期是借阅中的子集，待处理异常按预约单去重。",
+        "operationId": "summary",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultQueueSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "06 系统状态与规则"
+        ],
+        "summary": "数据库连通性健康检查",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultMapStringString"
+                }
+              }
+            }
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "01 认证与账户"
+        ],
+        "summary": "获取当前用户",
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultUserView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "tags": [
+          "04 用户与审计管理"
+        ],
+        "summary": "分页查询用户（不含密码哈希）",
+        "description": "允许角色为 ADMIN。",
+        "operationId": "users",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 32,
+              "minLength": 0
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1,
+              "maximum": 100000,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageViewUserView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/operation-logs": {
+      "get": {
+        "tags": [
+          "04 用户与审计管理"
+        ],
+        "summary": "分页查询关键操作日志",
+        "description": "允许角色为 ADMIN。",
+        "operationId": "logs",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 1,
+              "maximum": 100000,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultPageViewOperationLog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/courses/{id}/books/{bookId}": {
+      "delete": {
+        "tags": [
+          "02 书目、馆藏与课程"
+        ],
+        "summary": "解除课程教材关联",
+        "description": "允许角色为 LIBRARIAN、ADMIN。",
+        "operationId": "unlink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          },
+          {
+            "name": "bookId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64",
+              "exclusiveMinimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResultVoid"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CategoryInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "ResultVoid": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {}
+        }
+      },
+      "BookInput": {
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "isbn": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 0,
+            "refType": null
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 0,
+            "refType": null
+          },
+          "author": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0,
+            "refType": null
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0,
+            "refType": null
+          },
+          "edition": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 0,
+            "refType": null
+          },
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "TEXTBOOK|GENERAL",
+            "refType": null
+          },
+          "price": {
+            "type": "number",
+            "maximum": 99999.99,
+            "minimum": 0,
+            "refType": null
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "author",
+          "categoryId",
+          "edition",
+          "isbn",
+          "kind",
+          "price",
+          "publisher",
+          "title"
+        ]
+      },
+      "Book": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "isbn": {
+            "type": "string",
+            "refType": null
+          },
+          "title": {
+            "type": "string",
+            "refType": null
+          },
+          "author": {
+            "type": "string",
+            "refType": null
+          },
+          "publisher": {
+            "type": "string",
+            "refType": null
+          },
+          "edition": {
+            "type": "string",
+            "refType": null
+          },
+          "kind": {
+            "type": "string",
+            "refType": null
+          },
+          "price": {
+            "type": "number",
+            "refType": null
+          },
+          "description": {
+            "type": "string",
+            "refType": null
+          },
+          "enabled": {
+            "type": "boolean",
+            "refType": null
+          }
+        }
+      },
+      "ResultBook": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Book"
+          }
+        }
+      },
+      "Password": {
+        "type": "object",
+        "properties": {
+          "oldPassword": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 0,
+            "refType": null
+          },
+          "newPassword": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 10,
+            "refType": null
+          }
+        },
+        "required": [
+          "newPassword",
+          "oldPassword"
+        ]
+      },
+      "Reserve": {
+        "type": "object",
+        "properties": {
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "bookId"
+        ]
+      },
+      "Reservation": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "copyId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "status": {
+            "type": "string",
+            "refType": null
+          },
+          "requestKey": {
+            "type": "string",
+            "refType": null
+          },
+          "note": {
+            "type": "string",
+            "refType": null
+          },
+          "pickupDeadline": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          }
+        }
+      },
+      "ResultReservation": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Reservation"
+          }
+        }
+      },
+      "Remark": {
+        "type": "object",
+        "properties": {
+          "remark": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "remark"
+        ]
+      },
+      "IncidentInput": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "LOST|DAMAGE",
+            "refType": null
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "reason",
+          "type"
+        ]
+      },
+      "Incident": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "reservationId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "type": {
+            "type": "string",
+            "refType": null
+          },
+          "status": {
+            "type": "string",
+            "refType": null
+          },
+          "amount": {
+            "type": "number",
+            "refType": null
+          },
+          "reason": {
+            "type": "string",
+            "refType": null
+          },
+          "handlerId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "resolution": {
+            "type": "string",
+            "refType": null
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "resolvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          }
+        }
+      },
+      "ResultIncident": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Incident"
+          }
+        }
+      },
+      "Resolution": {
+        "type": "object",
+        "properties": {
+          "remark": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "remark"
+        ]
+      },
+      "CourseInput": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 0,
+            "refType": null
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0,
+            "refType": null
+          },
+          "major": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0,
+            "refType": null
+          },
+          "semester": {
+            "type": "string",
+            "maxLength": 30,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "code",
+          "major",
+          "name",
+          "semester"
+        ]
+      },
+      "Course": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "code": {
+            "type": "string",
+            "refType": null
+          },
+          "name": {
+            "type": "string",
+            "refType": null
+          },
+          "major": {
+            "type": "string",
+            "refType": null
+          },
+          "semester": {
+            "type": "string",
+            "refType": null
+          }
+        }
+      },
+      "ResultCourse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Course"
+          }
+        }
+      },
+      "LinkBook": {
+        "type": "object",
+        "properties": {
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          }
+        },
+        "required": [
+          "bookId"
+        ]
+      },
+      "Category": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "name": {
+            "type": "string",
+            "refType": null
+          }
+        }
+      },
+      "ResultCategory": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Category"
+          }
+        }
+      },
+      "CopyInput": {
+        "type": "object",
+        "properties": {
+          "barcode": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 0,
+            "refType": null
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "barcode",
+          "location"
+        ]
+      },
+      "BookCopy": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "barcode": {
+            "type": "string",
+            "refType": null
+          },
+          "location": {
+            "type": "string",
+            "refType": null
+          },
+          "status": {
+            "type": "string",
+            "refType": null
+          }
+        }
+      },
+      "ResultBookCopy": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookCopy"
+          }
+        }
+      },
+      "Register": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "[A-Za-z0-9_]{4,32}",
+            "refType": null
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 10,
+            "refType": null
+          },
+          "displayName": {
+            "type": "string",
+            "maxLength": 40,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "displayName",
+          "password",
+          "username"
+        ]
+      },
+      "ResultUserView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/UserView"
+          }
+        }
+      },
+      "UserView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "username": {
+            "type": "string",
+            "refType": null
+          },
+          "displayName": {
+            "type": "string",
+            "refType": null
+          },
+          "role": {
+            "type": "string",
+            "refType": null
+          },
+          "enabled": {
+            "type": "boolean",
+            "refType": null
+          }
+        }
+      },
+      "Login": {
+        "type": "object",
+        "properties": {
+          "username": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 0,
+            "refType": null
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 0,
+            "refType": null
+          }
+        },
+        "required": [
+          "password",
+          "username"
+        ]
+      },
+      "LoginView": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "refType": null
+          },
+          "tokenType": {
+            "type": "string",
+            "refType": null
+          },
+          "expiresIn": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserView",
+            "refType": "UserView"
+          }
+        }
+      },
+      "ResultLoginView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/LoginView"
+          }
+        }
+      },
+      "Enabled": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "refType": null
+          }
+        },
+        "required": [
+          "enabled"
+        ]
+      },
+      "UserAccess": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "STUDENT|LIBRARIAN|ADMIN",
+            "refType": null
+          },
+          "enabled": {
+            "type": "boolean",
+            "refType": null
+          }
+        },
+        "required": [
+          "enabled",
+          "role"
+        ]
+      },
+      "KindTurnover": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "refType": null
+          },
+          "borrowCount": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "currentCirculatingCopies": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "turnover": {
+            "type": "number",
+            "refType": null
+          }
+        }
+      },
+      "ResultTurnoverView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TurnoverView"
+          }
+        }
+      },
+      "TurnoverView": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "refType": null
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "refType": null
+          },
+          "borrowCount": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "currentCirculatingCopies": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "turnover": {
+            "type": "number",
+            "refType": null
+          },
+          "unit": {
+            "type": "string",
+            "refType": null
+          },
+          "definition": {
+            "type": "string",
+            "refType": null
+          },
+          "byKind": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KindTurnover"
+            },
+            "refType": "KindTurnover"
+          }
+        }
+      },
+      "ResultListMapStringObject": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": {}
+            }
+          }
+        }
+      },
+      "ResultMapStringObject": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {}
+          }
+        }
+      },
+      "PageViewReservationView": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReservationView"
+            },
+            "refType": "ReservationView"
+          }
+        }
+      },
+      "ReservationView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "userId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "bookId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "copyId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "displayName": {
+            "type": "string",
+            "refType": null
+          },
+          "title": {
+            "type": "string",
+            "refType": null
+          },
+          "barcode": {
+            "type": "string",
+            "refType": null
+          },
+          "location": {
+            "type": "string",
+            "refType": null
+          },
+          "openIncidents": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "status": {
+            "type": "string",
+            "refType": null
+          },
+          "note": {
+            "type": "string",
+            "refType": null
+          },
+          "pickupDeadline": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "borrowedAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "dueAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "returnedAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          },
+          "overdue": {
+            "type": "boolean",
+            "refType": null
+          }
+        }
+      },
+      "ResultPageViewReservationView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageViewReservationView"
+          }
+        }
+      },
+      "ReservationDetail": {
+        "type": "object",
+        "properties": {
+          "reservation": {
+            "$ref": "#/components/schemas/ReservationView",
+            "refType": "ReservationView"
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusLog"
+            },
+            "refType": "StatusLog"
+          },
+          "incidents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Incident"
+            },
+            "refType": "Incident"
+          }
+        }
+      },
+      "ResultReservationDetail": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/ReservationDetail"
+          }
+        }
+      },
+      "StatusLog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "reservationId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "fromStatus": {
+            "type": "string",
+            "refType": null
+          },
+          "toStatus": {
+            "type": "string",
+            "refType": null
+          },
+          "operatorId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "remark": {
+            "type": "string",
+            "refType": null
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          }
+        }
+      },
+      "QueueSummary": {
+        "type": "object",
+        "properties": {
+          "pending": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "ready": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "borrowed": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "overdue": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "unresolved": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          }
+        }
+      },
+      "ResultQueueSummary": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/QueueSummary"
+          }
+        }
+      },
+      "ResultMapStringString": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "ResultListCourse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Course"
+            }
+          }
+        }
+      },
+      "ResultListCategory": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Category"
+            }
+          }
+        }
+      },
+      "BookView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "categoryId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "categoryName": {
+            "type": "string",
+            "refType": null
+          },
+          "isbn": {
+            "type": "string",
+            "refType": null
+          },
+          "title": {
+            "type": "string",
+            "refType": null
+          },
+          "author": {
+            "type": "string",
+            "refType": null
+          },
+          "publisher": {
+            "type": "string",
+            "refType": null
+          },
+          "edition": {
+            "type": "string",
+            "refType": null
+          },
+          "kind": {
+            "type": "string",
+            "refType": null
+          },
+          "price": {
+            "type": "number",
+            "refType": null
+          },
+          "description": {
+            "type": "string",
+            "refType": null
+          },
+          "enabled": {
+            "type": "boolean",
+            "refType": null
+          },
+          "totalCopies": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "availableCopies": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          }
+        }
+      },
+      "PageViewBookView": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookView"
+            },
+            "refType": "BookView"
+          }
+        }
+      },
+      "ResultPageViewBookView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageViewBookView"
+          }
+        }
+      },
+      "ResultBookView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/BookView"
+          }
+        }
+      },
+      "ResultListBookCopy": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookCopy"
+            }
+          }
+        }
+      },
+      "PageViewUserView": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UserView"
+            },
+            "refType": "UserView"
+          }
+        }
+      },
+      "ResultPageViewUserView": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageViewUserView"
+          }
+        }
+      },
+      "OperationLog": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "operatorId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "action": {
+            "type": "string",
+            "refType": null
+          },
+          "targetType": {
+            "type": "string",
+            "refType": null
+          },
+          "targetId": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "remark": {
+            "type": "string",
+            "refType": null
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "refType": null
+          }
+        }
+      },
+      "PageViewOperationLog": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int64",
+            "refType": null
+          },
+          "page": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "size": {
+            "type": "integer",
+            "format": "int32",
+            "refType": null
+          },
+          "records": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OperationLog"
+            },
+            "refType": "OperationLog"
+          }
+        }
+      },
+      "ResultPageViewOperationLog": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/PageViewOperationLog"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

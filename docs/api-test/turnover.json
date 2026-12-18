@@ -1,0 +1,23 @@
+{
+  "start": "2026-09-16",
+  "end": "2026-12-14",
+  "borrowCount": 11,
+  "currentCirculatingCopies": 60,
+  "turnover": 0.1833,
+  "unit": "次/册",
+  "definition": "期间借出次数 ÷ 查询时有效馆藏册数。计入可借、保留、借出和维修，排除遗失与报废。有效馆藏为零时无周转率。",
+  "byKind": [
+    {
+      "kind": "TEXTBOOK",
+      "borrowCount": 10,
+      "currentCirculatingCopies": 30,
+      "turnover": 0.3333
+    },
+    {
+      "kind": "GENERAL",
+      "borrowCount": 1,
+      "currentCirculatingCopies": 30,
+      "turnover": 0.0333
+    }
+  ]
+}

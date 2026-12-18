@@ -1,0 +1,168 @@
+{
+  "recordedAt": "2026-12-14T20:28:23+08:00",
+  "runner": "Chrome / Playwright",
+  "port": 18181,
+  "source": "GET /api/reservations/{id} and book_copy after both archives",
+  "reservations": [
+    {
+      "reservation": {
+        "id": 21,
+        "userId": 3,
+        "bookId": 20,
+        "copyId": 58,
+        "displayName": "同学01（模拟）",
+        "title": "人工智能基础",
+        "barcode": "SX-020-01",
+        "location": "主馆 3 层 / 20 架",
+        "openIncidents": 0,
+        "status": "ARCHIVED",
+        "note": "课程拓展阅读",
+        "pickupDeadline": "2026-12-15T20:28:08",
+        "createdAt": "2026-12-14T20:28:06",
+        "borrowedAt": "2026-12-14T20:28:08",
+        "dueAt": "2027-01-13T20:28:08",
+        "returnedAt": "2026-12-14T20:28:09",
+        "overdue": false
+      },
+      "timeline": [
+        {
+          "id": 61,
+          "reservationId": 21,
+          "toStatus": "PENDING",
+          "operatorId": 3,
+          "remark": "提交预约",
+          "createdAt": "2026-12-14T20:28:06"
+        },
+        {
+          "id": 62,
+          "reservationId": 21,
+          "fromStatus": "PENDING",
+          "toStatus": "READY",
+          "operatorId": 2,
+          "remark": "审核通过，保留副本 SX-020-01",
+          "createdAt": "2026-12-14T20:28:08"
+        },
+        {
+          "id": 63,
+          "reservationId": 21,
+          "fromStatus": "READY",
+          "toStatus": "BORROWED",
+          "operatorId": 2,
+          "remark": "现场核验并借出",
+          "createdAt": "2026-12-14T20:28:09"
+        },
+        {
+          "id": 64,
+          "reservationId": 21,
+          "fromStatus": "BORROWED",
+          "toStatus": "RETURNED",
+          "operatorId": 2,
+          "remark": "归还验收通过，副本恢复可借",
+          "createdAt": "2026-12-14T20:28:09"
+        },
+        {
+          "id": 65,
+          "reservationId": 21,
+          "fromStatus": "RETURNED",
+          "toStatus": "ARCHIVED",
+          "operatorId": 2,
+          "remark": "手续与异常处理完成，归档保留历史",
+          "createdAt": "2026-12-14T20:28:09"
+        }
+      ],
+      "incidents": []
+    },
+    {
+      "reservation": {
+        "id": 22,
+        "userId": 3,
+        "bookId": 19,
+        "copyId": 55,
+        "displayName": "同学01（模拟）",
+        "title": "校园阅读指南",
+        "barcode": "SX-019-01",
+        "location": "主馆 2 层 / 19 架",
+        "openIncidents": 0,
+        "status": "ARCHIVED",
+        "note": "",
+        "pickupDeadline": "2026-12-15T20:28:17",
+        "createdAt": "2026-12-14T20:28:16",
+        "borrowedAt": "2026-12-14T20:28:17",
+        "dueAt": "2027-01-13T20:28:17",
+        "overdue": false
+      },
+      "timeline": [
+        {
+          "id": 66,
+          "reservationId": 22,
+          "toStatus": "PENDING",
+          "operatorId": 3,
+          "remark": "提交预约",
+          "createdAt": "2026-12-14T20:28:17"
+        },
+        {
+          "id": 67,
+          "reservationId": 22,
+          "fromStatus": "PENDING",
+          "toStatus": "READY",
+          "operatorId": 2,
+          "remark": "审核通过，保留副本 SX-019-01",
+          "createdAt": "2026-12-14T20:28:17"
+        },
+        {
+          "id": 68,
+          "reservationId": 22,
+          "fromStatus": "READY",
+          "toStatus": "BORROWED",
+          "operatorId": 2,
+          "remark": "现场核验并借出",
+          "createdAt": "2026-12-14T20:28:18"
+        },
+        {
+          "id": 69,
+          "reservationId": 22,
+          "fromStatus": "BORROWED",
+          "toStatus": "LOST_PENDING",
+          "operatorId": 2,
+          "remark": "登记遗失，等待模拟赔偿处理",
+          "createdAt": "2026-12-14T20:28:18"
+        },
+        {
+          "id": 70,
+          "reservationId": 22,
+          "fromStatus": "LOST_PENDING",
+          "toStatus": "ARCHIVED",
+          "operatorId": 2,
+          "remark": "手续与异常处理完成，归档保留历史",
+          "createdAt": "2026-12-14T20:28:23"
+        }
+      ],
+      "incidents": [
+        {
+          "id": 11,
+          "reservationId": 22,
+          "type": "LOST",
+          "status": "RESOLVED",
+          "amount": 49.0,
+          "reason": "模拟遗失，登记赔偿",
+          "handlerId": 2,
+          "resolution": "已登记模拟赔偿",
+          "createdAt": "2026-12-14T20:28:18",
+          "resolvedAt": "2026-12-14T20:28:22"
+        }
+      ]
+    }
+  ],
+  "finalCopies": [
+    [
+      "55",
+      "SX-019-01",
+      "LOST"
+    ],
+    [
+      "58",
+      "SX-020-01",
+      "AVAILABLE"
+    ]
+  ]
+}

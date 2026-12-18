@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#104739" />
+    <title>书循 · 校园借阅</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/mark.svg" />
+    <link rel="stylesheet" href="/app.css?v=1214b" />
+    <script defer src="/app.js?v=1214b"></script>
+    <script defer src="/management.js?v=1214b"></script>
+  </head>
+  <body>
+    <section id="login-screen" class="login-screen">
+      <div class="login-story">
+        <span class="brand"
+          ><img src="/assets/mark.svg" width="43" height="43" alt="" /><span
+            >书循<small>SHUXUN LIBRARY</small></span
+          ></span
+        >
+        <div class="story-content">
+          <p>校园教材与图书借阅预约平台</p>
+          <h1>让每一本书，<br />开启下一段旅程。</h1>
+        </div>
+      </div>
+      <div class="login-panel">
+        <div class="login-card">
+          <h2>欢迎回来</h2>
+          <p class="muted">登录书循，查找馆藏、预约图书或管理借阅。</p>
+          <div class="account-switch" role="group" aria-label="快速填入演示账号">
+            <button data-account="student01" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#graduation-cap"></use></svg
+              >学生
+            </button>
+            <button data-account="librarian_demo" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#library-big"></use></svg>馆员
+            </button>
+            <button data-account="admin_demo" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#shield-check"></use></svg
+              >管理员
+            </button>
+          </div>
+          <form id="login-form">
+            <label for="username">账号</label>
+            <div class="input-wrap">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#user-round"></use></svg
+              ><input
+                id="username"
+                autocomplete="username"
+                required
+                value="student01"
+                maxlength="32"
+                placeholder="请输入账号"
+              />
+            </div>
+            <label for="password">密码</label>
+            <div class="input-wrap">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock-keyhole"></use></svg
+              ><input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                maxlength="64"
+                placeholder="请输入密码"
+              /><button type="button" class="icon-btn" id="show-password" aria-label="显示密码">
+                <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#eye"></use></svg>
+              </button>
+            </div>
+            <p id="login-error" class="error" role="alert"></p>
+            <button class="primary wide" type="submit">
+              登录书循
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+            </button>
+          </form>
+          <div class="register">
+            还没有账号？ <button id="register-open" class="link">注册学生账号</button>
+          </div>
+        </div>
+        <div class="login-note">教学演示环境 <i></i> 所有业务数据均为模拟</div>
+      </div>
+    </section>
+    <div id="app" class="shell hidden">
+      <header class="topbar">
+        <div class="container">
+          <span class="brand"
+            ><img src="/assets/mark.svg" width="43" height="43" alt="" /><span
+              >书循<small>SHUXUN LIBRARY</small></span
+            ></span
+          >
+          <nav id="navigation" aria-label="主导航"></nav>
+          <div class="utility">
+            <button id="rules-open" aria-label="借阅规则与帮助" title="借阅规则与帮助">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#circle-help"></use></svg
+              ><span>借阅规则</span>
+            </button>
+            <span class="divider"></span>
+            <div class="profile">
+              <span id="avatar"></span>
+              <div><b id="profile-name"></b><small id="profile-role"></small></div>
+            </div>
+            <button id="change-password" class="icon-btn" aria-label="修改密码" title="修改密码">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#lock-keyhole"></use></svg><span>修改密码</span>
+            </button>
+            <button id="logout" class="icon-btn" aria-label="退出登录" title="退出登录">
+              <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#log-out"></use></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="container" id="content"></main>
+      <footer class="container main-footer">
+        <span>书循 · 校园教材与图书借阅预约平台</span
+        ><a href="/doc.html" target="_blank" rel="noopener"
+          >接口文档
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#external-link"></use></svg
+        ></a>
+      </footer>
+    </div>
+    <dialog id="modal" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button id="modal-close" class="icon-btn" aria-label="关闭" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#x"></use></svg>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

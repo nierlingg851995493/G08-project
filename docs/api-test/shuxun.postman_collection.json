@@ -1,0 +1,2780 @@
+{
+  "info": {
+    "name": "G08 · 书循 T20 | 42 个接口顺序验收",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "整套按顺序运行。仅在单独的已初始化测试库执行。需设置 baseUrl 和 demoPassword。学生、教材、分类、课程及业务单均使用自动生成的模拟数据。"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (pm.info.requestName.startsWith('01 ')) {",
+          " const id=pm.variables.replaceIn('{{$randomUUID}}').replace(/-/g,'').slice(0,12);",
+          " pm.variables.set('runId',id);pm.variables.set('student_a','pm_a_'+id);pm.variables.set('student_b','pm_b_'+id);",
+          " pm.variables.set('newPassword',pm.variables.replaceIn('{{$randomUUID}}'));pm.variables.set('test_isbn','PM-'+id);pm.variables.set('test_barcode','PM-COPY-'+id);",
+          " pm.variables.set('today',new Date(Date.now()+8*3600000).toISOString().slice(0,10));",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 健康检查",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('数据库就绪',()=>pm.expect(payload.data.database).to.eql('UP'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 馆员登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"librarian_demo\", \"password\": \"{{demoPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('staff_token',payload.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 注册学生A",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{student_a}}\", \"password\": \"{{newPassword}}\", \"displayName\": \"Postman学生A（模拟）\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('固定学生角色',()=>pm.expect(payload.data.role).to.eql('STUDENT'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 学生A登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{student_a}}\", \"password\": \"{{newPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('student_token',payload.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 注册学生B",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{student_b}}\", \"password\": \"{{newPassword}}\", \"displayName\": \"Postman学生B（模拟）\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 学生B登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{student_b}}\", \"password\": \"{{newPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('other_token',payload.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 馆员新增教材",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"categoryId\": 1, \"isbn\": \"{{test_isbn}}\", \"title\": \"接口验收教材（模拟）\", \"author\": \"模拟编写组\", \"publisher\": \"模拟出版社\", \"edition\": \"第1版\", \"kind\": \"TEXTBOOK\", \"price\": 50, \"description\": \"由Postman自动验收创建\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('book_id',payload.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 登记一个实物副本",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/copies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"barcode\": \"{{test_barcode}}\", \"location\": \"接口测试区\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('copy_id',payload.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 学生提交预约",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}_first"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\", \"note\": \"Postman验收\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('reservation_id',payload.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 学生工作台仅计本人申请",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/summary"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('本人有一条待审',()=>pm.expect(payload.data.pending).to.eql(1));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 重复请求返回同一单",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}_first"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\", \"note\": \"Postman验收\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('幂等重放',()=>pm.expect(String(payload.data.id)).to.eql(String(pm.variables.get('reservation_id'))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 另一学生读取他人单据被拒绝",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 其他学生待办不包含该申请",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/summary"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('他人待审为零',()=>pm.expect(payload.data.pending).to.eql(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 学生不能审核",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/approval"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 未审核直接借出被拒绝",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 馆员审核并占用副本",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/approval"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 按条码和状态定位待领副本",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations?status=READY&q={{test_barcode}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('条码唯一定位并提供取书位置',()=>{pm.expect(payload.data.total).to.eql(1);pm.expect(payload.data.records[0].location).to.eql('接口测试区');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 现场确认借出",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 重复借出被拒绝",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 验证借阅状态和应还时间",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('处于借阅中且有应还时间',()=>{pm.expect(payload.data.reservation.status).to.eql('BORROWED');pm.expect(payload.data.reservation.dueAt).to.be.a('string');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 归还验收",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/return"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 完成归档",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}/archive"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 完整五状态时间线",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{reservation_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('五状态依次保存',()=>pm.expect(payload.data.timeline.map(x=>x.toStatus)).to.eql(['PENDING','READY','BORROWED','RETURNED','ARCHIVED']));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 借阅周转率统计",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/statistics/turnover?start={{today}}&end={{today}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('口径和单位明确',()=>{pm.expect(payload.data.unit).to.eql('次/册');pm.expect(payload.data.borrowCount).to.be.at.least(1);pm.expect(payload.data.definition).to.include('查询时');});",
+              "pm.test('按馆藏类型汇总借出次数和册数',()=>{const v=payload.data;pm.expect(v.byKind.reduce((n,x)=>n+x.borrowCount,0)).to.eql(v.borrowCount);pm.expect(v.byKind.reduce((n,x)=>n+x.currentCirculatingCopies,0)).to.eql(v.currentCirculatingCopies);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 学生无权查询全馆统计",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/statistics/turnover?start={{today}}&end={{today}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('识别角色越权',()=>pm.expect(payload.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "26 再次预约测试异常分支",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}_second"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\", \"note\": \"Postman验收\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('lost_reservation_id',payload.data.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "27 异常分支审核",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{lost_reservation_id}}/approval"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "28 异常分支借出",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{lost_reservation_id}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "29 登记遗失",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{lost_reservation_id}}/incidents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\": \"LOST\", \"reason\": \"接口自动化模拟遗失\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.variables.set('incident_id',payload.data.id);",
+              "pm.test('模拟赔偿等于书目定价',()=>pm.expect(payload.data.amount).to.eql(50));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "30 待处理异常出现在工作台",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations?unresolved=true&q={{test_barcode}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('一笔待处理业务',()=>{pm.expect(payload.data.total).to.eql(1);pm.expect(payload.data.records[0].openIncidents).to.eql(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "31 未处理遗失不能归档",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{lost_reservation_id}}/archive"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409',()=>pm.response.to.have.status(409));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "32 登记模拟赔偿结果",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/incidents/{{incident_id}}/resolution",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"remark\": \"模拟赔偿已登记，无真实支付\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "33 结清后待办消失",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations?unresolved=true&q={{test_barcode}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('列表已清空',()=>pm.expect(payload.data.total).to.eql(0));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "34 遗失业务归档",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{lost_reservation_id}}/archive"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "35 赔偿不会恢复遗失库存",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/copies"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('实物仍为遗失',()=>pm.expect(payload.data[0].status).to.eql('LOST'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "36 无Token不能检索",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/books"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "37 馆员不能管理账号权限",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/users"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "38 馆员无权调阅全局操作日志",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/operation-logs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 403',()=>pm.response.to.have.status(403));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));",
+              "pm.test('日志只允许管理员查看',()=>pm.expect(payload.code).to.eql('FORBIDDEN'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "39 无效参数被拒绝",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "40 缺失统计日期被拒绝",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/statistics/trend"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400',()=>pm.response.to.have.status(400));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "41 退出登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/logout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "42 旧Token立即失效",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{student_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+              "const payload=pm.response.json();",
+              "pm.test('统一响应结构',()=>pm.expect(payload).to.have.all.keys('code','message',...(payload.data!==undefined?['data']:[])));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "43 管理员登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"admin_demo\", \"password\": \"{{demoPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.variables.set('admin_token',d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "44 查询学生 B 的身份",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('查询学生 B 的身份',()=>{pm.expect(d.role).to.eql('STUDENT');});",
+              "pm.variables.set('reader_id',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "45 获取借阅规则",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/rules"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('获取借阅规则',()=>{pm.expect(d.borrowDays).to.be.above(0);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "46 管理员新增分类",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/categories",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"验收分类{{runId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.variables.set('category_id',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "47 更新分类名称",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/categories/{{category_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"课程分类{{runId}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "48 确认分类更名",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/categories"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('确认分类更名',()=>{pm.expect(d.some(x=>x.name==='课程分类'+pm.variables.get('runId'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "49 新增课程",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"code\": \"T20-{{runId}}\", \"name\": \"验收课程\", \"major\": \"软件工程\", \"semester\": \"秋季\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.variables.set('course_id',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "50 校验课程列表",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('校验课程列表',()=>{pm.expect(d.some(x=>x.id==pm.variables.get('course_id'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "51 修改教材分类与版次",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"categoryId\": \"{{category_id}}\", \"isbn\": \"{{test_isbn}}\", \"title\": \"接口验收教材（模拟）\", \"author\": \"模拟编写组\", \"publisher\": \"模拟出版社\", \"edition\": \"第2版\", \"kind\": \"TEXTBOOK\", \"price\": 50, \"description\": \"模拟教材\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('修改教材分类与版次',()=>{pm.expect(d.edition).to.eql('第2版');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "52 绑定课程教材",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses/{{course_id}}/books",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "53 组合筛选课程与分类",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books?categoryId={{category_id}}&kind=TEXTBOOK&courseId={{course_id}}&page=1&size=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('组合筛选课程与分类',()=>{pm.expect(d.total).to.eql(1);pm.expect(d.records[0].id).to.eql(Number(pm.variables.get('book_id')));});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "54 解除课程教材关联",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/courses/{{course_id}}/books/{{book_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "55 图书下架",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/availability",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"enabled\": false}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "56 学生不可见下架书目",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404',()=>pm.response.to.have.status(404));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 NOT_FOUND',()=>pm.expect(p.code).to.eql('NOT_FOUND'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "57 图书上架",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/availability",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"enabled\": true}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "58 补充维修测试用副本",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/copies",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"barcode\": \"FIX-{{runId}}\", \"location\": \"验收区 02\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.variables.set('fix_id',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "59 核对可借副本数量",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('核对可借副本数量',()=>{pm.expect(d.availableCopies).to.eql(1);pm.expect(d.totalCopies).to.eql(2);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "60 学生 B 提交待驳回申请",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}_reject"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\", \"note\": \"补充流程验收\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('学生 B 提交待驳回申请',()=>{pm.expect(d.status).to.eql('PENDING');});",
+              "pm.variables.set('sid',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "61 馆员填写理由并驳回",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/rejection",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"remark\": \"模拟资料不全\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "62 检查驳回理由",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('检查驳回理由',()=>{pm.expect(d.reservation.status).to.eql('REJECTED');pm.expect(d.timeline[1].remark).to.eql('模拟资料不全');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "63 学生 B 提交待取消申请",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}_cancel"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\", \"note\": \"补充流程验收\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('学生 B 提交待取消申请',()=>{pm.expect(d.status).to.eql('PENDING');});",
+              "pm.variables.set('sid',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "64 取消前保留副本",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/approval"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "65 学生本人取消待领单",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/cancellation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"remark\": \"模拟行程变更\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "66 取消后释放副本",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('取消后释放副本',()=>{pm.expect(d.availableCopies).to.eql(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "67 学生 B 提交损坏分支申请",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{runId}}_damage"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookId\": \"{{book_id}}\", \"note\": \"补充流程验收\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('学生 B 提交损坏分支申请',()=>{pm.expect(d.status).to.eql('PENDING');});",
+              "pm.variables.set('sid',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "68 损坏分支审核",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/approval"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "69 损坏分支借出",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/checkout"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "70 登记损坏并计算定价的 20%",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/incidents",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\": \"DAMAGE\", \"reason\": \"模拟封面损坏\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('登记损坏并计算定价的 20%',()=>{pm.expect(d.amount).to.eql(10);});",
+              "pm.variables.set('damage_id',d.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "71 归还时送修",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/return"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "72 登记损坏赔偿处理结果",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/incidents/{{damage_id}}/resolution",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"remark\": \"已登记模拟损坏赔偿\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "73 损坏业务归档",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reservations/{{sid}}/archive"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "74 赔偿结清后仍处于维修状态",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/copies"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('赔偿结清后仍处于维修状态',()=>{pm.expect(d.find(x=>x.id==pm.variables.get('fix_id')).status).to.eql('REPAIR');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "75 维修完成",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/copies/{{fix_id}}/repair-completion"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "76 维修后可借",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('维修后可借',()=>{pm.expect(d.availableCopies).to.eql(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "77 报废空闲副本",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/copies/{{fix_id}}/retire"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "78 核对报废状态",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/books/{{book_id}}/copies"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('核对报废状态',()=>{pm.expect(d.find(x=>x.id==pm.variables.get('fix_id')).status).to.eql('RETIRED');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "79 借阅概览",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/statistics/overview"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('借阅概览',()=>{pm.expect(d.books).to.be.greaterThan(0);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "80 当日借出趋势",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/statistics/trend?start={{today}}&end={{today}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('当日借出趋势',()=>{pm.expect(d.length).to.be.at.least(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "81 当日热门排行",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{staff_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/statistics/popular?start={{today}}&end={{today}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('当日热门排行',()=>{pm.expect(d.length).to.be.at.least(1);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "82 管理员查询本轮学生",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/users?q={{student_b}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('管理员查询本轮学生',()=>{pm.expect(d.total).to.eql(1);pm.expect(d.records[0]).to.not.have.property('passwordHash');});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "83 学生 B 修改密码",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"oldPassword\": \"{{newPassword}}\", \"newPassword\": \"{{newPassword}}-2\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "84 改密后旧令牌失效",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 TOKEN_INVALID',()=>pm.expect(p.code).to.eql('TOKEN_INVALID'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "85 用新密码登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{student_b}}\", \"password\": \"{{newPassword}}-2\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.variables.set('other_token',d.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "86 管理员停用本轮学生",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/users/{{reader_id}}/access",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"role\": \"STUDENT\", \"enabled\": false}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "87 停用后拒绝访问",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{other_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401',()=>pm.response.to.have.status(401));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 TOKEN_INVALID',()=>pm.expect(p.code).to.eql('TOKEN_INVALID'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "88 核对管理审计记录",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/admin/operation-logs?page=1&size=20"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "const p=pm.response.json(),d=p.data;",
+              "pm.test('业务码 OK',()=>pm.expect(p.code).to.eql('OK'));",
+              "pm.test('核对管理审计记录',()=>{pm.expect(d.records.some(x=>x.action==='UPDATE_ACCESS'&&x.targetId==pm.variables.get('reader_id'))).to.be.true;});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

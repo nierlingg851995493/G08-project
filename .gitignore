@@ -1,0 +1,29 @@
+# Local environment and IDE
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+*.properties.local
+**/application-local.*
+**/test.properties
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.postman_environment.json
+runtime/
+target/
+*.class
+*.jar
+*.zip
+~$*
+# Course-only material
+/docs/contribution-table.md
+/docs/ai-usage-statement.md
+/*.docx
+/*.pptx
+/*.mp4

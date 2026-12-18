@@ -1,0 +1,6073 @@
+<!DOCTYPE HTML PUBLIC "-// W3C//DTD HTML 4.0 Transitional//EN">
+  <html>
+  <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+      <title>导出Swagger文档到Word</title>
+      <script src="https:// cdn.bootcss.com/jquery/3.2.1/jquery.min.js"></script>
+      <style type="text/css">
+          .knife4j-word-body{
+              width: 90%;
+              margin: 20px auto;
+              font-family:"宋体";
+              font-size: 16px;
+          }
+          .knife4j-word-row{
+              position: relative;
+              height: auto;
+              margin-right: 0;
+              margin-left: 0;
+              zoom: 1;
+              display: block;
+              box-sizing: border-box;
+          }
+          .knife4j-word-line{
+              height: 35px;
+              line-height:35px;
+          }
+          .knife4j-word-divider{
+              height: 1px;
+              background: #e8e8e8;
+              border-bottom: 1px solid #e8e8e8;
+          }
+          .knife4j-word-title{
+              font-weight: 600;
+              font-size: 18px;
+              margin-top: 15px;
+              border-left: 3px solid #00ab6d;
+          }
+          .knife4j-word-api{
+              margin-top: 10px;
+          }
+          .knife4j-word-content{
+              margin-top: 10px;
+          }
+          .knife4j-word-code-editor{
+              border: #ccc 1px solid;
+              border-left-width: 4px;
+              background-color: #fefefe;
+              box-shadow: 0 0 4px #eee;
+              word-break: break-all;
+              word-wrap: break-word;
+              color: #444;
+          }
+          .knife4j-word-code-editor .string { color: green; }        /*字符串的样式*/
+          .knife4j-word-code-editor .number { color: darkorange; }    /*数字的样式*/
+          .knife4j-word-code-editor .boolean { color: blue; }        /*布尔型数据的样式*/
+          .knife4j-word-code-editor .null { color: magenta; }        /*null值的样式*/
+          .knife4j-word-code-editor .key { color: red; }            /*key值的样式*/
+          .knife4j-word-method{
+              font-size: 14px;
+              font-weight: 600;
+              margin-right: 10px;
+              text-align: center;
+              border-radius: 3px;
+              text-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+          }
+          .knife4j-word-table{
+              width: 120%;
+              border: 1px solid #c7c4c4;
+              border-collapse: collapse;
+          }
+          .knife4j-word-table tr{
+              border: 1px solid #c7c4c4;
+              height: 40px;
+          }
+          .knife4j-word-table th{
+              border: 1px solid #c7c4c4;
+              background-color: #dfdada;
+          }
+          .knife4j-word-table td{
+              border: 1px solid #c7c4c4;
+          }
+      </style>
+  </head>
+  <body>
+  <div class="knife4j-word-body">
+<h1>1.项目说明</h1>
+<div class="knife4j-word-row">
+<div class="knife4j-word-line"><strong>标题</strong>:书循 · 校园教材与图书借阅预约平台</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>简介</strong>:书循 · 校园教材与图书借阅预约平台</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>作者</strong>:<code></code></div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>HOST</strong>:http://127.0.0.1:8080</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>basePath</strong>:/</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>termsOfService</strong>:</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>联系人</strong>:</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>Version</strong>:1.0.0</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>GroupName</strong>:default</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>分组Url</strong>:/v3/api-docs</div>
+<div class="knife4j-word-divider"></div>
+<div class="knife4j-word-line"><strong>分组Location</strong>:/v3/api-docs</div>
+<div class="knife4j-word-divider"></div>
+</div>
+
+
+<h1>2.接口列表</h1>
+<h2>2.102 书目、馆藏与课程</h2>
+
+
+
+
+<h3>2.1.1更新图书分类</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">PUT</span>&nbsp;&nbsp;<code>/api/categories/{id}</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"name":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>categoryInput</td>
+<td>CategoryInput</td>
+<td>body</td>
+<td>true</td>
+<td>CategoryInput</td>
+<td>CategoryInput</td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.2书目详情及可借副本数量</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/books/{id}</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultBookView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>BookView</td>
+<td>BookView</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;categoryId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;categoryName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;isbn</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;title</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;author</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;publisher</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;edition</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;kind</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;price</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;description</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;totalCopies</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;availableCopies</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"categoryId":</span> <span class="number">0</span>,
+		<span class="key">"categoryName":</span> <span class="string">""</span>,
+		<span class="key">"isbn":</span> <span class="string">""</span>,
+		<span class="key">"title":</span> <span class="string">""</span>,
+		<span class="key">"author":</span> <span class="string">""</span>,
+		<span class="key">"publisher":</span> <span class="string">""</span>,
+		<span class="key">"edition":</span> <span class="string">""</span>,
+		<span class="key">"kind":</span> <span class="string">""</span>,
+		<span class="key">"price":</span> <span class="number">0</span>,
+		<span class="key">"description":</span> <span class="string">""</span>,
+		<span class="key">"enabled":</span> <span class="boolean">true</span>,
+		<span class="key">"totalCopies":</span> <span class="number">0</span>,
+		<span class="key">"availableCopies":</span> <span class="number">0</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.3更新书目信息</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">PUT</span>&nbsp;&nbsp;<code>/api/books/{id}</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"categoryId":</span> <span class="number">0</span>,
+  <span class="key">"isbn":</span> <span class="string">""</span>,
+  <span class="key">"title":</span> <span class="string">""</span>,
+  <span class="key">"author":</span> <span class="string">""</span>,
+  <span class="key">"publisher":</span> <span class="string">""</span>,
+  <span class="key">"edition":</span> <span class="string">""</span>,
+  <span class="key">"kind":</span> <span class="string">""</span>,
+  <span class="key">"price":</span> <span class="number">0</span>,
+  <span class="key">"description":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>bookInput</td>
+<td>BookInput</td>
+<td>body</td>
+<td>true</td>
+<td>BookInput</td>
+<td>BookInput</td>
+</tr>
+<tr>
+<td>&nbsp;categoryId</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;isbn</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;title</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;author</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;publisher</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;edition</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;kind</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;price</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;description</td>
+<td></td>
+<td></td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultBook</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>Book</td>
+<td>Book</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;categoryId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;isbn</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;title</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;author</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;publisher</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;edition</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;kind</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;price</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;description</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"categoryId":</span> <span class="number">0</span>,
+		<span class="key">"isbn":</span> <span class="string">""</span>,
+		<span class="key">"title":</span> <span class="string">""</span>,
+		<span class="key">"author":</span> <span class="string">""</span>,
+		<span class="key">"publisher":</span> <span class="string">""</span>,
+		<span class="key">"edition":</span> <span class="string">""</span>,
+		<span class="key">"kind":</span> <span class="string">""</span>,
+		<span class="key">"price":</span> <span class="number">0</span>,
+		<span class="key">"description":</span> <span class="string">""</span>,
+		<span class="key">"enabled":</span> <span class="boolean">true</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.4查询课程列表</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/courses</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultListCourse</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>array</td>
+<td>Course</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;major</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;semester</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> [
+		{
+			<span class="key">"id":</span> <span class="number">0</span>,
+			<span class="key">"code":</span> <span class="string">""</span>,
+			<span class="key">"name":</span> <span class="string">""</span>,
+			<span class="key">"major":</span> <span class="string">""</span>,
+			<span class="key">"semester":</span> <span class="string">""</span>
+		}
+	]
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.5新增课程</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/courses</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"code":</span> <span class="string">""</span>,
+  <span class="key">"name":</span> <span class="string">""</span>,
+  <span class="key">"major":</span> <span class="string">""</span>,
+  <span class="key">"semester":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>courseInput</td>
+<td>CourseInput</td>
+<td>body</td>
+<td>true</td>
+<td>CourseInput</td>
+<td>CourseInput</td>
+</tr>
+<tr>
+<td>&nbsp;code</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;major</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;semester</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultCourse</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>Course</td>
+<td>Course</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;major</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;semester</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"code":</span> <span class="string">""</span>,
+		<span class="key">"name":</span> <span class="string">""</span>,
+		<span class="key">"major":</span> <span class="string">""</span>,
+		<span class="key">"semester":</span> <span class="string">""</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.6关联课程教材</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/courses/{id}/books</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"bookId":</span> <span class="number">0</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>linkBook</td>
+<td>LinkBook</td>
+<td>body</td>
+<td>true</td>
+<td>LinkBook</td>
+<td>LinkBook</td>
+</tr>
+<tr>
+<td>&nbsp;bookId</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.7报废空闲副本</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/copies/{id}/retire</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.8完成副本维修</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/copies/{id}/repair-completion</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.9查询图书分类</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/categories</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultListCategory</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>array</td>
+<td>Category</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> [
+		{
+			<span class="key">"id":</span> <span class="number">0</span>,
+			<span class="key">"name":</span> <span class="string">""</span>
+		}
+	]
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.10新增图书分类</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/categories</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"name":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>categoryInput</td>
+<td>CategoryInput</td>
+<td>body</td>
+<td>true</td>
+<td>CategoryInput</td>
+<td>CategoryInput</td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultCategory</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>Category</td>
+<td>Category</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;name</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"name":</span> <span class="string">""</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.11书目多条件分页查询</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/books</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>q</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>categoryId</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>kind</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>courseId</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>page</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>size</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultPageViewBookView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>PageViewBookView</td>
+<td>PageViewBookView</td>
+</tr>
+<tr>
+<td>&nbsp;total</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;page</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;size</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;records</td>
+<td></td>
+<td>array</td>
+<td>BookView</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;categoryId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;categoryName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;isbn</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;title</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;author</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;publisher</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;edition</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;kind</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;price</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;description</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;totalCopies</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;availableCopies</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"total":</span> <span class="number">0</span>,
+		<span class="key">"page":</span> <span class="number">0</span>,
+		<span class="key">"size":</span> <span class="number">0</span>,
+		<span class="key">"records":</span> [
+			{
+				<span class="key">"id":</span> <span class="number">0</span>,
+				<span class="key">"categoryId":</span> <span class="number">0</span>,
+				<span class="key">"categoryName":</span> <span class="string">""</span>,
+				<span class="key">"isbn":</span> <span class="string">""</span>,
+				<span class="key">"title":</span> <span class="string">""</span>,
+				<span class="key">"author":</span> <span class="string">""</span>,
+				<span class="key">"publisher":</span> <span class="string">""</span>,
+				<span class="key">"edition":</span> <span class="string">""</span>,
+				<span class="key">"kind":</span> <span class="string">""</span>,
+				<span class="key">"price":</span> <span class="number">0</span>,
+				<span class="key">"description":</span> <span class="string">""</span>,
+				<span class="key">"enabled":</span> <span class="boolean">true</span>,
+				<span class="key">"totalCopies":</span> <span class="number">0</span>,
+				<span class="key">"availableCopies":</span> <span class="number">0</span>
+			}
+		]
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.12新增书目</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/books</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"categoryId":</span> <span class="number">0</span>,
+  <span class="key">"isbn":</span> <span class="string">""</span>,
+  <span class="key">"title":</span> <span class="string">""</span>,
+  <span class="key">"author":</span> <span class="string">""</span>,
+  <span class="key">"publisher":</span> <span class="string">""</span>,
+  <span class="key">"edition":</span> <span class="string">""</span>,
+  <span class="key">"kind":</span> <span class="string">""</span>,
+  <span class="key">"price":</span> <span class="number">0</span>,
+  <span class="key">"description":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>bookInput</td>
+<td>BookInput</td>
+<td>body</td>
+<td>true</td>
+<td>BookInput</td>
+<td>BookInput</td>
+</tr>
+<tr>
+<td>&nbsp;categoryId</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;isbn</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;title</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;author</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;publisher</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;edition</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;kind</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;price</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;description</td>
+<td></td>
+<td></td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultBook</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>Book</td>
+<td>Book</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;categoryId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;isbn</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;title</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;author</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;publisher</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;edition</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;kind</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;price</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;description</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"categoryId":</span> <span class="number">0</span>,
+		<span class="key">"isbn":</span> <span class="string">""</span>,
+		<span class="key">"title":</span> <span class="string">""</span>,
+		<span class="key">"author":</span> <span class="string">""</span>,
+		<span class="key">"publisher":</span> <span class="string">""</span>,
+		<span class="key">"edition":</span> <span class="string">""</span>,
+		<span class="key">"kind":</span> <span class="string">""</span>,
+		<span class="key">"price":</span> <span class="number">0</span>,
+		<span class="key">"description":</span> <span class="string">""</span>,
+		<span class="key">"enabled":</span> <span class="boolean">true</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.13查看馆藏副本与位置</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/books/{id}/copies</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultListBookCopy</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>array</td>
+<td>BookCopy</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;bookId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;barcode</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;location</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> [
+		{
+			<span class="key">"id":</span> <span class="number">0</span>,
+			<span class="key">"bookId":</span> <span class="number">0</span>,
+			<span class="key">"barcode":</span> <span class="string">""</span>,
+			<span class="key">"location":</span> <span class="string">""</span>,
+			<span class="key">"status":</span> <span class="string">""</span>
+		}
+	]
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.14登记实物副本</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/books/{id}/copies</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"barcode":</span> <span class="string">""</span>,
+  <span class="key">"location":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>copyInput</td>
+<td>CopyInput</td>
+<td>body</td>
+<td>true</td>
+<td>CopyInput</td>
+<td>CopyInput</td>
+</tr>
+<tr>
+<td>&nbsp;barcode</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;location</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultBookCopy</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>BookCopy</td>
+<td>BookCopy</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;bookId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;barcode</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;location</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"bookId":</span> <span class="number">0</span>,
+		<span class="key">"barcode":</span> <span class="string">""</span>,
+		<span class="key">"location":</span> <span class="string">""</span>,
+		<span class="key">"status":</span> <span class="string">""</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.15上架或下架书目</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">PATCH</span>&nbsp;&nbsp;<code>/api/books/{id}/availability</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"enabled":</span> <span class="boolean">true</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>enabled</td>
+<td>Enabled</td>
+<td>body</td>
+<td>true</td>
+<td>Enabled</td>
+<td>Enabled</td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.1.16解除课程教材关联</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">DELETE</span>&nbsp;&nbsp;<code>/api/courses/{id}/books/{bookId}</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>bookId</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+<h2>2.201 认证与账户</h2>
+
+
+
+
+<h3>2.2.1修改密码并使旧凭证失效</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">PUT</span>&nbsp;&nbsp;<code>/api/auth/password</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"oldPassword":</span> <span class="string">""</span>,
+  <span class="key">"newPassword":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>password</td>
+<td>Password</td>
+<td>body</td>
+<td>true</td>
+<td>Password</td>
+<td>Password</td>
+</tr>
+<tr>
+<td>&nbsp;oldPassword</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;newPassword</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.2.2注册学生账号</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/auth/register</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"username":</span> <span class="string">""</span>,
+  <span class="key">"password":</span> <span class="string">""</span>,
+  <span class="key">"displayName":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>register</td>
+<td>Register</td>
+<td>body</td>
+<td>true</td>
+<td>Register</td>
+<td>Register</td>
+</tr>
+<tr>
+<td>&nbsp;username</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;password</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;displayName</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultUserView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>UserView</td>
+<td>UserView</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;username</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;displayName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;role</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"username":</span> <span class="string">""</span>,
+		<span class="key">"displayName":</span> <span class="string">""</span>,
+		<span class="key">"role":</span> <span class="string">""</span>,
+		<span class="key">"enabled":</span> <span class="boolean">true</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.2.3退出并使该用户全部旧凭证失效</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/auth/logout</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.2.4登录获取 JWT</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/auth/login</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"username":</span> <span class="string">""</span>,
+  <span class="key">"password":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>login</td>
+<td>Login</td>
+<td>body</td>
+<td>true</td>
+<td>Login</td>
+<td>Login</td>
+</tr>
+<tr>
+<td>&nbsp;username</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;password</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultLoginView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>LoginView</td>
+<td>LoginView</td>
+</tr>
+<tr>
+<td>&nbsp;token</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;tokenType</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;expiresIn</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;user</td>
+<td></td>
+<td>UserView</td>
+<td>UserView</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;username</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;displayName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;role</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"token":</span> <span class="string">""</span>,
+		<span class="key">"tokenType":</span> <span class="string">""</span>,
+		<span class="key">"expiresIn":</span> <span class="number">0</span>,
+		<span class="key">"user":</span> {
+			<span class="key">"id":</span> <span class="number">0</span>,
+			<span class="key">"username":</span> <span class="string">""</span>,
+			<span class="key">"displayName":</span> <span class="string">""</span>,
+			<span class="key">"role":</span> <span class="string">""</span>,
+			<span class="key">"enabled":</span> <span class="boolean">true</span>
+		}
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.2.5获取当前用户</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/auth/me</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultUserView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>UserView</td>
+<td>UserView</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;username</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;displayName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;role</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"username":</span> <span class="string">""</span>,
+		<span class="key">"displayName":</span> <span class="string">""</span>,
+		<span class="key">"role":</span> <span class="string">""</span>,
+		<span class="key">"enabled":</span> <span class="boolean">true</span>
+	}
+}
+</pre></div>
+</div>
+<h2>2.303 预约与借还流程</h2>
+
+
+
+
+<h3>2.3.1关联查询预约、书目、学生与借阅信息</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/reservations</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>q 可输入书名、读者名、实物条码或 SX- 单号。overdue 与 unresolved 分别筛选逾期借阅和待处理异常。学生只可见本人单据。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>status</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>q</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>overdue</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td>unresolved</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td>page</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>size</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultPageViewReservationView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>PageViewReservationView</td>
+<td>PageViewReservationView</td>
+</tr>
+<tr>
+<td>&nbsp;total</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;page</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;size</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;records</td>
+<td></td>
+<td>array</td>
+<td>ReservationView</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;userId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;bookId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;copyId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;displayName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;title</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;barcode</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;location</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;openIncidents</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;note</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;pickupDeadline</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;borrowedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;dueAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;returnedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;overdue</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"total":</span> <span class="number">0</span>,
+		<span class="key">"page":</span> <span class="number">0</span>,
+		<span class="key">"size":</span> <span class="number">0</span>,
+		<span class="key">"records":</span> [
+			{
+				<span class="key">"id":</span> <span class="number">0</span>,
+				<span class="key">"userId":</span> <span class="number">0</span>,
+				<span class="key">"bookId":</span> <span class="number">0</span>,
+				<span class="key">"copyId":</span> <span class="number">0</span>,
+				<span class="key">"displayName":</span> <span class="string">""</span>,
+				<span class="key">"title":</span> <span class="string">""</span>,
+				<span class="key">"barcode":</span> <span class="string">""</span>,
+				<span class="key">"location":</span> <span class="string">""</span>,
+				<span class="key">"openIncidents":</span> <span class="number">0</span>,
+				<span class="key">"status":</span> <span class="string">""</span>,
+				<span class="key">"note":</span> <span class="string">""</span>,
+				<span class="key">"pickupDeadline":</span> <span class="string">""</span>,
+				<span class="key">"createdAt":</span> <span class="string">""</span>,
+				<span class="key">"borrowedAt":</span> <span class="string">""</span>,
+				<span class="key">"dueAt":</span> <span class="string">""</span>,
+				<span class="key">"returnedAt":</span> <span class="string">""</span>,
+				<span class="key">"overdue":</span> <span class="boolean">true</span>
+			}
+		]
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.2提交预约（支持幂等键）</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 STUDENT。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"bookId":</span> <span class="number">0</span>,
+  <span class="key">"note":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>Idempotency-Key</td>
+<td></td>
+<td>header</td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>reserve</td>
+<td>Reserve</td>
+<td>body</td>
+<td>true</td>
+<td>Reserve</td>
+<td>Reserve</td>
+</tr>
+<tr>
+<td>&nbsp;bookId</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;note</td>
+<td></td>
+<td></td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultReservation</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>Reservation</td>
+<td>Reservation</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;userId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;bookId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;copyId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;requestKey</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;note</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;pickupDeadline</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;updatedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"userId":</span> <span class="number">0</span>,
+		<span class="key">"bookId":</span> <span class="number">0</span>,
+		<span class="key">"copyId":</span> <span class="number">0</span>,
+		<span class="key">"status":</span> <span class="string">""</span>,
+		<span class="key">"requestKey":</span> <span class="string">""</span>,
+		<span class="key">"note":</span> <span class="string">""</span>,
+		<span class="key">"pickupDeadline":</span> <span class="string">""</span>,
+		<span class="key">"createdAt":</span> <span class="string">""</span>,
+		<span class="key">"updatedAt":</span> <span class="string">""</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.3归还验收并计算模拟逾期处罚</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/return</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.4驳回申请并记录原因</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/rejection</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"remark":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>remark</td>
+<td>Remark</td>
+<td>body</td>
+<td>true</td>
+<td>Remark</td>
+<td>Remark</td>
+</tr>
+<tr>
+<td>&nbsp;remark</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.5登记遗失或损坏异常</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/incidents</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"type":</span> <span class="string">""</span>,
+  <span class="key">"reason":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>incidentInput</td>
+<td>IncidentInput</td>
+<td>body</td>
+<td>true</td>
+<td>IncidentInput</td>
+<td>IncidentInput</td>
+</tr>
+<tr>
+<td>&nbsp;type</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;reason</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultIncident</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>Incident</td>
+<td>Incident</td>
+</tr>
+<tr>
+<td>&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;reservationId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;type</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;amount</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;reason</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;handlerId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;resolution</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;resolvedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"id":</span> <span class="number">0</span>,
+		<span class="key">"reservationId":</span> <span class="number">0</span>,
+		<span class="key">"type":</span> <span class="string">""</span>,
+		<span class="key">"status":</span> <span class="string">""</span>,
+		<span class="key">"amount":</span> <span class="number">0</span>,
+		<span class="key">"reason":</span> <span class="string">""</span>,
+		<span class="key">"handlerId":</span> <span class="number">0</span>,
+		<span class="key">"resolution":</span> <span class="string">""</span>,
+		<span class="key">"createdAt":</span> <span class="string">""</span>,
+		<span class="key">"resolvedAt":</span> <span class="string">""</span>
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.6现场确认借出并创建借阅记录</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/checkout</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.7取消待审核或待领取预约</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/cancellation</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"remark":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>remark</td>
+<td>Remark</td>
+<td>body</td>
+<td>true</td>
+<td>Remark</td>
+<td>Remark</td>
+</tr>
+<tr>
+<td>&nbsp;remark</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.8异常已处理后归档业务单</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/archive</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.9审核通过并占用副本</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/reservations/{id}/approval</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.10登记异常处理结果（模拟处罚与赔偿）</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">POST</span>&nbsp;&nbsp;<code>/api/incidents/{id}/resolution</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"remark":</span> <span class="string">""</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>resolution</td>
+<td>Resolution</td>
+<td>body</td>
+<td>true</td>
+<td>Resolution</td>
+<td>Resolution</td>
+</tr>
+<tr>
+<td>&nbsp;remark</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.11预约详情、状态时间线与异常记录</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/reservations/{id}</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultReservationDetail</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>ReservationDetail</td>
+<td>ReservationDetail</td>
+</tr>
+<tr>
+<td>&nbsp;reservation</td>
+<td></td>
+<td>ReservationView</td>
+<td>ReservationView</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;userId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;bookId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;copyId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;displayName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;title</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;barcode</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;location</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;openIncidents</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;note</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;pickupDeadline</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;borrowedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;dueAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;returnedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;overdue</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;timeline</td>
+<td></td>
+<td>array</td>
+<td>StatusLog</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;reservationId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;fromStatus</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;toStatus</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;operatorId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;remark</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;incidents</td>
+<td></td>
+<td>array</td>
+<td>Incident</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;reservationId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;type</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;status</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;amount</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;reason</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;handlerId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;resolution</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;resolvedAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"reservation":</span> {
+			<span class="key">"id":</span> <span class="number">0</span>,
+			<span class="key">"userId":</span> <span class="number">0</span>,
+			<span class="key">"bookId":</span> <span class="number">0</span>,
+			<span class="key">"copyId":</span> <span class="number">0</span>,
+			<span class="key">"displayName":</span> <span class="string">""</span>,
+			<span class="key">"title":</span> <span class="string">""</span>,
+			<span class="key">"barcode":</span> <span class="string">""</span>,
+			<span class="key">"location":</span> <span class="string">""</span>,
+			<span class="key">"openIncidents":</span> <span class="number">0</span>,
+			<span class="key">"status":</span> <span class="string">""</span>,
+			<span class="key">"note":</span> <span class="string">""</span>,
+			<span class="key">"pickupDeadline":</span> <span class="string">""</span>,
+			<span class="key">"createdAt":</span> <span class="string">""</span>,
+			<span class="key">"borrowedAt":</span> <span class="string">""</span>,
+			<span class="key">"dueAt":</span> <span class="string">""</span>,
+			<span class="key">"returnedAt":</span> <span class="string">""</span>,
+			<span class="key">"overdue":</span> <span class="boolean">true</span>
+		},
+		<span class="key">"timeline":</span> [
+			{
+				<span class="key">"id":</span> <span class="number">0</span>,
+				<span class="key">"reservationId":</span> <span class="number">0</span>,
+				<span class="key">"fromStatus":</span> <span class="string">""</span>,
+				<span class="key">"toStatus":</span> <span class="string">""</span>,
+				<span class="key">"operatorId":</span> <span class="number">0</span>,
+				<span class="key">"remark":</span> <span class="string">""</span>,
+				<span class="key">"createdAt":</span> <span class="string">""</span>
+			}
+		],
+		<span class="key">"incidents":</span> [
+			{
+				<span class="key">"id":</span> <span class="number">0</span>,
+				<span class="key">"reservationId":</span> <span class="number">0</span>,
+				<span class="key">"type":</span> <span class="string">""</span>,
+				<span class="key">"status":</span> <span class="string">""</span>,
+				<span class="key">"amount":</span> <span class="number">0</span>,
+				<span class="key">"reason":</span> <span class="string">""</span>,
+				<span class="key">"handlerId":</span> <span class="number">0</span>,
+				<span class="key">"resolution":</span> <span class="string">""</span>,
+				<span class="key">"createdAt":</span> <span class="string">""</span>,
+				<span class="key">"resolvedAt":</span> <span class="string">""</span>
+			}
+		]
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.3.12按登录身份统计待办单量</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/reservations/summary</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>学生只统计本人。逾期是借阅中的子集，待处理异常按预约单去重。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultQueueSummary</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>QueueSummary</td>
+<td>QueueSummary</td>
+</tr>
+<tr>
+<td>&nbsp;pending</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;ready</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;borrowed</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;overdue</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;unresolved</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"pending":</span> <span class="number">0</span>,
+		<span class="key">"ready":</span> <span class="number">0</span>,
+		<span class="key">"borrowed":</span> <span class="number">0</span>,
+		<span class="key">"overdue":</span> <span class="number">0</span>,
+		<span class="key">"unresolved":</span> <span class="number">0</span>
+	}
+}
+</pre></div>
+</div>
+<h2>2.404 用户与审计管理</h2>
+
+
+
+
+<h3>2.4.1修改用户角色或账号状态</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">PATCH</span>&nbsp;&nbsp;<code>/api/admin/users/{id}/access</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded,application/json</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+<div class="knife4j-word-title">请求示例</div>
+<div class="knife4j-word-content">
+<pre class="knife4j-word-code-editor">
+{
+  <span class="key">"role":</span> <span class="string">""</span>,
+  <span class="key">"enabled":</span> <span class="boolean">true</span>
+}
+</pre>
+</div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>id</td>
+<td></td>
+<td>path</td>
+<td>true</td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>userAccess</td>
+<td>UserAccess</td>
+<td>body</td>
+<td>true</td>
+<td>UserAccess</td>
+<td>UserAccess</td>
+</tr>
+<tr>
+<td>&nbsp;role</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;enabled</td>
+<td></td>
+<td></td>
+<td>true</td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultVoid</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.4.2分页查询用户（不含密码哈希）</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/admin/users</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>q</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>page</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>size</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultPageViewUserView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>PageViewUserView</td>
+<td>PageViewUserView</td>
+</tr>
+<tr>
+<td>&nbsp;total</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;page</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;size</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;records</td>
+<td></td>
+<td>array</td>
+<td>UserView</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;username</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;displayName</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;role</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;enabled</td>
+<td></td>
+<td>boolean</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"total":</span> <span class="number">0</span>,
+		<span class="key">"page":</span> <span class="number">0</span>,
+		<span class="key">"size":</span> <span class="number">0</span>,
+		<span class="key">"records":</span> [
+			{
+				<span class="key">"id":</span> <span class="number">0</span>,
+				<span class="key">"username":</span> <span class="string">""</span>,
+				<span class="key">"displayName":</span> <span class="string">""</span>,
+				<span class="key">"role":</span> <span class="string">""</span>,
+				<span class="key">"enabled":</span> <span class="boolean">true</span>
+			}
+		]
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.4.3分页查询关键操作日志</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/admin/operation-logs</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>page</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>size</td>
+<td></td>
+<td>query</td>
+<td>false</td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultPageViewOperationLog</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>PageViewOperationLog</td>
+<td>PageViewOperationLog</td>
+</tr>
+<tr>
+<td>&nbsp;total</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;page</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;size</td>
+<td></td>
+<td>integer(int32)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;records</td>
+<td></td>
+<td>array</td>
+<td>OperationLog</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;id</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;operatorId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;action</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;targetType</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;targetId</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;remark</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;createdAt</td>
+<td></td>
+<td>string(date-time)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"total":</span> <span class="number">0</span>,
+		<span class="key">"page":</span> <span class="number">0</span>,
+		<span class="key">"size":</span> <span class="number">0</span>,
+		<span class="key">"records":</span> [
+			{
+				<span class="key">"id":</span> <span class="number">0</span>,
+				<span class="key">"operatorId":</span> <span class="number">0</span>,
+				<span class="key">"action":</span> <span class="string">""</span>,
+				<span class="key">"targetType":</span> <span class="string">""</span>,
+				<span class="key">"targetId":</span> <span class="number">0</span>,
+				<span class="key">"remark":</span> <span class="string">""</span>,
+				<span class="key">"createdAt":</span> <span class="string">""</span>
+			}
+		]
+	}
+}
+</pre></div>
+</div>
+<h2>2.505 借阅统计</h2>
+
+
+
+
+<h3>2.5.1分教材、普通图书与全馆计算借阅周转率</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/statistics/turnover</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。起止日期均计入，最长两年。期间借出次数除以当前有效馆藏册数，分母为零时周转率为 null。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>start</td>
+<td></td>
+<td>query</td>
+<td>true</td>
+<td>string(date)</td>
+<td></td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td>query</td>
+<td>true</td>
+<td>string(date)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultTurnoverView</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>TurnoverView</td>
+<td>TurnoverView</td>
+</tr>
+<tr>
+<td>&nbsp;start</td>
+<td></td>
+<td>string(date)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;end</td>
+<td></td>
+<td>string(date)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;borrowCount</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;currentCirculatingCopies</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;turnover</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;unit</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;definition</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;byKind</td>
+<td></td>
+<td>array</td>
+<td>KindTurnover</td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;kind</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;borrowCount</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;currentCirculatingCopies</td>
+<td></td>
+<td>integer(int64)</td>
+<td></td>
+</tr>
+<tr>
+<td>&nbsp;&nbsp;turnover</td>
+<td></td>
+<td>number</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {
+		<span class="key">"start":</span> <span class="string">""</span>,
+		<span class="key">"end":</span> <span class="string">""</span>,
+		<span class="key">"borrowCount":</span> <span class="number">0</span>,
+		<span class="key">"currentCirculatingCopies":</span> <span class="number">0</span>,
+		<span class="key">"turnover":</span> <span class="number">0</span>,
+		<span class="key">"unit":</span> <span class="string">""</span>,
+		<span class="key">"definition":</span> <span class="string">""</span>,
+		<span class="key">"byKind":</span> [
+			{
+				<span class="key">"kind":</span> <span class="string">""</span>,
+				<span class="key">"borrowCount":</span> <span class="number">0</span>,
+				<span class="key">"currentCirculatingCopies":</span> <span class="number">0</span>,
+				<span class="key">"turnover":</span> <span class="number">0</span>
+			}
+		]
+	}
+}
+</pre></div>
+</div>
+
+
+<h3>2.5.2按日聚合借阅趋势</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/statistics/trend</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>start</td>
+<td></td>
+<td>query</td>
+<td>true</td>
+<td>string(date)</td>
+<td></td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td>query</td>
+<td>true</td>
+<td>string(date)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultListMapStringObject</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>array</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> []
+}
+</pre></div>
+</div>
+
+
+<h3>2.5.3统计期间热门书目</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/statistics/popular</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>start</td>
+<td></td>
+<td>query</td>
+<td>true</td>
+<td>string(date)</td>
+<td></td>
+</tr>
+<tr>
+<td>end</td>
+<td></td>
+<td>query</td>
+<td>true</td>
+<td>string(date)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultListMapStringObject</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>array</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> []
+}
+</pre></div>
+</div>
+
+
+<h3>2.5.4实时业务概览</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/statistics/overview</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"><p>允许角色为 LIBRARIAN、ADMIN。</p>
+</div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultMapStringObject</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+<h2>2.606 系统状态与规则</h2>
+
+
+
+
+<h3>2.6.1查看当前借阅规则</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/rules</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultMapStringObject</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+
+
+<h3>2.6.2数据库连通性健康检查</h3>
+<div class="knife4j-word-api">
+<div class="knife4j-word-title">接口地址</div>
+<div class="knife4j-word-content"><span class="knife4j-word-method">GET</span>&nbsp;&nbsp;<code>/api/health</code></div>
+<div class="knife4j-word-title">接口描述</div>
+<div class="knife4j-word-content"></div>
+<div class="knife4j-word-title">请求数据类型</div>
+<div class="knife4j-word-content"><code>application/x-www-form-urlencoded</code></div>
+<div class="knife4j-word-title">响应数据类型</div>
+<div class="knife4j-word-content"><code>*/*</code></div>
+
+
+<div class="knife4j-word-title">请求参数</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>请求类型</th><th>必须</th><th>数据类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr><td colspan="6">暂无</td></tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应状态</div><br/>
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>状态码</th><th>说明</th><th>schema</th></tr></thead>
+<tbody>
+
+
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>ResultMapStringString</td>
+</tr>
+</tbody>
+</table><br/>
+</div>
+
+
+<div class="knife4j-word-title">响应参数</div>
+
+
+<div class="knife4j-word-content">
+<table class="knife4j-word-table">
+<thead><tr><th>参数名称</th><th>参数说明</th><th>类型</th><th>schema</th></tr></thead>
+<tbody>
+<tr>
+<td>code</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>message</td>
+<td></td>
+<td>string</td>
+<td></td>
+</tr>
+<tr>
+<td>data</td>
+<td></td>
+<td>object</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div class="knife4j-word-title">响应示例</div>
+<div class="knife4j-word-content"><pre class="knife4j-word-code-editor">
+{
+	<span class="key">"code":</span> <span class="string">""</span>,
+	<span class="key">"message":</span> <span class="string">""</span>,
+	<span class="key">"data":</span> {}
+}
+</pre></div>
+</div>
+</div></body></html>

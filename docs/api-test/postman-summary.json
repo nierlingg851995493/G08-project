@@ -1,0 +1,1664 @@
+{
+  "recordedAt": "2026-12-18T06:40:37.171Z",
+  "runner": "Newman 6.2.1",
+  "collectionSha256": "49b0535393518679ee8642e6067682289570b3e2b3d070e2e016210c3e5ea31c",
+  "testPort": 8080,
+  "requests": {
+    "total": 88,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 213,
+    "pending": 0,
+    "failed": 0
+  },
+  "distinctOperations": 42,
+  "failures": 0,
+  "executions": [
+    {
+      "name": "01 健康检查",
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "数据库就绪",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "02 馆员登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "03 注册学生A",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "固定学生角色",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "04 学生A登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "05 注册学生B",
+      "method": "POST",
+      "path": "/api/auth/register",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "06 学生B登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "07 馆员新增教材",
+      "method": "POST",
+      "path": "/api/books",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "08 登记一个实物副本",
+      "method": "POST",
+      "path": "/api/books/{id}/copies",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "09 学生提交预约",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "10 学生工作台仅计本人申请",
+      "method": "GET",
+      "path": "/api/reservations/summary",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "本人有一条待审",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "11 重复请求返回同一单",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "幂等重放",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "12 另一学生读取他人单据被拒绝",
+      "method": "GET",
+      "path": "/api/reservations/{id}",
+      "status": 403,
+      "businessCode": "FORBIDDEN",
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "13 其他学生待办不包含该申请",
+      "method": "GET",
+      "path": "/api/reservations/summary",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "他人待审为零",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "14 学生不能审核",
+      "method": "POST",
+      "path": "/api/reservations/{id}/approval",
+      "status": 403,
+      "businessCode": "FORBIDDEN",
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "15 未审核直接借出被拒绝",
+      "method": "POST",
+      "path": "/api/reservations/{id}/checkout",
+      "status": 409,
+      "businessCode": "BUSINESS_CONFLICT",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "16 馆员审核并占用副本",
+      "method": "POST",
+      "path": "/api/reservations/{id}/approval",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "17 按条码和状态定位待领副本",
+      "method": "GET",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "条码唯一定位并提供取书位置",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "18 现场确认借出",
+      "method": "POST",
+      "path": "/api/reservations/{id}/checkout",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "19 重复借出被拒绝",
+      "method": "POST",
+      "path": "/api/reservations/{id}/checkout",
+      "status": 409,
+      "businessCode": "BUSINESS_CONFLICT",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "20 验证借阅状态和应还时间",
+      "method": "GET",
+      "path": "/api/reservations/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "处于借阅中且有应还时间",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "21 归还验收",
+      "method": "POST",
+      "path": "/api/reservations/{id}/return",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "22 完成归档",
+      "method": "POST",
+      "path": "/api/reservations/{id}/archive",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "23 完整五状态时间线",
+      "method": "GET",
+      "path": "/api/reservations/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "五状态依次保存",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "24 借阅周转率统计",
+      "method": "GET",
+      "path": "/api/statistics/turnover",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "口径和单位明确",
+          "passed": true
+        },
+        {
+          "name": "按馆藏类型汇总借出次数和册数",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "25 学生无权查询全馆统计",
+      "method": "GET",
+      "path": "/api/statistics/turnover",
+      "status": 403,
+      "businessCode": "FORBIDDEN",
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "识别角色越权",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "26 再次预约测试异常分支",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "27 异常分支审核",
+      "method": "POST",
+      "path": "/api/reservations/{id}/approval",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "28 异常分支借出",
+      "method": "POST",
+      "path": "/api/reservations/{id}/checkout",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "29 登记遗失",
+      "method": "POST",
+      "path": "/api/reservations/{id}/incidents",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "模拟赔偿等于书目定价",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "30 待处理异常出现在工作台",
+      "method": "GET",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "一笔待处理业务",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "31 未处理遗失不能归档",
+      "method": "POST",
+      "path": "/api/reservations/{id}/archive",
+      "status": 409,
+      "businessCode": "BUSINESS_CONFLICT",
+      "assertions": [
+        {
+          "name": "HTTP 409",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "32 登记模拟赔偿结果",
+      "method": "POST",
+      "path": "/api/incidents/{id}/resolution",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "33 结清后待办消失",
+      "method": "GET",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "列表已清空",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "34 遗失业务归档",
+      "method": "POST",
+      "path": "/api/reservations/{id}/archive",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "35 赔偿不会恢复遗失库存",
+      "method": "GET",
+      "path": "/api/books/{id}/copies",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "实物仍为遗失",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "36 无Token不能检索",
+      "method": "GET",
+      "path": "/api/books",
+      "status": 401,
+      "businessCode": "UNAUTHENTICATED",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "37 馆员不能管理账号权限",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "status": 403,
+      "businessCode": "FORBIDDEN",
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "38 馆员无权调阅全局操作日志",
+      "method": "GET",
+      "path": "/api/admin/operation-logs",
+      "status": 403,
+      "businessCode": "FORBIDDEN",
+      "assertions": [
+        {
+          "name": "HTTP 403",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        },
+        {
+          "name": "日志只允许管理员查看",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "39 无效参数被拒绝",
+      "method": "POST",
+      "path": "/api/books",
+      "status": 400,
+      "businessCode": "VALIDATION_ERROR",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "40 缺失统计日期被拒绝",
+      "method": "GET",
+      "path": "/api/statistics/trend",
+      "status": 400,
+      "businessCode": "VALIDATION_ERROR",
+      "assertions": [
+        {
+          "name": "HTTP 400",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "41 退出登录",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "42 旧Token立即失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401,
+      "businessCode": "TOKEN_INVALID",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "统一响应结构",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "43 管理员登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "44 查询学生 B 的身份",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "查询学生 B 的身份",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "45 获取借阅规则",
+      "method": "GET",
+      "path": "/api/rules",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "获取借阅规则",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "46 管理员新增分类",
+      "method": "POST",
+      "path": "/api/categories",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "47 更新分类名称",
+      "method": "PUT",
+      "path": "/api/categories/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "48 确认分类更名",
+      "method": "GET",
+      "path": "/api/categories",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "确认分类更名",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "49 新增课程",
+      "method": "POST",
+      "path": "/api/courses",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "50 校验课程列表",
+      "method": "GET",
+      "path": "/api/courses",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "校验课程列表",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "51 修改教材分类与版次",
+      "method": "PUT",
+      "path": "/api/books/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "修改教材分类与版次",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "52 绑定课程教材",
+      "method": "POST",
+      "path": "/api/courses/{id}/books",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "53 组合筛选课程与分类",
+      "method": "GET",
+      "path": "/api/books",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "组合筛选课程与分类",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "54 解除课程教材关联",
+      "method": "DELETE",
+      "path": "/api/courses/{id}/books/{bookId}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "55 图书下架",
+      "method": "PATCH",
+      "path": "/api/books/{id}/availability",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "56 学生不可见下架书目",
+      "method": "GET",
+      "path": "/api/books/{id}",
+      "status": 404,
+      "businessCode": "NOT_FOUND",
+      "assertions": [
+        {
+          "name": "HTTP 404",
+          "passed": true
+        },
+        {
+          "name": "业务码 NOT_FOUND",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "57 图书上架",
+      "method": "PATCH",
+      "path": "/api/books/{id}/availability",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "58 补充维修测试用副本",
+      "method": "POST",
+      "path": "/api/books/{id}/copies",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "59 核对可借副本数量",
+      "method": "GET",
+      "path": "/api/books/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "核对可借副本数量",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "60 学生 B 提交待驳回申请",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "学生 B 提交待驳回申请",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "61 馆员填写理由并驳回",
+      "method": "POST",
+      "path": "/api/reservations/{id}/rejection",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "62 检查驳回理由",
+      "method": "GET",
+      "path": "/api/reservations/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "检查驳回理由",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "63 学生 B 提交待取消申请",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "学生 B 提交待取消申请",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "64 取消前保留副本",
+      "method": "POST",
+      "path": "/api/reservations/{id}/approval",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "65 学生本人取消待领单",
+      "method": "POST",
+      "path": "/api/reservations/{id}/cancellation",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "66 取消后释放副本",
+      "method": "GET",
+      "path": "/api/books/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "取消后释放副本",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "67 学生 B 提交损坏分支申请",
+      "method": "POST",
+      "path": "/api/reservations",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "学生 B 提交损坏分支申请",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "68 损坏分支审核",
+      "method": "POST",
+      "path": "/api/reservations/{id}/approval",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "69 损坏分支借出",
+      "method": "POST",
+      "path": "/api/reservations/{id}/checkout",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "70 登记损坏并计算定价的 20%",
+      "method": "POST",
+      "path": "/api/reservations/{id}/incidents",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "登记损坏并计算定价的 20%",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "71 归还时送修",
+      "method": "POST",
+      "path": "/api/reservations/{id}/return",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "72 登记损坏赔偿处理结果",
+      "method": "POST",
+      "path": "/api/incidents/{id}/resolution",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "73 损坏业务归档",
+      "method": "POST",
+      "path": "/api/reservations/{id}/archive",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "74 赔偿结清后仍处于维修状态",
+      "method": "GET",
+      "path": "/api/books/{id}/copies",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "赔偿结清后仍处于维修状态",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "75 维修完成",
+      "method": "POST",
+      "path": "/api/copies/{id}/repair-completion",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "76 维修后可借",
+      "method": "GET",
+      "path": "/api/books/{id}",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "维修后可借",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "77 报废空闲副本",
+      "method": "POST",
+      "path": "/api/copies/{id}/retire",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "78 核对报废状态",
+      "method": "GET",
+      "path": "/api/books/{id}/copies",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "核对报废状态",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "79 借阅概览",
+      "method": "GET",
+      "path": "/api/statistics/overview",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "借阅概览",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "80 当日借出趋势",
+      "method": "GET",
+      "path": "/api/statistics/trend",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "当日借出趋势",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "81 当日热门排行",
+      "method": "GET",
+      "path": "/api/statistics/popular",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "当日热门排行",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "82 管理员查询本轮学生",
+      "method": "GET",
+      "path": "/api/admin/users",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "管理员查询本轮学生",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "83 学生 B 修改密码",
+      "method": "PUT",
+      "path": "/api/auth/password",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "84 改密后旧令牌失效",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401,
+      "businessCode": "TOKEN_INVALID",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "85 用新密码登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "86 管理员停用本轮学生",
+      "method": "PATCH",
+      "path": "/api/admin/users/{id}/access",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "87 停用后拒绝访问",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 401,
+      "businessCode": "TOKEN_INVALID",
+      "assertions": [
+        {
+          "name": "HTTP 401",
+          "passed": true
+        },
+        {
+          "name": "业务码 TOKEN_INVALID",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "88 核对管理审计记录",
+      "method": "GET",
+      "path": "/api/admin/operation-logs",
+      "status": 200,
+      "businessCode": "OK",
+      "assertions": [
+        {
+          "name": "HTTP 200",
+          "passed": true
+        },
+        {
+          "name": "业务码 OK",
+          "passed": true
+        },
+        {
+          "name": "核对管理审计记录",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

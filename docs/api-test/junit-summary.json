@@ -1,0 +1,115 @@
+{
+  "recordedAt": "2026-12-18T14:39:52+08:00",
+  "java": "21.0.12.1",
+  "database": "MySQL 8.3.0 / isolated test schema",
+  "tests": 26,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "cancelAndExpiryReleaseReservedCopies",
+      "passed": true
+    },
+    {
+      "name": "fiveStateHappyPathAndTimeline",
+      "passed": true
+    },
+    {
+      "name": "concurrentIncidentResolutionRecordsOneSettlement",
+      "passed": true
+    },
+    {
+      "name": "disabledReaderCannotCollectAnApprovedBook",
+      "passed": true
+    },
+    {
+      "name": "userViewsDoNotExposeHashesAndRegistrationCannotGrantAdmin",
+      "passed": true
+    },
+    {
+      "name": "incorrectQueryAndMediaTypesReturnClientErrors",
+      "passed": true
+    },
+    {
+      "name": "overdueAfterApprovalBlocksCheckoutUntilReturn",
+      "passed": true
+    },
+    {
+      "name": "turnoverCountsRepeatLoansOncePerCopyInDenominator",
+      "passed": true
+    },
+    {
+      "name": "statisticsMatchDatabaseAndRejectInvalidDateRange",
+      "passed": true
+    },
+    {
+      "name": "overdueFeeBlocksArchiveUntilResolved",
+      "passed": true
+    },
+    {
+      "name": "failureAfterMultiTableWritesRollsBackEverything",
+      "passed": true
+    },
+    {
+      "name": "concurrentRetriesReuseOneRequestAndOneLog",
+      "passed": true
+    },
+    {
+      "name": "longUnicodePasswordAndMissingDatesAreClientErrors",
+      "passed": true
+    },
+    {
+      "name": "passwordLogoutAndDisabledAccountInvalidateTokens",
+      "passed": true
+    },
+    {
+      "name": "queueDeduplicatesOpenIncidentsAndRestrictsReaders",
+      "passed": true
+    },
+    {
+      "name": "authenticationRoleAndOwnershipAreEnforced",
+      "passed": true
+    },
+    {
+      "name": "idempotencyAndActiveBookUniqueness",
+      "passed": true
+    },
+    {
+      "name": "lostCompensationNeverRestoresPhysicalStock",
+      "passed": true
+    },
+    {
+      "name": "activeLimitAndDisabledCatalogAreEnforced",
+      "passed": true
+    },
+    {
+      "name": "validationAndPaginationRejectInvalidInput",
+      "passed": true
+    },
+    {
+      "name": "damagedBookRequiresSeparatePhysicalRepair",
+      "passed": true
+    },
+    {
+      "name": "concurrentApprovalsCannotDoubleAllocateLastCopy",
+      "passed": true
+    },
+    {
+      "name": "rejectionHasReasonAndIllegalTransitionIsRejected",
+      "passed": true
+    },
+    {
+      "name": "concurrentCheckoutCreatesOneLoan",
+      "passed": true
+    },
+    {
+      "name": "healthAndApiDocumentationAreAvailable",
+      "passed": true
+    },
+    {
+      "name": "textbookCannotBecomeGeneralWhileLinkedToCourse",
+      "passed": true
+    }
+  ]
+}

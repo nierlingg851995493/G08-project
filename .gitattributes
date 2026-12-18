@@ -1,0 +1,6 @@
+* -text
+*.doc binary
+*.png binary
+*.webp binary
+*.jpg binary
+docs/api-doc/Knife4j* -diff

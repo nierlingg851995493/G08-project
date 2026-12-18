@@ -1,0 +1,2345 @@
+{
+  "source": "课程报告表4.10-1、表4.10-2对应的独立库实测记录",
+  "fields": [
+    "预约状态",
+    "副本状态",
+    "有效书目键",
+    "有效副本键",
+    "借阅记录数",
+    "状态日志数",
+    "未结异常数",
+    "实际归还记录数"
+  ],
+  "response": [
+    "HTTP 状态",
+    "业务码",
+    "消息"
+  ],
+  "records": [
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "approval",
+      "id": 21,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "rejection",
+      "id": 22,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "cancellation",
+      "id": 23,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "checkout",
+      "id": 24,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "return",
+      "id": 25,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "DAMAGE",
+      "id": 26,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "LOST",
+      "id": 27,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "PENDING",
+      "route": "",
+      "op": "archive",
+      "id": 28,
+      "pre": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "post": [
+        "PENDING",
+        "NONE",
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "approval",
+      "id": 29,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 READY 不允许此操作"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "rejection",
+      "id": 30,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 READY 不允许此操作"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "cancellation",
+      "id": 31,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "checkout",
+      "id": 32,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "return",
+      "id": 33,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 READY 不允许此操作"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "DAMAGE",
+      "id": 34,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 READY 不允许此操作"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "LOST",
+      "id": 35,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 READY 不允许此操作"
+      ]
+    },
+    {
+      "group": "READY",
+      "route": "approval",
+      "op": "archive",
+      "id": 36,
+      "pre": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "READY",
+        "RESERVED",
+        1,
+        1,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 READY 不允许此操作"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "approval",
+      "id": 37,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 BORROWED 不允许此操作"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "rejection",
+      "id": 38,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 BORROWED 不允许此操作"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "cancellation",
+      "id": 39,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 BORROWED 不允许此操作"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "checkout",
+      "id": 40,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 BORROWED 不允许此操作"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "return",
+      "id": 41,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "DAMAGE",
+      "id": 42,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        1,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "LOST",
+      "id": 43,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "BORROWED",
+      "route": "approval checkout",
+      "op": "archive",
+      "id": 44,
+      "pre": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "BORROWED",
+        "ON_LOAN",
+        1,
+        1,
+        1,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 BORROWED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "approval",
+      "id": 45,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "rejection",
+      "id": 46,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "cancellation",
+      "id": 47,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "checkout",
+      "id": 48,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "return",
+      "id": 49,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "DAMAGE",
+      "id": 50,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "LOST",
+      "id": 51,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 RETURNED 不允许此操作"
+      ]
+    },
+    {
+      "group": "RETURNED",
+      "route": "approval checkout return",
+      "op": "archive",
+      "id": 52,
+      "pre": [
+        "RETURNED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "approval",
+      "id": 53,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "rejection",
+      "id": 54,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "cancellation",
+      "id": 55,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "checkout",
+      "id": 56,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "return",
+      "id": 57,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "DAMAGE",
+      "id": 58,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "LOST",
+      "id": 59,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "ARCHIVED",
+      "route": "approval checkout return archive",
+      "op": "archive",
+      "id": 60,
+      "pre": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "AVAILABLE",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 ARCHIVED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "approval",
+      "id": 61,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "rejection",
+      "id": 62,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "cancellation",
+      "id": 63,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "checkout",
+      "id": 64,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "return",
+      "id": 65,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "DAMAGE",
+      "id": 66,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "LOST",
+      "id": 67,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "CANCELLED",
+      "route": "approval cancellation",
+      "op": "archive",
+      "id": 68,
+      "pre": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "CANCELLED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 CANCELLED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "approval",
+      "id": 69,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "rejection",
+      "id": 70,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "cancellation",
+      "id": 71,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "checkout",
+      "id": 72,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "return",
+      "id": 73,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "DAMAGE",
+      "id": 74,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "LOST",
+      "id": 75,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "REJECTED",
+      "route": "rejection",
+      "op": "archive",
+      "id": 76,
+      "pre": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "post": [
+        "REJECTED",
+        "NONE",
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 REJECTED 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "approval",
+      "id": 77,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "rejection",
+      "id": 78,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "cancellation",
+      "id": 79,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "checkout",
+      "id": 80,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "return",
+      "id": 81,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "DAMAGE",
+      "id": 82,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "LOST",
+      "id": 83,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 LOST_PENDING 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PENDING",
+      "route": "approval checkout LOST",
+      "op": "archive",
+      "id": 84,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "post": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "仍有未处理的异常，不能归档"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "approval",
+      "id": 85,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "rejection",
+      "id": 86,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "cancellation",
+      "id": 87,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "checkout",
+      "id": 88,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "return",
+      "id": 89,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "DAMAGE",
+      "id": 90,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "LOST",
+      "id": 91,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "EXPIRED",
+      "route": "approval expire",
+      "op": "archive",
+      "id": 92,
+      "pre": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "post": [
+        "EXPIRED",
+        "AVAILABLE",
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "当前状态 EXPIRED 不允许此操作"
+      ]
+    },
+    {
+      "group": "LOST_PAID",
+      "route": "approval checkout LOST pay",
+      "op": "archive",
+      "id": 93,
+      "pre": [
+        "LOST_PENDING",
+        "LOST",
+        1,
+        1,
+        1,
+        4,
+        0,
+        0
+      ],
+      "post": [
+        "ARCHIVED",
+        "LOST",
+        0,
+        0,
+        1,
+        5,
+        0,
+        0
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    },
+    {
+      "group": "DAMAGED",
+      "route": "approval checkout DAMAGE return",
+      "op": "archive",
+      "id": 94,
+      "pre": [
+        "RETURNED",
+        "REPAIR",
+        0,
+        0,
+        1,
+        4,
+        1,
+        1
+      ],
+      "post": [
+        "RETURNED",
+        "REPAIR",
+        0,
+        0,
+        1,
+        4,
+        1,
+        1
+      ],
+      "resp": [
+        409,
+        "BUSINESS_CONFLICT",
+        "仍有未处理的异常，不能归档"
+      ]
+    },
+    {
+      "group": "FIX_PAID",
+      "route": "approval checkout DAMAGE return pay",
+      "op": "archive",
+      "id": 95,
+      "pre": [
+        "RETURNED",
+        "REPAIR",
+        0,
+        0,
+        1,
+        4,
+        0,
+        1
+      ],
+      "post": [
+        "ARCHIVED",
+        "REPAIR",
+        0,
+        0,
+        1,
+        5,
+        0,
+        1
+      ],
+      "resp": [
+        200,
+        "OK",
+        "成功"
+      ]
+    }
+  ]
+}

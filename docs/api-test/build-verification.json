@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-12-18T14:39:53+08:00",
+  "javaVersion": "21.0.12.1",
+  "mysqlVersion": "8.3.0",
+  "build": "mvn package",
+  "result": "BUILD SUCCESS",
+  "jarSha256": "897e1fae4b79bf9f092cf25fd539b78d7cad37eec5ebfbf85b88cd5eacf126f7",
+  "tests": 26,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "mavenVersion": "3.9.9",
+  "startupVerified": {
+    "command": "java -jar target/shuxun-library-1.0.0.jar",
+    "port": 8080,
+    "health": {
+      "status": "UP",
+      "database": "UP"
+    },
+    "knife4j": "/doc.html",
+    "openApiOperations": 42
+  }
+}

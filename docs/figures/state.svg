@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 924" width="1700" height="924" xml:lang="zh"><title>书循   /   预约单状态流转</title><desc>正常预约、驳回、取消、超时、遗失及归档。逾期与损坏分开处理。</desc>
+<defs><marker id="green" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#106354" d="M0 0 L10 5 L0 10 Z"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#9e4b19" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
+<rect x="0" y="0" width="1700" height="924" rx="0" fill="#f6f9f7" stroke="none" stroke-width="2"/>
+<rect x="45" y="43" width="8" height="41" rx="4" fill="#106354" stroke="none" stroke-width="2"/>
+<text x="74" y="75" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#142F30" text-anchor="start" >书循   /   预约单状态流转</text>
+<text x="1654" y="70" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#106354" text-anchor="end" >G08     ·     T20      /      reservation.status</text>
+<path d="M46 108 H1654" fill="none" stroke="#cbdcd6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"  />
+<path d="M46 482 L130 482" fill="none" stroke="#106354" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" marker-end="url(#green)" data-transition="start-PENDING"/>
+<text x="86" y="460" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="600" fill="#106354" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">提交</text>
+<circle cx="46" cy="482" r="7" fill="#106354"/>
+<path d="M350 482 L436 482" fill="none" stroke="#106354" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" marker-end="url(#green)" data-transition="PENDING-READY"/>
+<text x="393" y="461" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="600" fill="#106354" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">审核通过</text>
+<path d="M656 482 L742 482" fill="none" stroke="#106354" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" marker-end="url(#green)" data-transition="READY-BORROWED"/>
+<text x="699" y="461" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="600" fill="#106354" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">到馆借出</text>
+<path d="M962 482 L1048 482" fill="none" stroke="#106354" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" marker-end="url(#green)" data-transition="BORROWED-RETURNED"/>
+<text x="1005" y="461" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="600" fill="#106354" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">归还验收</text>
+<path d="M1268 482 L1354 482" fill="none" stroke="#106354" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6" marker-end="url(#green)" data-transition="RETURNED-ARCHIVED"/>
+<text x="1311" y="461" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="600" fill="#106354" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">办理归档</text>
+<path d="M190 420 L190 280" fill="none" stroke="#9e4b19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" marker-end="url(#amber)" data-transition="PENDING-REJECTED"/>
+<text x="190" y="351" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#9e4b19" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">馆员驳回</text>
+<path d="M288 420 L288 340 L463 340 L463 280" fill="none" stroke="#9e4b19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" marker-end="url(#amber)" data-transition="PENDING-CANCELLED"/>
+<text x="374" y="328" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#9e4b19" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">审核前取消</text>
+<path d="M545 420 L545 280" fill="none" stroke="#9e4b19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" marker-end="url(#amber)" data-transition="READY-CANCELLED"/>
+<text x="545" y="363" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#9e4b19" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">取书前取消</text>
+<path d="M625 420 L625 340 L826 340 L826 280" fill="none" stroke="#9e4b19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" marker-end="url(#amber)" data-transition="READY-EXPIRED"/>
+<text x="731" y="328" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#9e4b19" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">到期未取</text>
+<path d="M852 544 L852 748 L1048 748" fill="none" stroke="#9e4b19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" marker-end="url(#amber)" data-transition="BORROWED-LOST_PENDING"/>
+<text x="952" y="732" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#9e4b19" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">登记遗失</text>
+<path d="M1268 748 L1464 748 L1464 544" fill="none" stroke="#9e4b19" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" marker-end="url(#amber)" data-transition="LOST_PENDING-ARCHIVED"/>
+<text x="1367" y="732" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#9e4b19" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="8">办结赔偿后归档</text>
+<rect x="130" y="420" width="220" height="124" rx="12" fill="#e7f3ed" stroke="#a2cbbb" stroke-width="2"/>
+<text x="240" y="459" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >待审核</text>
+<text x="240" y="490" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#106354" text-anchor="middle" >PENDING</text>
+<text x="240" y="523" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >尚未占用实物</text>
+<rect x="436" y="420" width="220" height="124" rx="12" fill="#e7f3ed" stroke="#a2cbbb" stroke-width="2"/>
+<text x="546" y="459" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >待领取</text>
+<text x="546" y="490" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#106354" text-anchor="middle" >READY</text>
+<text x="546" y="523" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >保留副本 24 小时</text>
+<rect x="742" y="420" width="220" height="124" rx="12" fill="#e7f3ed" stroke="#a2cbbb" stroke-width="2"/>
+<text x="852" y="459" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >借阅中</text>
+<text x="852" y="490" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#106354" text-anchor="middle" >BORROWED</text>
+<text x="852" y="523" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >领书后可借 30 天</text>
+<rect x="1048" y="420" width="220" height="124" rx="12" fill="#e7f3ed" stroke="#a2cbbb" stroke-width="2"/>
+<text x="1158" y="459" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >已归还</text>
+<text x="1158" y="490" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#106354" text-anchor="middle" >RETURNED</text>
+<text x="1158" y="523" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >验收并记录归还时间</text>
+<rect x="1354" y="420" width="220" height="124" rx="12" fill="#e7f3ed" stroke="#a2cbbb" stroke-width="2"/>
+<text x="1464" y="459" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >已归档</text>
+<text x="1464" y="490" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#106354" text-anchor="middle" >ARCHIVED</text>
+<text x="1464" y="523" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >保留借阅历史</text>
+<circle cx="1553" cy="440" r="7" fill="none" stroke="#106354" stroke-width="2"/><circle cx="1553" cy="440" r="3" fill="#106354"/>
+<rect x="80" y="156" width="220" height="124" rx="12" fill="#fff1df" stroke="#e8bb91" stroke-width="2"/>
+<text x="190" y="195" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >已驳回</text>
+<text x="190" y="226" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9e4b19" text-anchor="middle" >REJECTED</text>
+<text x="190" y="259" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >保留驳回原因</text>
+<circle cx="279" cy="176" r="7" fill="none" stroke="#9e4b19" stroke-width="2"/><circle cx="279" cy="176" r="3" fill="#9e4b19"/>
+<rect x="408" y="156" width="220" height="124" rx="12" fill="#fff1df" stroke="#e8bb91" stroke-width="2"/>
+<text x="518" y="195" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >已取消</text>
+<text x="518" y="226" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9e4b19" text-anchor="middle" >CANCELLED</text>
+<text x="518" y="259" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >解除已有的保留</text>
+<circle cx="607" cy="176" r="7" fill="none" stroke="#9e4b19" stroke-width="2"/><circle cx="607" cy="176" r="3" fill="#9e4b19"/>
+<rect x="716" y="156" width="220" height="124" rx="12" fill="#fff1df" stroke="#e8bb91" stroke-width="2"/>
+<text x="826" y="195" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >已失效</text>
+<text x="826" y="226" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9e4b19" text-anchor="middle" >EXPIRED</text>
+<text x="826" y="259" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >自动释放副本</text>
+<circle cx="915" cy="176" r="7" fill="none" stroke="#9e4b19" stroke-width="2"/><circle cx="915" cy="176" r="3" fill="#9e4b19"/>
+<rect x="1048" y="686" width="220" height="124" rx="12" fill="#fff1df" stroke="#e8bb91" stroke-width="2"/>
+<text x="1158" y="725" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#142F30" text-anchor="middle" >遗失待处理</text>
+<text x="1158" y="756" font-family="Consolas, monospace" font-size="20" font-weight="700" fill="#9e4b19" text-anchor="middle" >LOST_PENDING</text>
+<text x="1158" y="789" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="middle" >副本标记为遗失</text>
+<text x="1050" y="177" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#106354" text-anchor="start" >审批与领取</text>
+<text x="1050" y="219" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#4b6565" text-anchor="start" >申请通过时才分配实物。无可借副本时，原单仍待审核。</text>
+<text x="1050" y="255" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#4b6565" text-anchor="start" >到馆领取前重新核对账号、逾期记录和取书期限。</text>
+<text x="1050" y="291" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#4b6565" text-anchor="start" >超时任务释放已保留的副本，取消待领取单也会释放副本。</text>
+<text x="84" y="644" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#106354" text-anchor="start" >影响归档的异常</text>
+<text x="84" y="685" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#4b6565" text-anchor="start" >归还或登记遗失时，系统按实际超期时长计算逾期费用。</text>
+<text x="84" y="723" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#4b6565" text-anchor="start" >登记损坏后仍可办理归还，实物进入维修。</text>
+<text x="84" y="761" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#4b6565" text-anchor="start" >归档前须结清全部异常，结清赔偿不会自动修复或找回实物。</text>
+<path d="M46 854 H1654" fill="none" stroke="#cbdcd6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"  />
+<text x="46" y="895" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#106354" text-anchor="start" >主流程</text>
+<text x="166" y="895" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#9e4b19" text-anchor="start" >异常与退出分支</text>
+<text x="383" y="895" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="600" fill="#142F30" text-anchor="start" >终态</text>
+<circle cx="362" cy="887" r="8" fill="none" stroke="#142F30" stroke-width="2"/><circle cx="362" cy="887" r="4" fill="#142F30"/>
+<text x="1650" y="895" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#4b6565" text-anchor="end" >时限为默认配置   /   逾期和损坏不单独增加预约单状态</text>
+</svg>
