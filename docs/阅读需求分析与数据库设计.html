@@ -1,0 +1,1602 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>书循 · 需求分析与数据库设计</title>
+<style>
+:root{--pine:#075648;--text:#193432;--muted:#476360;--faint:#edf4f1;--rule:#d3e3de}*{box-sizing:border-box}body{margin:0;color:var(--text);font:16px/1.85 "Microsoft YaHei",sans-serif;background:#fff}a{color:#046756;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}nav{position:fixed;inset:0 auto 0 0;width:288px;background:#f2f7f4;padding:30px 22px;overflow:auto;border-right:1px solid #d8e5df}nav b{font-family:"SimSun",serif;color:#093f35;font-size:32px;letter-spacing:3px}nav small{margin-left:12px;font:12px Georgia;letter-spacing:2px;color:#507469}nav a{display:block;font-size:14px;line-height:1.45;padding:7px 10px;color:#334e47;text-decoration:none}nav a.group{font-weight:bold;font-size:17px;border-top:1px solid #ceded9;margin:18px 0 6px;padding-top:14px;color:var(--pine)}nav a:hover,nav .current{background:#d9ede4;color:#074639}main{margin-left:288px;padding:8px 5vw 56px}article{max-width:1020px;margin:auto}h1,h2,h3{line-height:1.45;color:#133a32;scroll-margin-top:20px}h1{font-size:clamp(26px,2.8vw,40px);margin:36px 0 12px;font-family:"SimSun",serif}#d1{border-top:4px solid var(--pine);padding-top:44px;margin-top:74px}h2{font-size:26px;padding:0 0 10px;margin:42px 0 22px;border-bottom:1px solid var(--rule)}h3{margin:28px 0 12px;font-size:20px;color:var(--pine)}p{margin:12px 0}strong{color:#0b493d}blockquote{border-left:4px solid #4d8875;margin:24px 0;padding:1px 20px;background:var(--faint);color:var(--muted)}code{font:0.94em Consolas,monospace;overflow-wrap:anywhere;background:var(--faint);border-radius:4px;padding:1px 4px}.tab{overflow-x:auto}table{font-size:14.5px;line-height:1.6;border-collapse:collapse;width:100%;margin:8px 0 16px;min-width:660px}tr{border-bottom:1px solid var(--rule)}tr:nth-child(even){background:#f6f9f8}td,th{text-align:left;padding:10px 13px}th{background:#104f45;color:white}td:first-child{min-width:78px}td{overflow-wrap:break-word}td code{background:none;padding:0}button{font:inherit;cursor:pointer}button.diagram{display:block;width:100%;position:relative;padding:0;border:1px solid var(--rule);background:white;cursor:zoom-in}img{display:block;width:100%;height:auto}button.diagram span{display:block;font:13px/2.5 "Microsoft YaHei";color:var(--pine)}dialog{position:fixed;width:98vw;max-width:98vw;height:96vh;max-height:96vh;border:0;padding:0;background:#f7faf9;border-radius:8px;overflow:hidden}dialog::backdrop{background:#061d1ad9}.bar{display:flex;align-items:center;gap:8px;padding:10px 18px;background:#123d36;color:white;height:62px}.bar strong{color:white;margin-right:auto}.bar button{color:white;border:1px solid #75938d;padding:3px 14px;background:transparent;border-radius:5px}#view{height:calc(100% - 62px);overflow:auto;display:flex}#big{flex:none;margin:auto;cursor:zoom-in;align-self:center}body:has(dialog[open]){overflow:hidden}
+@media(max-width:1050px){nav{position:relative;width:100%;padding:12px 20px}nav a{display:none}nav a.group{display:inline-block;font-size:15px;border:none;padding:6px;margin:0 4px}nav b{font-size:24px}nav small{display:none}main{margin-left:0;padding:2px 4vw 40px}.bar strong{display:none}.bar{justify-content:center;padding:4px}.bar button{padding:3px 8px}#view{display:block}}
+@media print{nav,.diagram span,dialog{display:none!important}main{margin:0;padding:0}h1,h2,h3{break-after:avoid}tr,img{break-inside:avoid}#d1{break-before:page}table{min-width:0;font-size:10pt}.tab{overflow:visible}a{color:inherit;text-decoration:none}}
+</style></head><body><nav><b>书循</b><small>G08 · T20</small>
+<a class="group" href="#d0">需求分析</a><a href="#s1">1　业务背景与需求范围</a><a href="#s2">2　用户角色与权限边界</a><a href="#s3">3　主要功能需求</a><a href="#s4">4　预约单状态与例外处理</a><a href="#s5">5　数据一致性与使用要求</a><a href="#s6">6　功能验收与对应材料</a><a class="group" href="#d1">数据库设计</a><a href="#s7">1　实体关系设计</a><a href="#s8">2　空库初始化</a><a href="#s9">3　表结构与字段字典</a><a href="#s10">4　索引与完整性</a><a class="group" href="figures/ER-diagrams.pdf">两页 ER 图 PDF</a></nav><main><article><h1 id="d0">书循 · 教材与图书借阅预约平台需求分析</h1>
+<p><strong>第八组 G08　｜　选题 T20　｜　JavaWeb 课程设计</strong></p>
+<p><a href="#" data-id="state">预约单状态流转图</a>　·　<a href="#d1">数据库设计</a>　·　<a href="business-flow-record.md">借阅业务记录</a>　·　<a href="api-test/README.md">接口测试集合与结果</a></p>
+
+<h2 id="s1">1　业务背景与需求范围</h2>
+<h3>1.1　课程用书的查找与借阅</h3>
+<p>开课前，学生通常先拿到课程名称和教材要求。同一门课可能选用多本教材，同名教材又可能有不同版次。仅凭书名找到一本书，学生仍要确认选用的版本、馆内是否有可借实物，以及何时可以取书。馆员在交书时还需要知道具体保留了哪一册。书循以课程、书目和馆藏副本之间的对应关系为起点，把检索、预约、到馆领取和归还登记连在一起。</p>
+<p>以《Java Web 借阅实训》为例，学生可以先选择课程教材，再按计算机技术分类和课程筛选，输入借阅实训进行查询。即使列表只剩一种书目，这种教材仍可能有多册实物。选定版次后，学生向馆员提交用书申请。只有馆员审核通过并分配条码，学生才有一册可以按时领取的教材。</p>
+<p>图书馆还要处理临时取消、到期未取、逾期、损坏和遗失。学生需要知道接下来能否继续借阅，馆员需要知道图书能否回到书架。两者的判断依据不同。例如损坏的书已经交回，读者完成了归还手续，馆员仍需把该册送修。系统要同时保留归还时间和维修状态，才能给下一位读者提供准确的库存信息。</p>
+<h3>1.2　业务目标和使用边界</h3>
+<p><strong>对学生而言</strong>，从查书到归还都应能在本人账户下查询进度。提交成功后要有可追查的单号，进入待领取时要有领取期限，借出后要有应还时间。申请被驳回、取消或超过取书期限后，读者仍可查阅历史记录。</p>
+<p><strong>对馆员而言</strong>，接到申请时要能分辨待审核和待领取的单据，读者来到柜台后可以按单号、姓名或条码定位。办理归还时，馆员需要查明该册有无损坏记录和逾期费用，分别完成实物验收和异常处理。</p>
+<p><strong>对管理员而言</strong>，馆藏资料、账户权限和操作记录必须能够相互核对。发生争议时，管理员可以根据单号查看状态变更，结合操作人、办理时间和备注还原处理过程。</p>
+<p>平台面向单个校园的借阅场景。学生在线提出申请，领取和归还由工作人员在现场确认。赔偿与逾期费用用于课程模拟登记，未接入真实支付。当前范围不包括馆际调拨、短信催还及自动候补排队。</p>
+<h2 id="s2">2　用户角色与权限边界</h2>
+<h3>2.1　学生读者</h3>
+<p>注册成功的账号默认为学生。学生可以查看已上架书目、查询课程教材、提交本人预约，并在我的借阅中查看状态、期限与处理记录。待审核和待领取期间可以取消申请。实物一经借出，读者应办理归还或登记遗失、损坏，不能通过撤销原申请消除借阅记录。</p>
+<p>申请人身份由登录信息确定。学生甲即便知道学生乙的预约单号，也不能读取该单详情、取消申请或代为登记异常。列表和待办数量遵循同一范围，避免从汇总数字泄露其他学生的借阅情况。</p>
+<h3>2.2　图书馆员</h3>
+<p>馆员负责书目维护、课程教材关联、实物入库、审核、出借和回收。借阅工作台按办理阶段组织单据。早班馆员可以集中处理待审核申请，交班后另一名馆员通过待领取列表、已保留的条码和状态记录继续办理。遇到异常时，处理人需要留下处置意见，后续人员可以据此判断能否归档。</p>
+<p>馆员可查看全馆借阅统计，不能更改用户角色或账号状态，也不能维护分类名称或查看全局操作日志。工作人员账号没有学生的在线预约权限。</p>
+<h3>2.3　系统管理员</h3>
+<p>管理员拥有馆员的流通和馆藏维护权限，另负责图书分类、用户管理和全局操作审计。用户管理支持按账号查找，页面的重置用于清除查询条件。管理员修改其他用户的角色或启停状态后，该用户原有登录凭证失效。管理员不能在当前会话中修改自己的权限或停用自己。有待审核、待领取、借阅中或遗失待处理业务的用户，须先结束相应业务才能切换角色。</p>
+<h3>2.4　权限对照</h3>
+<p>下表区分本人数据、全馆数据和管理操作。网页按照角色提供入口，后端对每次受保护的请求核查身份、角色和单据归属。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>学生</th>
+<th>馆员</th>
+<th>管理员</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>修改本人密码，原登录凭证失效</td>
+<td>可办理</td>
+<td>可办理</td>
+<td>可办理</td>
+</tr>
+<tr>
+<td>查看书目、库存、课程、分类</td>
+<td>只见已上架书目</td>
+<td>含已下架书目</td>
+<td>同馆员</td>
+</tr>
+<tr>
+<td>在线提交借阅预约</td>
+<td>仅本人</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>查列表、待办数量、详情及时间线</td>
+<td>仅本人</td>
+<td>全部</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>取消处于待审核或待领取的申请</td>
+<td>仅本人</td>
+<td>全部</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>审核通过、驳回、借出、验收归还、归档</td>
+<td>无</td>
+<td>可办理</td>
+<td>可办理</td>
+</tr>
+<tr>
+<td>借阅中登记遗失或损坏</td>
+<td>仅本人</td>
+<td>全部</td>
+<td>全部</td>
+</tr>
+<tr>
+<td>结清异常、完成维修、报废空闲副本</td>
+<td>无</td>
+<td>可办理</td>
+<td>可办理</td>
+</tr>
+<tr>
+<td>新建和修改书目、上下架、登记副本</td>
+<td>无</td>
+<td>可办理</td>
+<td>可办理</td>
+</tr>
+<tr>
+<td>新建课程、关联或解除教材</td>
+<td>无</td>
+<td>可办理</td>
+<td>可办理</td>
+</tr>
+<tr>
+<td>全馆统计、趋势、热门书目、周转率</td>
+<td>无</td>
+<td>可查看</td>
+<td>可查看</td>
+</tr>
+<tr>
+<td>新建或修改分类、管理用户权限、全局操作审计</td>
+<td>无</td>
+<td>无</td>
+<td>可办理</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">3　主要功能需求</h2>
+<h3>3.1　账号注册与身份认证</h3>
+<p>新读者填写账号、显示名称和密码完成注册。系统校验输入格式及账号唯一性，不允许注册时自行选择馆员或管理员身份。登录后，页面根据当前角色开放相应功能。修改密码需要校验原密码，页面还要核对两次新密码是否一致。修改成功后，用户须用新密码重新登录。</p>
+<p>服务端采用 BCrypt 保存密码哈希，登录校验通过后签发 JWT。退出、修改密码和调整权限都会更新令牌版本。旧凭证再访问个人资料时应返回 401。已登录的学生尝试审核申请，或读取另一名学生的单据时，应返回 403。两种响应分别提示重新认证和当前身份无权办理。</p>
+<h3>3.2　课程教材、书目与实物管理</h3>
+<p>管理员维护图书分类，馆员或管理员录入课程代码、课程名称、专业和学期。在课程管理中，可以为一门课程关联多种教材，也允许多门课程共用同一种教材。同一组合只能登记一次。课程调整用书时，解除关联后仍要保留原书目、实物条码和历史借阅记录。</p>
+<p>馆员录入书名、作者、出版社、版次、书号、定价、类型及分类，按需补充简介。出版信息相同的多册实物归到同一条书目下，每册分别登记唯一条码和存放位置。已被课程选用的教材若需改为普通图书，馆员应先解除课程关联，避免学生在课程筛选中查到不符合类型的书目。</p>
+<p>书目下架后，学生无法再从馆藏发现检索该书，也不能提交新申请。待审核单不能继续通过审核，已保留的副本仍按领取条件办理。报废只针对一册处于可借状态的实物，操作前应核对书名、条码和位置。报废后该册不再流通，同书目的其余副本可以继续借阅。</p>
+<h3>3.3　馆藏检索与库存展示</h3>
+<p>学生既可以从课程查找指定教材，也可以按书名、作者或 ISBN 检索普通图书。书名和作者支持包含匹配，ISBN 采用精确匹配。类型、分类、课程和关键词共同限定结果。页面应显示满足全部条件的书目总数和当前页记录。没有匹配项时，学生可以清空筛选重新查询。</p>
+<p>以关键词借阅实训为例，浏览器将关键词、书目类型、分类编号、课程编号、页码和每页数量发给后端。后端按条件查询已上架书目，返回符合条件的书目数量及每种书目的总册数和可借册数。列表上的一种书目对应一个检索结果，封面旁的可借册数表示当前能分配的实物数量。书目和预约列表默认每页 12 条，页码从 1 开始，每页允许 1 至 100 条。</p>
+<h3>3.4　在线预约与审核分配</h3>
+<p>学生在书目详情中核对版本后提交预约，可填写用途等备注。每名学生默认最多保留五笔有效业务。待审核、待领取、借阅中和遗失待处理都占用名额。同一学生在上述任一阶段已有该书目的申请时，不能再为同一书目建单。存在逾期未还图书时，应先办理归还。</p>
+<p>提交成功后，系统生成待审核单，记录申请人、书目和申请时间。此时不扣减可借册数。若提交过程中网络中断，同一学生以相同请求标识和相同内容重试，应取得原单号。沿用该标识却更换书目或备注会产生冲突，系统应拒绝本次请求。</p>
+<p>馆员审核时重新核对学生资格、逾期情况和书目上架状态。审核通过后，系统选取并保留一册可借实物，记录条码及领取截止时间。若另一张申请先占用了最后一册，本次审核应提示暂无可借副本，保留待审核状态。馆员可等待归还后再次审核，也可以写明原因驳回申请。</p>
+<h3>3.5　到馆领取、归还与归档</h3>
+<p>学生在领取期限内到馆，馆员按单号或条码找到原申请，核对读者与实物。系统在交付前再次检查账号、逾期情况和取书期限。检查通过后才能登记借出时间、计算应还日期并生成借阅记录。审核通过后至实际领取前的等待时间不计入借期。</p>
+<p>例如周一上午 10 点审核通过，按默认设置，领取期限截至周二上午 10 点。若学生周一下午 4 点取书，30 天借期从当天下午 4 点起算。若到周二上午 10 点仍未领取，即使后台任务尚未处理这张单，柜台也不能继续出借。</p>
+<p>归还时馆员查找借阅中的原单，验收实物并确认归还。完好副本恢复可借，登记过损坏的副本转入维修。正常归还后，其他读者即可申请并在审核通过时取得可借副本，无须等待上一张单归档。工作人员在全部异常处理完毕后再办理归档，原借阅时间与处理记录继续保留。</p>
+<h3>3.6　借阅统计与操作追溯</h3>
+<p>流通人员打开借阅工作台，可以查看待审核、待领取、借阅中、已逾期及异常待处理的数量。查找一张单时，可按书名、读者姓名、单号或实物条码检索。预约详情按先后顺序显示状态变更及办理备注。管理员还可以在操作日志中查看权限变更、馆藏维护和异常处理等操作。</p>
+<p>借阅统计提供概览、借出趋势、热门书目的前十名及全馆和分类型周转率。网页可选择近 7 天、30 天或 90 天。按上海时间统计，所选起止日期均包含在内。预约提交、审核和取消不增加借出次数，现场确认借出才计入当天借阅量。</p>
+<p>周转率按区间借出次数除以查询时有效副本数计算，单位为次/册。有效副本包含可借、保留、已借出和维修中的实物，排除遗失与报废。若某类图书没有有效副本，接口返回 <code>null</code>。有馆藏但期间无人借阅时，周转率为零。这两个结果分别表示没有可用的计算基数和没有发生借出。</p>
+<h2 id="s4">4　预约单状态与例外处理</h2>
+<h3>4.1　预约单状态流转图</h3>
+<p><button class="diagram" aria-label="放大查看预约单主流程与驳回、取消、超时和遗失分支" data-id="state"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzAwIDkyNCIgd2lkdGg9IjE3MDAiIGhlaWdodD0iOTI0IiB4bWw6bGFuZz0iemgiPjx0aXRsZT7kuablvqogICAvICAg6aKE57qm5Y2V54q25oCB5rWB6L2sPC90aXRsZT48ZGVzYz7mraPluLjpooTnuqbjgIHpqbPlm57jgIHlj5bmtojjgIHotoXml7bjgIHpgZflpLHlj4rlvZLmoaPjgILpgL7mnJ/kuI7mjZ/lnY/liIblvIDlpITnkIbjgII8L2Rlc2M+CjxkZWZzPjxtYXJrZXIgaWQ9ImdyZWVuIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIHJlZlg9IjkiIHJlZlk9IjUiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB2aWV3Qm94PSIwIDAgMTAgMTAiPjxwYXRoIGZpbGw9IiMxMDYzNTQiIGQ9Ik0wIDAgTDEwIDUgTDAgMTAgWiIvPjwvbWFya2VyPjxtYXJrZXIgaWQ9ImFtYmVyIiBtYXJrZXJXaWR0aD0iMTEiIG1hcmtlckhlaWdodD0iMTEiIHJlZlg9IjkiIHJlZlk9IjUiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB2aWV3Qm94PSIwIDAgMTAgMTAiPjxwYXRoIGZpbGw9IiM5ZTRiMTkiIGQ9Ik0wIDAgTDEwIDUgTDAgMTAgWiIvPjwvbWFya2VyPjwvZGVmcz4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE3MDAiIGhlaWdodD0iOTI0IiByeD0iMCIgZmlsbD0iI2Y2ZjlmNyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iNDUiIHk9IjQzIiB3aWR0aD0iOCIgaGVpZ2h0PSI0MSIgcng9IjQiIGZpbGw9IiMxMDYzNTQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9Ijc0IiB5PSI3NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE0MkYzMCIgdGV4dC1hbmNob3I9InN0YXJ0IiA+5Lmm5b6qICAgLyAgIOmihOe6puWNleeKtuaAgea1gei9rDwvdGV4dD4KPHRleHQgeD0iMTY1NCIgeT0iNzAiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJlbmQiID5HMDggICAgIMK3ICAgICBUMjAgICAgICAvICAgICAgcmVzZXJ2YXRpb24uc3RhdHVzPC90ZXh0Pgo8cGF0aCBkPSJNNDYgMTA4IEgxNjU0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjYmRjZDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiAgLz4KPHBhdGggZD0iTTQ2IDQ4MiBMMTMwIDQ4MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTA2MzU0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMy42IiBtYXJrZXItZW5kPSJ1cmwoI2dyZWVuKSIgZGF0YS10cmFuc2l0aW9uPSJzdGFydC1QRU5ESU5HIi8+Cjx0ZXh0IHg9Ijg2IiB5PSI0NjAiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZT0iI2Y2ZjlmNyIgc3Ryb2tlLXdpZHRoPSI4Ij7mj5DkuqQ8L3RleHQ+CjxjaXJjbGUgY3g9IjQ2IiBjeT0iNDgyIiByPSI3IiBmaWxsPSIjMTA2MzU0Ii8+CjxwYXRoIGQ9Ik0zNTAgNDgyIEw0MzYgNDgyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDYzNTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjYiIG1hcmtlci1lbmQ9InVybCgjZ3JlZW4pIiBkYXRhLXRyYW5zaXRpb249IlBFTkRJTkctUkVBRFkiLz4KPHRleHQgeD0iMzkzIiB5PSI0NjEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZT0iI2Y2ZjlmNyIgc3Ryb2tlLXdpZHRoPSI4Ij7lrqHmoLjpgJrov4c8L3RleHQ+CjxwYXRoIGQ9Ik02NTYgNDgyIEw3NDIgNDgyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDYzNTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjYiIG1hcmtlci1lbmQ9InVybCgjZ3JlZW4pIiBkYXRhLXRyYW5zaXRpb249IlJFQURZLUJPUlJPV0VEIi8+Cjx0ZXh0IHg9IjY5OSIgeT0iNDYxIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTA2MzU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2U9IiNmNmY5ZjciIHN0cm9rZS13aWR0aD0iOCI+5Yiw6aaG5YCf5Ye6PC90ZXh0Pgo8cGF0aCBkPSJNOTYyIDQ4MiBMMTA0OCA0ODIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzEwNjM1NCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNiIgbWFya2VyLWVuZD0idXJsKCNncmVlbikiIGRhdGEtdHJhbnNpdGlvbj0iQk9SUk9XRUQtUkVUVVJORUQiLz4KPHRleHQgeD0iMTAwNSIgeT0iNDYxIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjMTA2MzU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2U9IiNmNmY5ZjciIHN0cm9rZS13aWR0aD0iOCI+5b2S6L+Y6aqM5pS2PC90ZXh0Pgo8cGF0aCBkPSJNMTI2OCA0ODIgTDEzNTQgNDgyIiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDYzNTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjYiIG1hcmtlci1lbmQ9InVybCgjZ3JlZW4pIiBkYXRhLXRyYW5zaXRpb249IlJFVFVSTkVELUFSQ0hJVkVEIi8+Cjx0ZXh0IHg9IjEzMTEiIHk9IjQ2MSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzEwNjM1NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlPSIjZjZmOWY3IiBzdHJva2Utd2lkdGg9IjgiPuWKnueQhuW9kuahozwvdGV4dD4KPHBhdGggZD0iTTE5MCA0MjAgTDE5MCAyODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzllNGIxOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNzUiIG1hcmtlci1lbmQ9InVybCgjYW1iZXIpIiBkYXRhLXRyYW5zaXRpb249IlBFTkRJTkctUkVKRUNURUQiLz4KPHRleHQgeD0iMTkwIiB5PSIzNTEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM5ZTRiMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZT0iI2Y2ZjlmNyIgc3Ryb2tlLXdpZHRoPSI4Ij7ppoblkZjpqbPlm548L3RleHQ+CjxwYXRoIGQ9Ik0yODggNDIwIEwyODggMzQwIEw0NjMgMzQwIEw0NjMgMjgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZTRiMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjc1IiBtYXJrZXItZW5kPSJ1cmwoI2FtYmVyKSIgZGF0YS10cmFuc2l0aW9uPSJQRU5ESU5HLUNBTkNFTExFRCIvPgo8dGV4dCB4PSIzNzQiIHk9IjMyOCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlPSIjZjZmOWY3IiBzdHJva2Utd2lkdGg9IjgiPuWuoeaguOWJjeWPlua2iDwvdGV4dD4KPHBhdGggZD0iTTU0NSA0MjAgTDU0NSAyODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzllNGIxOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNzUiIG1hcmtlci1lbmQ9InVybCgjYW1iZXIpIiBkYXRhLXRyYW5zaXRpb249IlJFQURZLUNBTkNFTExFRCIvPgo8dGV4dCB4PSI1NDUiIHk9IjM2MyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlPSIjZjZmOWY3IiBzdHJva2Utd2lkdGg9IjgiPuWPluS5puWJjeWPlua2iDwvdGV4dD4KPHBhdGggZD0iTTYyNSA0MjAgTDYyNSAzNDAgTDgyNiAzNDAgTDgyNiAyODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzllNGIxOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjIuNzUiIG1hcmtlci1lbmQ9InVybCgjYW1iZXIpIiBkYXRhLXRyYW5zaXRpb249IlJFQURZLUVYUElSRUQiLz4KPHRleHQgeD0iNzMxIiB5PSIzMjgiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI2MDAiIGZpbGw9IiM5ZTRiMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIHBhaW50LW9yZGVyPSJzdHJva2UiIHN0cm9rZT0iI2Y2ZjlmNyIgc3Ryb2tlLXdpZHRoPSI4Ij7liLDmnJ/mnKrlj5Y8L3RleHQ+CjxwYXRoIGQ9Ik04NTIgNTQ0IEw4NTIgNzQ4IEwxMDQ4IDc0OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWU0YjE5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi43NSIgbWFya2VyLWVuZD0idXJsKCNhbWJlcikiIGRhdGEtdHJhbnNpdGlvbj0iQk9SUk9XRUQtTE9TVF9QRU5ESU5HIi8+Cjx0ZXh0IHg9Ijk1MiIgeT0iNzMyIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiBmaWxsPSIjOWU0YjE5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBwYWludC1vcmRlcj0ic3Ryb2tlIiBzdHJva2U9IiNmNmY5ZjciIHN0cm9rZS13aWR0aD0iOCI+55m76K6w6YGX5aSxPC90ZXh0Pgo8cGF0aCBkPSJNMTI2OCA3NDggTDE0NjQgNzQ4IEwxNDY0IDU0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWU0YjE5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMi43NSIgbWFya2VyLWVuZD0idXJsKCNhbWJlcikiIGRhdGEtdHJhbnNpdGlvbj0iTE9TVF9QRU5ESU5HLUFSQ0hJVkVEIi8+Cjx0ZXh0IHg9IjEzNjciIHk9IjczMiIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgcGFpbnQtb3JkZXI9InN0cm9rZSIgc3Ryb2tlPSIjZjZmOWY3IiBzdHJva2Utd2lkdGg9IjgiPuWKnue7k+i1lOWBv+WQjuW9kuahozwvdGV4dD4KPHJlY3QgeD0iMTMwIiB5PSI0MjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTI0IiByeD0iMTIiIGZpbGw9IiNlN2YzZWQiIHN0cm9rZT0iI2EyY2JiYiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjI0MCIgeT0iNDU5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQyRjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+5b6F5a6h5qC4PC90ZXh0Pgo8dGV4dCB4PSIyNDAiIHk9IjQ5MCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiID5QRU5ESU5HPC90ZXh0Pgo8dGV4dCB4PSIyNDAiIHk9IjUyMyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPuWwmuacquWNoOeUqOWunueJqTwvdGV4dD4KPHJlY3QgeD0iNDM2IiB5PSI0MjAiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTI0IiByeD0iMTIiIGZpbGw9IiNlN2YzZWQiIHN0cm9rZT0iI2EyY2JiYiIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjU0NiIgeT0iNDU5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQyRjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+5b6F6aKG5Y+WPC90ZXh0Pgo8dGV4dCB4PSI1NDYiIHk9IjQ5MCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiID5SRUFEWTwvdGV4dD4KPHRleHQgeD0iNTQ2IiB5PSI1MjMiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0YjY1NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiID7kv53nlZnlia/mnKwgMjQg5bCP5pe2PC90ZXh0Pgo8cmVjdCB4PSI3NDIiIHk9IjQyMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxMjQiIHJ4PSIxMiIgZmlsbD0iI2U3ZjNlZCIgc3Ryb2tlPSIjYTJjYmJiIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iODUyIiB5PSI0NTkiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDJGMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiID7lgJ/pmIXkuK08L3RleHQ+Cjx0ZXh0IHg9Ijg1MiIgeT0iNDkwIiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEwNjM1NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPkJPUlJPV0VEPC90ZXh0Pgo8dGV4dCB4PSI4NTIiIHk9IjUyMyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPumihuS5puWQjuWPr+WAnyAzMCDlpKk8L3RleHQ+CjxyZWN0IHg9IjEwNDgiIHk9IjQyMCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxMjQiIHJ4PSIxMiIgZmlsbD0iI2U3ZjNlZCIgc3Ryb2tlPSIjYTJjYmJiIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTE1OCIgeT0iNDU5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQyRjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+5bey5b2S6L+YPC90ZXh0Pgo8dGV4dCB4PSIxMTU4IiB5PSI0OTAiIGZvbnQtZmFtaWx5PSJDb25zb2xhcywgbW9ub3NwYWNlIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTA2MzU0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+UkVUVVJORUQ8L3RleHQ+Cjx0ZXh0IHg9IjExNTgiIHk9IjUyMyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPumqjOaUtuW5tuiusOW9leW9kui/mOaXtumXtDwvdGV4dD4KPHJlY3QgeD0iMTM1NCIgeT0iNDIwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjEyNCIgcng9IjEyIiBmaWxsPSIjZTdmM2VkIiBzdHJva2U9IiNhMmNiYmIiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxNDY0IiB5PSI0NTkiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDJGMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiID7lt7LlvZLmoaM8L3RleHQ+Cjx0ZXh0IHg9IjE0NjQiIHk9IjQ5MCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiID5BUkNISVZFRDwvdGV4dD4KPHRleHQgeD0iMTQ2NCIgeT0iNTIzIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGI2NTY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+5L+d55WZ5YCf6ZiF5Y6G5Y+yPC90ZXh0Pgo8Y2lyY2xlIGN4PSIxNTUzIiBjeT0iNDQwIiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMDYzNTQiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjE1NTMiIGN5PSI0NDAiIHI9IjMiIGZpbGw9IiMxMDYzNTQiLz4KPHJlY3QgeD0iODAiIHk9IjE1NiIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxMjQiIHJ4PSIxMiIgZmlsbD0iI2ZmZjFkZiIgc3Ryb2tlPSIjZThiYjkxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTkwIiB5PSIxOTUiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDJGMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiID7lt7LpqbPlm548L3RleHQ+Cjx0ZXh0IHg9IjE5MCIgeT0iMjI2IiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPlJFSkVDVEVEPC90ZXh0Pgo8dGV4dCB4PSIxOTAiIHk9IjI1OSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPuS/neeVmemps+WbnuWOn+WboDwvdGV4dD4KPGNpcmNsZSBjeD0iMjc5IiBjeT0iMTc2IiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZTRiMTkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjI3OSIgY3k9IjE3NiIgcj0iMyIgZmlsbD0iIzllNGIxOSIvPgo8cmVjdCB4PSI0MDgiIHk9IjE1NiIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxMjQiIHJ4PSIxMiIgZmlsbD0iI2ZmZjFkZiIgc3Ryb2tlPSIjZThiYjkxIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTE4IiB5PSIxOTUiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxNDJGMzAiIHRleHQtYW5jaG9yPSJtaWRkbGUiID7lt7Llj5bmtog8L3RleHQ+Cjx0ZXh0IHg9IjUxOCIgeT0iMjI2IiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPkNBTkNFTExFRDwvdGV4dD4KPHRleHQgeD0iNTE4IiB5PSIyNTkiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0YjY1NjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiID7op6PpmaTlt7LmnInnmoTkv53nlZk8L3RleHQ+CjxjaXJjbGUgY3g9IjYwNyIgY3k9IjE3NiIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWU0YjE5IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI2MDciIGN5PSIxNzYiIHI9IjMiIGZpbGw9IiM5ZTRiMTkiLz4KPHJlY3QgeD0iNzE2IiB5PSIxNTYiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTI0IiByeD0iMTIiIGZpbGw9IiNmZmYxZGYiIHN0cm9rZT0iI2U4YmI5MSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjgyNiIgeT0iMTk1IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMTQyRjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+5bey5aSx5pWIPC90ZXh0Pgo8dGV4dCB4PSI4MjYiIHk9IjIyNiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLCBtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM5ZTRiMTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiID5FWFBJUkVEPC90ZXh0Pgo8dGV4dCB4PSI4MjYiIHk9IjI1OSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPuiHquWKqOmHiuaUvuWJr+acrDwvdGV4dD4KPGNpcmNsZSBjeD0iOTE1IiBjeT0iMTc2IiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiM5ZTRiMTkiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjkxNSIgY3k9IjE3NiIgcj0iMyIgZmlsbD0iIzllNGIxOSIvPgo8cmVjdCB4PSIxMDQ4IiB5PSI2ODYiIHdpZHRoPSIyMjAiIGhlaWdodD0iMTI0IiByeD0iMTIiIGZpbGw9IiNmZmYxZGYiIHN0cm9rZT0iI2U4YmI5MSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjExNTgiIHk9IjcyNSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzE0MkYzMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPumBl+WkseW+heWkhOeQhjwvdGV4dD4KPHRleHQgeD0iMTE1OCIgeT0iNzU2IiBmb250LWZhbWlseT0iQ29uc29sYXMsIG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgPkxPU1RfUEVORElORzwvdGV4dD4KPHRleHQgeD0iMTE1OCIgeT0iNzg5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGI2NTY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiA+5Ymv5pys5qCH6K6w5Li66YGX5aSxPC90ZXh0Pgo8dGV4dCB4PSIxMDUwIiB5PSIxNzciIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxMDYzNTQiIHRleHQtYW5jaG9yPSJzdGFydCIgPuWuoeaJueS4jumihuWPljwvdGV4dD4KPHRleHQgeD0iMTA1MCIgeT0iMjE5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGI2NTY1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiID7nlLPor7fpgJrov4fml7bmiY3liIbphY3lrp7nianjgILml6Dlj6/lgJ/lia/mnKzml7bvvIzljp/ljZXku43lvoXlrqHmoLjjgII8L3RleHQ+Cjx0ZXh0IHg9IjEwNTAiIHk9IjI1NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9InN0YXJ0IiA+5Yiw6aaG6aKG5Y+W5YmN6YeN5paw5qC45a+56LSm5Y+344CB6YC+5pyf6K6w5b2V5ZKM5Y+W5Lmm5pyf6ZmQ44CCPC90ZXh0Pgo8dGV4dCB4PSIxMDUwIiB5PSIyOTEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0YjY1NjUiIHRleHQtYW5jaG9yPSJzdGFydCIgPui2heaXtuS7u+WKoemHiuaUvuW3suS/neeVmeeahOWJr+acrO+8jOWPlua2iOW+hemihuWPluWNleS5n+S8mumHiuaUvuWJr+acrOOAgjwvdGV4dD4KPHRleHQgeD0iODQiIHk9IjY0NCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEwNjM1NCIgdGV4dC1hbmNob3I9InN0YXJ0IiA+5b2x5ZON5b2S5qGj55qE5byC5bi4PC90ZXh0Pgo8dGV4dCB4PSI4NCIgeT0iNjg1IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNGI2NTY1IiB0ZXh0LWFuY2hvcj0ic3RhcnQiID7lvZLov5jmiJbnmbvorrDpgZflpLHml7bvvIzns7vnu5/mjInlrp7pmYXotoXmnJ/ml7bplb/orqHnrpfpgL7mnJ/otLnnlKjjgII8L3RleHQ+Cjx0ZXh0IHg9Ijg0IiB5PSI3MjMiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0YjY1NjUiIHRleHQtYW5jaG9yPSJzdGFydCIgPueZu+iusOaNn+Wdj+WQjuS7jeWPr+WKnueQhuW9kui/mO+8jOWunueJqei/m+WFpee7tOS/ruOAgjwvdGV4dD4KPHRleHQgeD0iODQiIHk9Ijc2MSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9InN0YXJ0IiA+5b2S5qGj5YmN6aG757uT5riF5YWo6YOo5byC5bi477yM57uT5riF6LWU5YG/5LiN5Lya6Ieq5Yqo5L+u5aSN5oiW5om+5Zue5a6e54mp44CCPC90ZXh0Pgo8cGF0aCBkPSJNNDYgODU0IEgxNjU0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjYmRjZDYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiAgLz4KPHRleHQgeD0iNDYiIHk9Ijg5NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzEwNjM1NCIgdGV4dC1hbmNob3I9InN0YXJ0IiA+5Li75rWB56iLPC90ZXh0Pgo8dGV4dCB4PSIxNjYiIHk9Ijg5NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzllNGIxOSIgdGV4dC1hbmNob3I9InN0YXJ0IiA+5byC5bi45LiO6YCA5Ye65YiG5pSvPC90ZXh0Pgo8dGV4dCB4PSIzODMiIHk9Ijg5NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgZmlsbD0iIzE0MkYzMCIgdGV4dC1hbmNob3I9InN0YXJ0IiA+57uI5oCBPC90ZXh0Pgo8Y2lyY2xlIGN4PSIzNjIiIGN5PSI4ODciIHI9IjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE0MkYzMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMzYyIiBjeT0iODg3IiByPSI0IiBmaWxsPSIjMTQyRjMwIi8+Cjx0ZXh0IHg9IjE2NTAiIHk9Ijg5NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzRiNjU2NSIgdGV4dC1hbmNob3I9ImVuZCIgPuaXtumZkOS4uum7mOiupOmFjee9riAgIC8gICDpgL7mnJ/lkozmjZ/lnY/kuI3ljZXni6zlop7liqDpooTnuqbljZXnirbmgIE8L3RleHQ+Cjwvc3ZnPgo=" alt="预约单主流程与驳回、取消、超时和遗失分支"><span>点击图面放大</span></button></p>
+<p><a href="#" data-id="state">查看大图</a>　·　<a href="figures/state.svg">矢量源图</a>　·　<a href="../backend/src/main/java/edu/campus/shuxun/service/CirculationService.java">流通服务</a></p>
+<p>图中绿色主线依次经过待审核、待领取、借阅中、已归还、已归档。上方分支处理交付前的退出情形，下方分支处理借出后的遗失。双圈标记终态。每次新建或改变预约状态，都记录经办人、时间与备注。由系统任务处理的记录允许经办人为空。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>允许的原状态</th>
+<th>新状态</th>
+<th>实物与记录的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>学生提交</td>
+<td>尚未建单</td>
+<td><code>PENDING</code> 待审核</td>
+<td>记录申请人和书目，尚未分配副本</td>
+</tr>
+<tr>
+<td>审核通过</td>
+<td><code>PENDING</code></td>
+<td><code>READY</code> 待领取</td>
+<td>分配一册，<code>AVAILABLE → RESERVED</code>，生成领取截止时间</td>
+</tr>
+<tr>
+<td>驳回</td>
+<td><code>PENDING</code></td>
+<td><code>REJECTED</code> 已驳回</td>
+<td>必须说明原因，无副本要释放</td>
+</tr>
+<tr>
+<td>审核前取消</td>
+<td><code>PENDING</code></td>
+<td><code>CANCELLED</code> 已取消</td>
+<td>必须说明原因，无副本要释放</td>
+</tr>
+<tr>
+<td>领取前取消</td>
+<td><code>READY</code></td>
+<td><code>CANCELLED</code> 已取消</td>
+<td>释放已保留副本，保留历史关联</td>
+</tr>
+<tr>
+<td>到期扫描</td>
+<td><code>READY</code></td>
+<td><code>EXPIRED</code> 已失效</td>
+<td>当前时间达到或超过截止时间时释放副本</td>
+</tr>
+<tr>
+<td>现场借出</td>
+<td><code>READY</code></td>
+<td><code>BORROWED</code> 借阅中</td>
+<td><code>RESERVED → ON_LOAN</code>，创建借阅记录</td>
+</tr>
+<tr>
+<td>实物归还</td>
+<td><code>BORROWED</code></td>
+<td><code>RETURNED</code> 已归还</td>
+<td>写入归还时间，结算逾期。正常转 <code>AVAILABLE</code>，有损坏记录转 <code>REPAIR</code></td>
+</tr>
+<tr>
+<td>登记遗失</td>
+<td><code>BORROWED</code></td>
+<td><code>LOST_PENDING</code> 遗失待处理</td>
+<td>结算截至登记时的逾期，生成遗失赔偿，副本转 <code>LOST</code></td>
+</tr>
+<tr>
+<td>正常归档</td>
+<td><code>RETURNED</code></td>
+<td><code>ARCHIVED</code> 已归档</td>
+<td>全部异常已结清，保留历史</td>
+</tr>
+<tr>
+<td>遗失归档</td>
+<td><code>LOST_PENDING</code></td>
+<td><code>ARCHIVED</code> 已归档</td>
+<td>全部异常已结清，副本仍为 <code>LOST</code>，不补写归还时间</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2　驳回、取消与逾期未取</h3>
+<p>馆员驳回申请时要保留原因。读者改变用书计划，可以在待审核或待领取阶段说明原因并取消。前者尚无实物需要释放，后者已保留一册，取消成功后须立即恢复该册的可借状态。两种情况下都要保留原单供以后查阅。</p>
+<p>默认取书期限为审核通过后 24 小时。系统默认启动 60 秒后首次扫描到期申请，每轮结束后等待 60 秒再扫描，每批最多处理 100 张。超时释放和人工取消都可能改变库存，先完成的处理决定单据的新状态，后续请求不能再次释放同一册书。</p>
+<h3>4.3　逾期、损坏与遗失</h3>
+<p><strong>逾期。</strong> 在借阅中且未归还的图书超过应还时刻后，工作台将其列入逾期范围。直到归还或登记遗失时，系统才计算实际逾期时长。默认每日 0.50 元，不足一天按一天计。恰好在应还时刻交还无需登记逾期，超出 25 小时则按两天计 1.00 元。</p>
+<p><strong>损坏。</strong> 借阅期间登记损坏时，按登记时书目定价的 20% 计算模拟赔偿，四舍五入到分。登记后预约单仍处于借阅中。馆员收回图书时把该册送修。即使赔偿已结清，仍须由工作人员确认维修完成，副本才恢复可借。</p>
+<p><strong>遗失。</strong> 登记遗失后，系统按登记时定价生成赔偿记录，计算截至登记时的逾期费用，将副本标记为遗失。所有异常结清后可以归档。由于馆员没有收到实物，系统保留空的归还时间，库存也不增加。</p>
+<p>一张单允许同时出现不同类型的异常，同一种异常只能登记一次。若一张单同时有遗失和逾期两笔未结事项，工作台统计一张待处理单，统计概览中的未处理异常数则增加两条。只结清其中一笔时，仍不能归档。</p>
+<h3>4.4　两张归档单的库存去向</h3>
+<p>在<a href="business-flow-record.md">浏览器业务记录</a>中，学生借阅《人工智能基础》的预约单 <code>SX-000021</code> 已完成归还，馆员收回条码为 <code>SX-020-01</code> 的实物，该册恢复可借。另一张单 <code>SX-000022</code> 对应《校园阅读指南》，登记遗失并处理 49.00 元模拟赔偿后归档。条码为 <code>SX-019-01</code> 的副本仍为遗失状态。</p>
+<p>这两张单归档后，学生都可以查阅办理经过。馆员盘点时，只有第一册可以回到可借书架。判断图书能否再次借出，要查看该条码对应的副本状态。判断读者是否完成手续，则要结合预约状态和异常处理记录。</p>
+<h2 id="s5">5　数据一致性与使用要求</h2>
+<h3>5.1　重复提交和库存竞争</h3>
+<p>学生重复点击提交按钮或在响应丢失后重试，系统应能区分同一请求的重发与另一笔新申请。创建预约时要求携带 <code>Idempotency-Key</code>，长度为 8 至 64 位，使用英文字母、数字、下划线或短横线。相同读者与请求标识只能产生一张单。即便更换请求标识，同一读者与书目的有效业务仍受唯一约束。</p>
+<p>两名学生先后提交同一种教材的申请时，两张单都可以处于待审核状态。若只剩一册可借，两名馆员同时审核时，最多只能有一张单进入待领取。系统锁定相关数据，按原状态更新副本，并用唯一索引限制有效占用。未分到图书的一方得到冲突提示，操作不会产生第二条有效占用记录。</p>
+<h3>5.2　多表写入和操作留痕</h3>
+<p>办理借出时，副本状态、借阅记录、预约状态和相关日志应在同一事务内提交。若状态日志写入失败，读者仍应看到待领取，系统仍为其保留原副本，数据库中不应增加借阅记录。馆员排除故障后可重新办理，避免出现已记借出却查不到对应单据的情况。</p>
+<p>状态日志按预约单保存办理经过，操作日志覆盖馆藏资料维护、用户权限变更等更多业务。日志应记录必要的操作对象和处理结果，避免输出密码及身份令牌。系统须区分参数格式错误、登录失效、权限不足、资源不存在和当前状态冲突，以便用户选择正确的处理方式。</p>
+<h3>5.3　页面使用和运行维护</h3>
+<p>学生可以在手机上查询教材、预约和查看借阅进度。馆员在工作台切换待办类别时，应能查看该类别下的单据，并通过详情确认办理对象。权限调整和副本报废等操作需要核对目标，避免误操作影响其他读者。</p>
+<p>项目通过外部配置提供数据库连接及认证密钥。维护人员可以用 <code>/api/health</code> 检查应用及数据库连通情况，通过 Knife4j 查看请求参数和返回结构。部署步骤及配置项见<a href="../README.md">项目说明</a>，各接口的详细定义见<a href="api-doc/README.md">接口文档</a>。</p>
+<h2 id="s6">6　功能验收与对应材料</h2>
+<h3>6.1　功能范围</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>使用场景</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>注册、登录、查询当前账号、改密、退出</td>
+<td>密码使用 BCrypt 哈希，登录签发 JWT，未认证或令牌失效返回 401</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>学生按课程查教材，按关键词查图书</td>
+<td>书名和作者支持包含匹配，ISBN 精确匹配。可叠加类型、分类、课程及分页，显示总册数与可借册数</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>馆员登记同一书目的多册实物</td>
+<td>每册有唯一条码和位置。课程只能关联教材，已关联教材改成普通图书前要先解除关系</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>学生提交书目 ID 与选填备注</td>
+<td>通过资格检查后生成待审核单，首次提交写入两类日志。同一请求重试返回原单</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>馆员处理申请</td>
+<td>审核通过时只保留一册，生成取书期限。暂无可借副本时返回 409，原申请仍待审核，可稍后重试或填写原因驳回</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>馆员按单号或条码定位预约单并核对读者</td>
+<td>复核账号、逾期和取书期限。通过后生成唯一借阅记录并设置应还时间</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>馆员验收实物、处理异常、归档</td>
+<td>正常归还恢复可借，损坏入维修，遗失保持遗失。存在未处理异常时归档被拒绝</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>工作台定位逾期或待处理业务</td>
+<td>可按状态、书名、读者名、单号、条码及异常条件查询。待办按单计数，一单两项异常仍只计一单</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>馆员选择统计日期</td>
+<td>返回概览、借出趋势、热门书目前十名和全馆及分类型周转率</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>管理员核查关键操作</td>
+<td>记录操作人、时间、目标、动作和备注，能从预约相关审计记录定位单据及其时间线</td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2　关键场景的验收方法</h3>
+<p><strong>正常借还。</strong> 在<a href="api-test/README.md">接口测试记录</a>中，第 09 步创建预约，第 11 步用相同请求重试。两次响应应指向同一张单。第 16 步审核，第 18 步借出，第 21 步归还，第 22 步归档。第 23 步读取详情时，应能依次看到五个状态节点。</p>
+<p><strong>权限与非法流转。</strong> 第 12 步由另一名学生读取该单，第 14 步由学生尝试审核，两次均应返回 403。第 15 步由工作人员跳过审核直接办理借出，第 19 步对已经借出的单据重复办理，均应返回 409。前两种情况需要检查操作人身份，后两种情况需要核对业务阶段。</p>
+<p><strong>异常处理。</strong> 第 26 至 35 步检查遗失分支，重点核对未结清时能否归档、结清后实物能否重新出借。第 67 至 78 步涉及损坏、维修及报废。核查时要同时看预约、异常和副本三个对象，不能仅以接口操作成功作为验收依据。</p>
+<p><strong>账户与馆藏维护。</strong> 第 83 至 87 步检查修改密码、旧凭证失效及账号停用。分类、课程、书目修改和实物报废的页面操作另见<a href="api-test/management-ui.json">浏览器维护记录</a>。并发审核与故障回滚见<a href="api-test/junit-summary.json">集成测试记录</a>。上述材料来自各自的独立测试环境，单据编号按各环境分别核对。</p>
+<h1 id="d1">书循 · 数据库设计</h1>
+<p><strong>第八组 G08　｜　T20　｜　MySQL 8 · InnoDB · utf8mb4</strong></p>
+<p>数据库分别记录申请的书目和实际交付的副本。<code>book</code> 描述书名和版本，<code>book_copy</code> 记录实物及条码。申请时先关联书目，审核通过再关联一册副本，交书时才新增借阅记录。因此，撤销预约不计入借出次数，遗失赔偿结清后也不会增加可借库存。</p>
+<p><a href="../database/schema.sql">建表脚本</a>　·　<a href="../database/seed.sql">模拟数据</a>　·　<a href="api-test/database-verification.json">空库实测元数据</a>　·　<a href="#d0">业务状态图</a></p>
+<h2 id="s7">1　实体关系设计</h2>
+<h3>1.1　课程选书与图书流通的概念模型</h3>
+<p>学生按课程选择教材，向图书馆申请某一版书。馆员在审核时分配条码，在现场交付实物时才建立借阅记录。图 1 用矩形表示实体、菱形表示联系，端点的 1、M、N 表示最大关联数量。每个矩形的第二行列出有助于识别业务对象的信息。这里选取与借阅直接相关的七个实体，分类、日志以及课程教材中间表见图 2。</p>
+<p><button class="diagram" aria-label="放大查看图 1　课程、书目、读者、预约单、馆藏副本、借阅记录与异常记录的业务关系" data-id="er-concept"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjY0IiBoZWlnaHQ9Ijg5MCIgdmlld0JveD0iMCAwIDE2NjQgODkwIiByb2xlPSJpbWciPjx0aXRsZT7kuablvqogIC8gIOaVmeadkOmAieeUqOS4juWAn+mYheS4muWKoeWFs+ezuzwvdGl0bGU+CjxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNjY0IiBoZWlnaHQ9Ijg5MCIgcng9IjAiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjQ4IiB5PSIzNCIgd2lkdGg9IjkiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMDg2NTU0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI3OCIgeT0iNjkiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOSIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7kuablvqogIC8gIOaVmeadkOmAieeUqOS4juWAn+mYheS4muWKoeWFs+ezuzwvdGV4dD4KPHRleHQgeD0iMTYxNiIgeT0iNjciIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+5qC45b+D5a6e5L2T5LiO6IGU57O7ICAgICDCtyAgICAg5qaC5b+15qih5Z6LPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI0OCwxMDMgMTYxNiwxMDMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M3ZGJkNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxyZWN0IHg9IjkyIiB5PSIxNjUiIHdpZHRoPSIyNjAiIGhlaWdodD0iMTEwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDg2NTU0IiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMjIyIiB5PSIyMTQiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6K++56iLPC90ZXh0Pgo8dGV4dCB4PSIyMjIiIHk9IjI1MSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7or77nqIvku6PnoIE8L3RleHQ+CjxyZWN0IHg9IjcwMiIgeT0iMTY1IiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjExMCIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzA4NjU1NCIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjgzMiIgeT0iMjE0IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzEiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS5puebrjwvdGV4dD4KPHRleHQgeD0iODMyIiB5PSIyNTEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5Lmm5Y+35LiO54mI5qyhPC90ZXh0Pgo8cmVjdCB4PSIxMzEyIiB5PSIxNjUiIHdpZHRoPSIyNjAiIGhlaWdodD0iMTEwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDg2NTU0IiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMTQ0MiIgeT0iMjE0IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzEiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPummhuiXj+WJr+acrDwvdGV4dD4KPHRleHQgeD0iMTQ0MiIgeT0iMjUxIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPummhuiXj+adoeeggTwvdGV4dD4KPHJlY3QgeD0iOTIiIHk9IjQ1NSIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxMTAiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwODY1NTQiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIyMjIiIHk9IjUwNCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMxIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7or7vogIU8L3RleHQ+Cjx0ZXh0IHg9IjIyMiIgeT0iNTQxIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWtpueUn+i0puWPtzwvdGV4dD4KPHJlY3QgeD0iNzAyIiB5PSI0NTUiIHdpZHRoPSIyNjAiIGhlaWdodD0iMTEwIiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMDg2NTU0IiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iODMyIiB5PSI1MDQiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6aKE57qm5Y2VPC90ZXh0Pgo8dGV4dCB4PSI4MzIiIHk9IjU0MSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7pooTnuqbljZXlj7c8L3RleHQ+CjxyZWN0IHg9IjEzMTIiIHk9IjQ1NSIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxMTAiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwODY1NTQiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIxNDQyIiB5PSI1MDQiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YCf6ZiF6K6w5b2VPC90ZXh0Pgo8dGV4dCB4PSIxNDQyIiB5PSI1NDEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YCf5Ye65LiO5b2S6L+Y5pe26Ze0PC90ZXh0Pgo8cmVjdCB4PSI3MDIiIHk9IjY5OSIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIxMTAiIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMwODY1NTQiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSI4MzIiIHk9Ijc0OCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMxIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lvILluLjorrDlvZU8L3RleHQ+Cjx0ZXh0IHg9IjgzMiIgeT0iNzg1IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuexu+Wei+S4juWkhOeQhueKtuaAgTwvdGV4dD4KPHBvbHlsaW5lIHBvaW50cz0iMzUyLDIyMCA3MDIsMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI0MjUsMjIwIDUyNywxNjkgNjI5LDIyMCA1MjcsMjcxIDQyNSwyMjAiIGZpbGw9IiNlNGYzZWQiIHN0cm9rZT0iIzI4NzQ2NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjUyNyIgeT0iMjI5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPumAieeUqDwvdGV4dD4KPHRleHQgeD0iMzg1IiB5PSIyMDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk08L3RleHQ+Cjx0ZXh0IHg9IjY2OSIgeT0iMjA2IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI5NjIsMjIwIDEzMTIsMjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMDM1LDIyMCAxMTM3LDE2OSAxMjM5LDIyMCAxMTM3LDI3MSAxMDM1LDIyMCIgZmlsbD0iI2U0ZjNlZCIgc3Ryb2tlPSIjMjg3NDY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMTEzNyIgeT0iMjI5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPummhuiXjzwvdGV4dD4KPHRleHQgeD0iOTk1IiB5PSIyMDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+Cjx0ZXh0IHg9IjEyNzkiIHk9IjIwNiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyNSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TjwvdGV4dD4KPHBvbHlsaW5lIHBvaW50cz0iMzUyLDUxMCA3MDIsNTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI0MjUsNTEwIDUyNyw0NTkgNjI5LDUxMCA1MjcsNTYxIDQyNSw1MTAiIGZpbGw9IiNlNGYzZWQiIHN0cm9rZT0iIzI4NzQ2NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjUyNyIgeT0iNTE5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuaPkOS6pDwvdGV4dD4KPHRleHQgeD0iMzg1IiB5PSI0OTYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+Cjx0ZXh0IHg9IjY2OSIgeT0iNDk2IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI5NjIsNTEwIDEzMTIsNTEwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMDM1LDUxMCAxMTM3LDQ1OSAxMjM5LDUxMCAxMTM3LDU2MSAxMDM1LDUxMCIgZmlsbD0iI2U0ZjNlZCIgc3Ryb2tlPSIjMjg3NDY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMTEzNyIgeT0iNTE5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuW9ouaIkDwvdGV4dD4KPHRleHQgeD0iOTk1IiB5PSI0OTYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+Cjx0ZXh0IHg9IjEyNzkiIHk9IjQ5NiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyNSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KPHBvbHlsaW5lIHBvaW50cz0iODMyLDI3NSA4MzIsNDU1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI3MzAsMzY1IDgzMiwzMTQgOTM0LDM2NSA4MzIsNDE2IDczMCwzNjUiIGZpbGw9IiNlNGYzZWQiIHN0cm9rZT0iIzI4NzQ2NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjgzMiIgeT0iMzc0IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPueUs+ivtzwvdGV4dD4KPHRleHQgeD0iODYwIiB5PSIzMDMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+Cjx0ZXh0IHg9Ijg2MCIgeT0iNDQ1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSIxNDQyLDI3NSAxNDQyLDQ1NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTM0MCwzNjUgMTQ0MiwzMTQgMTU0NCwzNjUgMTQ0Miw0MTYgMTM0MCwzNjUiIGZpbGw9IiNlNGYzZWQiIHN0cm9rZT0iIzI4NzQ2NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjE0NDIiIHk9IjM3NCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lh7rlgJ88L3RleHQ+Cjx0ZXh0IHg9IjE0NzAiIHk9IjMwMyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyNSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KPHRleHQgeD0iMTQ3MCIgeT0iNDQ1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI5MzAsNDU1IDEzNDQsMjc1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMDM1LDM2NSAxMTM3LDMxNCAxMjM5LDM2NSAxMTM3LDQxNiAxMDM1LDM2NSIgZmlsbD0iI2U0ZjNlZCIgc3Ryb2tlPSIjMjg3NDY3IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHRleHQgeD0iMTEzNyIgeT0iMzc0IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWIhumFjTwvdGV4dD4KPHRleHQgeD0iOTY1IiB5PSI0MTQiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk48L3RleHQ+Cjx0ZXh0IHg9IjEyOTUiIHk9IjI3NyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyNSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTwvdGV4dD4KPHBvbHlsaW5lIHBvaW50cz0iODMyLDU2NSA4MzIsNjk5IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI3MzAsNjMyIDgzMiw1ODEgOTM0LDYzMiA4MzIsNjgzIDczMCw2MzIiIGZpbGw9IiNlNGYzZWQiIHN0cm9rZT0iIzI4NzQ2NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjgzMiIgeT0iNjQxIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPua2ieWPijwvdGV4dD4KPHRleHQgeD0iODY1IiB5PSI1OTEiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjUiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE8L3RleHQ+Cjx0ZXh0IHg9Ijg2NSIgeT0iNjk1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjI1IiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5OPC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iNjY1IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5Zu+5L6LPC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iNzEwIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+55+p5b2i6KGo56S65a6e5L2T77yM6I+x5b2i6KGo56S66IGU57O744CCPC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iNzQ5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+MeOAgU3jgIFOIOagh+azqOacgOWkp+WfuuaVsO+8jE0g5ZKMIE4g5Z2H6KGo56S65aSa44CCPC90ZXh0Pgo8dGV4dCB4PSI5NCIgeT0iNzg4IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6K++56iL5Y+v6YCJ55So5aSa56eN5pWZ5p2Q77yM5ZCM5LiA56eN5pWZ5p2Q5Y+v5L6b5aSa6Zeo6K++5L2/55So44CCPC90ZXh0Pgo8dGV4dCB4PSIxMDc1IiB5PSI2NjUiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7pooblj5bliY3lkI7nmoTljLrliKs8L3RleHQ+Cjx0ZXh0IHg9IjEwNzUiIHk9IjcxMCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWuoeaguOWJje+8jOmihOe6puWNleWPr+S7peayoeacieWJr+acrOOAgjwvdGV4dD4KPHRleHQgeD0iMTA3NSIgeT0iNzQ5IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6aKG5Y+W5YmN77yM6aKE57qm5Y2V5rKh5pyJ5YCf6ZiF6K6w5b2V44CCPC90ZXh0Pgo8dGV4dCB4PSIxMDc1IiB5PSI3ODgiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lrp7pmYXkuqTku5jlkI7vvIzmr4/ljZXlj6rkuqfnlJ/kuIDmnaHlgJ/pmIXorrDlvZXjgII8L3RleHQ+Cjwvc3ZnPgo=" alt="图 1　课程、书目、读者、预约单、馆藏副本、借阅记录与异常记录的业务关系"><span>点击图面放大</span></button></p>
+<p><strong>图 1　教材选用与借阅业务概念 ER 图</strong>　·　<a href="#" data-id="er-concept">高清大图</a>　·　<a href="figures/er-concept.svg">矢量源图</a></p>
+<p>课程与教材是多对多关系。一门课程可以指定多本教材，一本教材也可以被多门课程共用。落到数据库后，每一次选用都在 <code>course_book</code> 保存一行。关联的是书目，同一书目的不同馆藏条码不用重复选课。</p>
+<p>图中的读者是 <code>sys_user</code> 中具有学生身份的用户。同一位读者可以先后发起多次申请。申请时只须确定书目，馆员审核通过后才有对应副本。图中预约单与借阅记录两端的 1 表示上限。待领取、取消或过期的申请没有借阅记录，实际办理借出才产生一条。</p>
+<h3>1.2　数据库表与外键关系</h3>
+<p>图 2 采用乌鸦脚表示法，列出建表脚本中的全部 11 张表和 15 条外键。读图时，从一张表中选定一行，看连线另一端的符号。双竖线表示恰好一条，圆圈与竖线表示零条或一条，圆圈与三叉线表示零条或多条。表内 <code>PK</code> 表示主键，<code>U</code> 表示单列唯一，<code>FK</code> 表示外键，<code>FK?</code> 表示可空外键。字段详见第 3 节，完整索引见第 4 节。</p>
+<p><button class="diagram" aria-label="放大查看图 2　11 张表及 15 条外键的物理 ER 图" data-id="er"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDY0IiBoZWlnaHQ9IjE0NDAiIHZpZXdCb3g9IjAgMCAyMDY0IDE0NDAiIHJvbGU9ImltZyI+PHRpdGxlPuS5puW+qiAgLyAg5pWw5o2u5bqT5a6e5L2T5YWz57O75Zu+PC90aXRsZT4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjIwNjQiIGhlaWdodD0iMTQ0MCIgcng9IjAiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjQ4IiB5PSIzNCIgd2lkdGg9IjkiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMDg2NTU0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI3OCIgeT0iNjkiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzOSIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7kuablvqogIC8gIOaVsOaNruW6k+WunuS9k+WFs+ezu+WbvjwvdGV4dD4KPHRleHQgeD0iMjAxNiIgeT0iNjciIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9ImVuZCI+TXlTUUwgOCAgICAgwrcgICAgIDExIOW8oOihqCAgICAgLyAgICAgMTUg5p2h5aSW6ZSuPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI0OCwxMDMgMjAxNiwxMDMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2M3ZGJkNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxnIGlkPSJ0YWJsZS1jb3Vyc2UiPgo8cmVjdCB4PSI0OCIgeT0iMTU0IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjI0MCIgcng9IjEzIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYmJkMWNlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iNDgiIHk9IjE1NCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSI2MiIgcng9IjEzIiBmaWxsPSIjMTEyZjM3IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI0OCIgeT0iMTk5IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjE3IiByeD0iMCIgZmlsbD0iIzExMmYzNyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjYiIHk9IjE5NSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7or77nqIs8L3RleHQ+Cjx0ZXh0IHg9IjQxMCIgeT0iMTk0IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9ImVuZCI+Y291cnNlPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMjUzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlBLPC90ZXh0Pgo8dGV4dCB4PSIxMzgiIHk9IjI1MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5pZDwvdGV4dD4KPHRleHQgeD0iNjYiIHk9IjI5MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5VPC90ZXh0Pgo8dGV4dCB4PSIxMzgiIHk9IjI5MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5jb2RlPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMzMzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPjwvdGV4dD4KPHRleHQgeD0iMTM4IiB5PSIzMzMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+bmFtZSwgbWFqb3I8L3RleHQ+Cjx0ZXh0IHg9IjY2IiB5PSIzNzMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSIxMzgiIHk9IjM3MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5zZW1lc3RlcjwvdGV4dD4KPC9nPgo8ZyBpZD0idGFibGUtY291cnNlX2Jvb2siPgo8cmVjdCB4PSI1NzgiIHk9IjE1NCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSIyNDAiIHJ4PSIxMyIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2JiZDFjZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjU3OCIgeT0iMTU0IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjYyIiByeD0iMTMiIGZpbGw9IiMxMTJmMzciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjU3OCIgeT0iMTk5IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjE3IiByeD0iMCIgZmlsbD0iIzExMmYzNyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTk2IiB5PSIxOTUiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6K++56iL5pWZ5p2Q5YWz6IGUPC90ZXh0Pgo8dGV4dCB4PSI5NDAiIHk9IjE5NCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPmNvdXJzZV9ib29rPC90ZXh0Pgo8dGV4dCB4PSI1OTYiIHk9IjI1MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5QSzwvdGV4dD4KPHRleHQgeD0iNjY4IiB5PSIyNTMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+aWQ8L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iMjkzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLPC90ZXh0Pgo8dGV4dCB4PSI2NjgiIHk9IjI5MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5jb3Vyc2VfaWQ8L3RleHQ+Cjx0ZXh0IHg9IjU5NiIgeT0iMzMzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLPC90ZXh0Pgo8dGV4dCB4PSI2NjgiIHk9IjMzMyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5ib29rX2lkPC90ZXh0Pgo8dGV4dCB4PSI1OTUiIHk9IjM3MyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPue7hOWQiOWUr+S4gCAgKGNvdXJzZV9pZCwgYm9va19pZCk8L3RleHQ+CjwvZz4KPGcgaWQ9InRhYmxlLWJvb2siPgo8cmVjdCB4PSIxMTA4IiB5PSIxNTQiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjQwIiByeD0iMTMiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNiYmQxY2UiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxMTA4IiB5PSIxNTQiIHdpZHRoPSIzNzgiIGhlaWdodD0iNjIiIHJ4PSIxMyIgZmlsbD0iIzExMmYzNyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTEwOCIgeT0iMTk5IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjE3IiByeD0iMCIgZmlsbD0iIzExMmYzNyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTEyNiIgeT0iMTk1IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuS5puebrjwvdGV4dD4KPHRleHQgeD0iMTQ3MCIgeT0iMTk0IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9ImVuZCI+Ym9vazwvdGV4dD4KPHRleHQgeD0iMTEyNiIgeT0iMjUzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlBLPC90ZXh0Pgo8dGV4dCB4PSIxMTk4IiB5PSIyNTMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+aWQ8L3RleHQ+Cjx0ZXh0IHg9IjExMjYiIHk9IjI5MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSzwvdGV4dD4KPHRleHQgeD0iMTE5OCIgeT0iMjkzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmNhdGVnb3J5X2lkPC90ZXh0Pgo8dGV4dCB4PSIxMTI2IiB5PSIzMzMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+VTwvdGV4dD4KPHRleHQgeD0iMTE5OCIgeT0iMzMzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmlzYm48L3RleHQ+Cjx0ZXh0IHg9IjExMjYiIHk9IjM3MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij48L3RleHQ+Cjx0ZXh0IHg9IjExOTgiIHk9IjM3MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij50aXRsZSwga2luZCwgZW5hYmxlZDwvdGV4dD4KPC9nPgo8ZyBpZD0idGFibGUtYm9va19jYXRlZ29yeSI+CjxyZWN0IHg9IjE2MzgiIHk9IjE1NCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSIyNDAiIHJ4PSIxMyIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2JiZDFjZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2MzgiIHk9IjE1NCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSI2MiIgcng9IjEzIiBmaWxsPSIjMTEyZjM3IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxNjM4IiB5PSIxOTkiIHdpZHRoPSIzNzgiIGhlaWdodD0iMTciIHJ4PSIwIiBmaWxsPSIjMTEyZjM3IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxNjU2IiB5PSIxOTUiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5Zu+5Lmm5YiG57G7PC90ZXh0Pgo8dGV4dCB4PSIyMDAwIiB5PSIxOTQiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj5ib29rX2NhdGVnb3J5PC90ZXh0Pgo8dGV4dCB4PSIxNjU2IiB5PSIyNTMiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+UEs8L3RleHQ+Cjx0ZXh0IHg9IjE3MjgiIHk9IjI1MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5pZDwvdGV4dD4KPHRleHQgeD0iMTY1NiIgeT0iMjkzIiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlU8L3RleHQ+Cjx0ZXh0IHg9IjE3MjgiIHk9IjI5MyIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5uYW1lPC90ZXh0Pgo8L2c+CjxnIGlkPSJ0YWJsZS1ib29rX2NvcHkiPgo8cmVjdCB4PSI1NzgiIHk9IjU2MCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSIyNDAiIHJ4PSIxMyIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2JiZDFjZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjU3OCIgeT0iNTYwIiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjYyIiByeD0iMTMiIGZpbGw9IiMwODY1NTQiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjU3OCIgeT0iNjA1IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjE3IiByeD0iMCIgZmlsbD0iIzA4NjU1NCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTk2IiB5PSI2MDEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6aaG6JeP5Ymv5pysPC90ZXh0Pgo8dGV4dCB4PSI5NDAiIHk9IjYwMCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPmJvb2tfY29weTwvdGV4dD4KPHRleHQgeD0iNTk2IiB5PSI2NTkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+UEs8L3RleHQ+Cjx0ZXh0IHg9IjY2OCIgeT0iNjU5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmlkPC90ZXh0Pgo8dGV4dCB4PSI1OTYiIHk9IjY5OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSzwvdGV4dD4KPHRleHQgeD0iNjY4IiB5PSI2OTkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+Ym9va19pZDwvdGV4dD4KPHRleHQgeD0iNTk2IiB5PSI3MzkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+VTwvdGV4dD4KPHRleHQgeD0iNjY4IiB5PSI3MzkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+YmFyY29kZTwvdGV4dD4KPHRleHQgeD0iNTk2IiB5PSI3NzkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSI2NjgiIHk9Ijc3OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5sb2NhdGlvbiwgc3RhdHVzPC90ZXh0Pgo8L2c+CjxnIGlkPSJ0YWJsZS1yZXNlcnZhdGlvbiI+CjxyZWN0IHg9IjExMDgiIHk9IjU2MCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSIyNDAiIHJ4PSIxMyIgZmlsbD0id2hpdGUiIHN0cm9rZT0iI2JiZDFjZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjExMDgiIHk9IjU2MCIgd2lkdGg9IjM3OCIgaGVpZ2h0PSI2MiIgcng9IjEzIiBmaWxsPSIjMDg2NTU0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSIxMTA4IiB5PSI2MDUiIHdpZHRoPSIzNzgiIGhlaWdodD0iMTciIHJ4PSIwIiBmaWxsPSIjMDg2NTU0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMTI2IiB5PSI2MDEiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6aKE57qm5Y2VPC90ZXh0Pgo8dGV4dCB4PSIxNDcwIiB5PSI2MDAiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj5yZXNlcnZhdGlvbjwvdGV4dD4KPHRleHQgeD0iMTEyNiIgeT0iNjU5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlBLPC90ZXh0Pgo8dGV4dCB4PSIxMTk4IiB5PSI2NTkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+aWQ8L3RleHQ+Cjx0ZXh0IHg9IjExMjYiIHk9IjY5OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSzwvdGV4dD4KPHRleHQgeD0iMTE5OCIgeT0iNjk5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPnVzZXJfaWQ8L3RleHQ+Cjx0ZXh0IHg9IjExMjYiIHk9IjczOSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSzwvdGV4dD4KPHRleHQgeD0iMTE5OCIgeT0iNzM5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmJvb2tfaWQ8L3RleHQ+Cjx0ZXh0IHg9IjExMjYiIHk9Ijc3OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSz88L3RleHQ+Cjx0ZXh0IHg9IjExOTgiIHk9Ijc3OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5jb3B5X2lkPC90ZXh0Pgo8L2c+CjxnIGlkPSJ0YWJsZS1zdGF0dXNfbG9nIj4KPHJlY3QgeD0iMTYzOCIgeT0iNTYwIiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjI0MCIgcng9IjEzIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYmJkMWNlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTYzOCIgeT0iNTYwIiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjYyIiByeD0iMTMiIGZpbGw9IiMyMDUwNzkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2MzgiIHk9IjYwNSIgd2lkdGg9IjM3OCIgaGVpZ2h0PSIxNyIgcng9IjAiIGZpbGw9IiMyMDUwNzkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjE2NTYiIHk9IjYwMSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7nirbmgIHml6Xlv5c8L3RleHQ+Cjx0ZXh0IHg9IjIwMDAiIHk9IjYwMCIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPnN0YXR1c19sb2c8L3RleHQ+Cjx0ZXh0IHg9IjE2NTYiIHk9IjY1OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5QSzwvdGV4dD4KPHRleHQgeD0iMTcyOCIgeT0iNjU5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmlkPC90ZXh0Pgo8dGV4dCB4PSIxNjU2IiB5PSI2OTkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMyMDUwNzkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+Rks8L3RleHQ+Cjx0ZXh0IHg9IjE3MjgiIHk9IjY5OSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5yZXNlcnZhdGlvbl9pZDwvdGV4dD4KPHRleHQgeD0iMTY1NiIgeT0iNzM5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLPzwvdGV4dD4KPHRleHQgeD0iMTcyOCIgeT0iNzM5IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPm9wZXJhdG9yX2lkPC90ZXh0Pgo8dGV4dCB4PSIxNjU2IiB5PSI3NzkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSIxNzI4IiB5PSI3NzkiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+ZnJvbV9zdGF0dXMsIHRvX3N0YXR1czwvdGV4dD4KPC9nPgo8ZyBpZD0idGFibGUtb3BlcmF0aW9uX2xvZyI+CjxyZWN0IHg9IjQ4IiB5PSI5NjYiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjQwIiByeD0iMTMiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNiYmQxY2UiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI0OCIgeT0iOTY2IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjYyIiByeD0iMTMiIGZpbGw9IiMyMDUwNzkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjQ4IiB5PSIxMDExIiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjE3IiByeD0iMCIgZmlsbD0iIzIwNTA3OSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjYiIHk9IjEwMDciIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5pON5L2c5pel5b+XPC90ZXh0Pgo8dGV4dCB4PSI0MTAiIHk9IjEwMDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj5vcGVyYXRpb25fbG9nPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMTA2NSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5QSzwvdGV4dD4KPHRleHQgeD0iMTM4IiB5PSIxMDY1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmlkPC90ZXh0Pgo8dGV4dCB4PSI2NiIgeT0iMTEwNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSz88L3RleHQ+Cjx0ZXh0IHg9IjEzOCIgeT0iMTEwNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5vcGVyYXRvcl9pZDwvdGV4dD4KPHRleHQgeD0iNjYiIHk9IjExNDUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSIxMzgiIHk9IjExNDUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+YWN0aW9uLCB0YXJnZXRfdHlwZTwvdGV4dD4KPHRleHQgeD0iNjYiIHk9IjExODUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSIxMzgiIHk9IjExODUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+dGFyZ2V0X2lkLCBjcmVhdGVkX2F0PC90ZXh0Pgo8L2c+CjxnIGlkPSJ0YWJsZS1ib3Jyb3dfcmVjb3JkIj4KPHJlY3QgeD0iNTc4IiB5PSI5NjYiIHdpZHRoPSIzNzgiIGhlaWdodD0iMjQwIiByeD0iMTMiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNiYmQxY2UiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI1NzgiIHk9Ijk2NiIgd2lkdGg9IjM3OCIgaGVpZ2h0PSI2MiIgcng9IjEzIiBmaWxsPSIjMDg2NTU0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8cmVjdCB4PSI1NzgiIHk9IjEwMTEiIHdpZHRoPSIzNzgiIGhlaWdodD0iMTciIHJ4PSIwIiBmaWxsPSIjMDg2NTU0IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI1OTYiIHk9IjEwMDciIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5YCf6ZiF6K6w5b2VPC90ZXh0Pgo8dGV4dCB4PSI5NDAiIHk9IjEwMDYiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0iZW5kIj5ib3Jyb3dfcmVjb3JkPC90ZXh0Pgo8dGV4dCB4PSI1OTYiIHk9IjEwNjUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+UEs8L3RleHQ+Cjx0ZXh0IHg9IjY2OCIgeT0iMTA2NSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5pZDwvdGV4dD4KPHRleHQgeD0iNTk2IiB5PSIxMTA1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLIFU8L3RleHQ+Cjx0ZXh0IHg9IjY2OCIgeT0iMTEwNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5yZXNlcnZhdGlvbl9pZDwvdGV4dD4KPHRleHQgeD0iNTk2IiB5PSIxMTQ1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLPC90ZXh0Pgo8dGV4dCB4PSI2NjgiIHk9IjExNDUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+Y29weV9pZDwvdGV4dD4KPHRleHQgeD0iNTk2IiB5PSIxMTg1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMjA1MDc5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLPC90ZXh0Pgo8dGV4dCB4PSI2NjgiIHk9IjExODUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+dXNlcl9pZDwvdGV4dD4KPC9nPgo8ZyBpZD0idGFibGUtaW5jaWRlbnRfcmVjb3JkIj4KPHJlY3QgeD0iMTEwOCIgeT0iOTY2IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjI0MCIgcng9IjEzIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYmJkMWNlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTEwOCIgeT0iOTY2IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjYyIiByeD0iMTMiIGZpbGw9IiMyMDUwNzkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjExMDgiIHk9IjEwMTEiIHdpZHRoPSIzNzgiIGhlaWdodD0iMTciIHJ4PSIwIiBmaWxsPSIjMjA1MDc5IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMTI2IiB5PSIxMDA3IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuW8guW4uOiusOW9lTwvdGV4dD4KPHRleHQgeD0iMTQ3MCIgeT0iMTAwNiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPmluY2lkZW50X3JlY29yZDwvdGV4dD4KPHRleHQgeD0iMTEyNiIgeT0iMTA2NSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5QSzwvdGV4dD4KPHRleHQgeD0iMTE5OCIgeT0iMTA2NSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5pZDwvdGV4dD4KPHRleHQgeD0iMTEyNiIgeT0iMTEwNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSzwvdGV4dD4KPHRleHQgeD0iMTE5OCIgeT0iMTEwNSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzExMmYzNyIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5yZXNlcnZhdGlvbl9pZDwvdGV4dD4KPHRleHQgeD0iMTEyNiIgeT0iMTE0NSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzIwNTA3OSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5GSz88L3RleHQ+Cjx0ZXh0IHg9IjExOTgiIHk9IjExNDUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+aGFuZGxlcl9pZDwvdGV4dD4KPHRleHQgeD0iMTEyNiIgeT0iMTE4NSIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMSIgZmlsbD0iIzA4NjU1NCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij48L3RleHQ+Cjx0ZXh0IHg9IjExOTgiIHk9IjExODUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+dHlwZSwgc3RhdHVzLCBhbW91bnQ8L3RleHQ+CjwvZz4KPGcgaWQ9InRhYmxlLXN5c191c2VyIj4KPHJlY3QgeD0iMTYzOCIgeT0iOTY2IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjI0MCIgcng9IjEzIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjYmJkMWNlIiBzdHJva2Utd2lkdGg9IjIiLz4KPHJlY3QgeD0iMTYzOCIgeT0iOTY2IiB3aWR0aD0iMzc4IiBoZWlnaHQ9IjYyIiByeD0iMTMiIGZpbGw9IiMxMTJmMzciIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxyZWN0IHg9IjE2MzgiIHk9IjEwMTEiIHdpZHRoPSIzNzgiIGhlaWdodD0iMTciIHJ4PSIwIiBmaWxsPSIjMTEyZjM3IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxNjU2IiB5PSIxMDA3IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPueUqOaItzwvdGV4dD4KPHRleHQgeD0iMjAwMCIgeT0iMTAwNiIgZm9udC1mYW1pbHk9IkNvbnNvbGFzLG1vbm9zcGFjZSIgZm9udC1zaXplPSIyMiIgZmlsbD0id2hpdGUiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJlbmQiPnN5c191c2VyPC90ZXh0Pgo8dGV4dCB4PSIxNjU2IiB5PSIxMDY1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlBLPC90ZXh0Pgo8dGV4dCB4PSIxNzI4IiB5PSIxMDY1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPmlkPC90ZXh0Pgo8dGV4dCB4PSIxNjU2IiB5PSIxMTA1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIxIiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlU8L3RleHQ+Cjx0ZXh0IHg9IjE3MjgiIHk9IjExMDUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+dXNlcm5hbWU8L3RleHQ+Cjx0ZXh0IHg9IjE2NTYiIHk9IjExNDUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSIxNzI4IiB5PSIxMTQ1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPnJvbGUsIGVuYWJsZWQ8L3RleHQ+Cjx0ZXh0IHg9IjE2NTYiIHk9IjExODUiIGZvbnQtZmFtaWx5PSJDb25zb2xhcyxtb25vc3BhY2UiIGZvbnQtc2l6ZT0iMjEiIGZpbGw9IiMwODY1NTQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+PC90ZXh0Pgo8dGV4dCB4PSIxNzI4IiB5PSIxMTg1IiBmb250LWZhbWlseT0iQ29uc29sYXMsbW9ub3NwYWNlIiBmb250LXNpemU9IjIyIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPnRva2VuX3ZlcnNpb248L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0iY291cnNlX2Jvb2suY291cnNlX2lkIiBkYXRhLXBhcmVudD0iY291cnNlLmlkIj48dGl0bGU+Y291cnNlX2Jvb2suY291cnNlX2lkIOKGkiBjb3Vyc2UuaWQ8L3RpdGxlPgo8cG9seWxpbmUgcG9pbnRzPSI0MjYsMjc0IDU3OCwyNzQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjQzOCwyNjEgNDM4LDI4NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iNDUxLDI2MSA0NTEsMjg3IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI1NzgsMjg4IDU1MiwyNzQgNTc4LDI2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iNTQwIiBjeT0iMjc0IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSI1MDIiIHk9IjI0NCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7pgInnlKg8L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0iY291cnNlX2Jvb2suYm9va19pZCIgZGF0YS1wYXJlbnQ9ImJvb2suaWQiPjx0aXRsZT5jb3Vyc2VfYm9vay5ib29rX2lkIOKGkiBib29rLmlkPC90aXRsZT4KPHBvbHlsaW5lIHBvaW50cz0iMTEwOCwyNzQgOTU2LDI3NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTA5NiwyODcgMTA5NiwyNjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjEwODMsMjg3IDEwODMsMjYxIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI5NTYsMjYwIDk4MiwyNzQgOTU2LDI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iOTk0IiBjeT0iMjc0IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIxMDMyIiB5PSIyNDQiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5pWZ5p2QPC90ZXh0Pgo8L2c+CjxnIGRhdGEtY2hpbGQ9ImJvb2suY2F0ZWdvcnlfaWQiIGRhdGEtcGFyZW50PSJib29rX2NhdGVnb3J5LmlkIj48dGl0bGU+Ym9vay5jYXRlZ29yeV9pZCDihpIgYm9va19jYXRlZ29yeS5pZDwvdGl0bGU+Cjxwb2x5bGluZSBwb2ludHM9IjE2MzgsMjc0IDE0ODYsMjc0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxNjI2LDI4NyAxNjI2LDI2MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTYxMywyODcgMTYxMywyNjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE0ODYsMjYwIDE1MTIsMjc0IDE0ODYsMjg4IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxNTI0IiBjeT0iMjc0IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIxNTYyIiB5PSIyNDQiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5omA5bGe5YiG57G7PC90ZXh0Pgo8L2c+CjxnIGRhdGEtY2hpbGQ9ImJvb2tfY29weS5ib29rX2lkIiBkYXRhLXBhcmVudD0iYm9vay5pZCI+PHRpdGxlPmJvb2tfY29weS5ib29rX2lkIOKGkiBib29rLmlkPC90aXRsZT4KPHBvbHlsaW5lIHBvaW50cz0iMTE3NCwzOTQgMTE3NCw0NzYgNzY3LDQ3NiA3NjcsNTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMTg3LDQwNiAxMTYxLDQwNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTE4Nyw0MTkgMTE2MSw0MTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9Ijc1Myw1NjAgNzY3LDUzNCA3ODEsNTYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI3NjciIGN5PSI1MjIiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9Ijk2OSIgeT0iNDU2IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPummhuiXj+WunueJqTwvdGV4dD4KPC9nPgo8ZyBkYXRhLWNoaWxkPSJyZXNlcnZhdGlvbi5ib29rX2lkIiBkYXRhLXBhcmVudD0iYm9vay5pZCI+PHRpdGxlPnJlc2VydmF0aW9uLmJvb2tfaWQg4oaSIGJvb2suaWQ8L3RpdGxlPgo8cG9seWxpbmUgcG9pbnRzPSIxMzYwLDM5NCAxMzYwLDU2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTM3Myw0MDYgMTM0Nyw0MDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjEzNzMsNDE5IDEzNDcsNDE5IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMzQ2LDU2MCAxMzYwLDUzNCAxMzc0LDU2MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTM2MCIgY3k9IjUyMiIgcj0iOSIgZmlsbD0iI2Y3ZmFmOSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMTQyNSIgeT0iNDgzIiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPueUs+ivt+S5puebrjwvdGV4dD4KPC9nPgo8ZyBkYXRhLWNoaWxkPSJyZXNlcnZhdGlvbi5jb3B5X2lkIiBkYXRhLXBhcmVudD0iYm9va19jb3B5LmlkIj48dGl0bGU+cmVzZXJ2YXRpb24uY29weV9pZCDihpIgYm9va19jb3B5LmlkPC90aXRsZT4KPHBvbHlsaW5lIHBvaW50cz0iOTU2LDY4MCAxMTA4LDY4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iOTY4LDY2NyA5NjgsNjkzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI5OTQiIGN5PSI2ODAiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjxwb2x5bGluZSBwb2ludHM9IjExMDgsNjk0IDEwODIsNjgwIDExMDgsNjY2IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxMDcwIiBjeT0iNjgwIiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIxMDMyIiB5PSI2NTAiIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YiG6YWN5Ymv5pysPC90ZXh0Pgo8L2c+CjxnIGRhdGEtY2hpbGQ9InN0YXR1c19sb2cucmVzZXJ2YXRpb25faWQiIGRhdGEtcGFyZW50PSJyZXNlcnZhdGlvbi5pZCI+PHRpdGxlPnN0YXR1c19sb2cucmVzZXJ2YXRpb25faWQg4oaSIHJlc2VydmF0aW9uLmlkPC90aXRsZT4KPHBvbHlsaW5lIHBvaW50cz0iMTQ4Niw2ODAgMTYzOCw2ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE0OTgsNjY3IDE0OTgsNjkzIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxNTExLDY2NyAxNTExLDY5MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTYzOCw2OTQgMTYxMiw2ODAgMTYzOCw2NjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE2MDAiIGN5PSI2ODAiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjE1NjIiIHk9IjY1MCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nirbmgIHlj5jmm7Q8L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0iYm9ycm93X3JlY29yZC5jb3B5X2lkIiBkYXRhLXBhcmVudD0iYm9va19jb3B5LmlkIj48dGl0bGU+Ym9ycm93X3JlY29yZC5jb3B5X2lkIOKGkiBib29rX2NvcHkuaWQ8L3RpdGxlPgo8cG9seWxpbmUgcG9pbnRzPSI2NjUsODAwIDY2NSw5NjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjY3OCw4MTIgNjUyLDgxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iNjc4LDgyNSA2NTIsODI1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSI2NTEsOTY2IDY2NSw5NDAgNjc5LDk2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iNjY1IiBjeT0iOTI4IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSI3MzYiIHk9Ijg5MiIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lh7rlgJ/lrp7niak8L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0iYm9ycm93X3JlY29yZC5yZXNlcnZhdGlvbl9pZCIgZGF0YS1wYXJlbnQ9InJlc2VydmF0aW9uLmlkIj48dGl0bGU+Ym9ycm93X3JlY29yZC5yZXNlcnZhdGlvbl9pZCDihpIgcmVzZXJ2YXRpb24uaWQ8L3RpdGxlPgo8cG9seWxpbmUgcG9pbnRzPSIxMTY4LDgwMCAxMTY4LDg4MyA4ODIsODgzIDg4Miw5NjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjExODEsODEyIDExNTUsODEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMTgxLDgyNSAxMTU1LDgyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iODY5LDk1NCA4OTUsOTU0IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4ODIiIGN5PSI5MjgiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjEwMTUiIHk9Ijg2NCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kuqfnlJ/lgJ/pmIU8L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0iaW5jaWRlbnRfcmVjb3JkLnJlc2VydmF0aW9uX2lkIiBkYXRhLXBhcmVudD0icmVzZXJ2YXRpb24uaWQiPjx0aXRsZT5pbmNpZGVudF9yZWNvcmQucmVzZXJ2YXRpb25faWQg4oaSIHJlc2VydmF0aW9uLmlkPC90aXRsZT4KPHBvbHlsaW5lIHBvaW50cz0iMTI4OCw4MDAgMTI4OCw5NjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjEzMDEsODEyIDEyNzUsODEyIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxMzAxLDgyNSAxMjc1LDgyNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTI3NCw5NjYgMTI4OCw5NDAgMTMwMiw5NjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjEyODgiIGN5PSI5MjgiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjEyMjEiIHk9IjkxNyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mtonlj4rlvILluLg8L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0icmVzZXJ2YXRpb24udXNlcl9pZCIgZGF0YS1wYXJlbnQ9InN5c191c2VyLmlkIj48dGl0bGU+cmVzZXJ2YXRpb24udXNlcl9pZCDihpIgc3lzX3VzZXIuaWQ8L3RpdGxlPgo8cG9seWxpbmUgcG9pbnRzPSIxNzI4LDk2NiAxNzI4LDg4MyAxNDI2LDg4MyAxNDI2LDgwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTcxNSw5NTQgMTc0MSw5NTQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE3MTUsOTQxIDE3NDEsOTQxIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxNDQwLDgwMCAxNDI2LDgyNiAxNDEyLDgwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTQyNiIgY3k9IjgzOCIgcj0iOSIgZmlsbD0iI2Y3ZmFmOSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMTU3NyIgeT0iODY0IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPueUs+ivt+S6ujwvdGV4dD4KPC9nPgo8ZyBkYXRhLWNoaWxkPSJzdGF0dXNfbG9nLm9wZXJhdG9yX2lkIiBkYXRhLXBhcmVudD0ic3lzX3VzZXIuaWQiPjx0aXRsZT5zdGF0dXNfbG9nLm9wZXJhdG9yX2lkIOKGkiBzeXNfdXNlci5pZDwvdGl0bGU+Cjxwb2x5bGluZSBwb2ludHM9IjE5MjAsOTY2IDE5MjAsODAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cG9seWxpbmUgcG9pbnRzPSIxOTA3LDk1NCAxOTMzLDk1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTkyMCIgY3k9IjkyOCIgcj0iOSIgZmlsbD0iI2Y3ZmFmOSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiLz4KPHBvbHlsaW5lIHBvaW50cz0iMTkzNCw4MDAgMTkyMCw4MjYgMTkwNiw4MDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE5MjAiIGN5PSI4MzgiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjE4NTIiIHk9Ijg4OSIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mk43kvZzkuro8L3RleHQ+CjwvZz4KPGcgZGF0YS1jaGlsZD0iaW5jaWRlbnRfcmVjb3JkLmhhbmRsZXJfaWQiIGRhdGEtcGFyZW50PSJzeXNfdXNlci5pZCI+PHRpdGxlPmluY2lkZW50X3JlY29yZC5oYW5kbGVyX2lkIOKGkiBzeXNfdXNlci5pZDwvdGl0bGU+Cjxwb2x5bGluZSBwb2ludHM9IjE2MzgsMTA4NiAxNDg2LDEwODYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE2MjYsMTA5OSAxNjI2LDEwNzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE2MDAiIGN5PSIxMDg2IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8cG9seWxpbmUgcG9pbnRzPSIxNDg2LDEwNzIgMTUxMiwxMDg2IDE0ODYsMTEwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMTUyNCIgY3k9IjEwODYiIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjE1NjIiIHk9IjEwNTciIGZvbnQtZmFtaWx5PSJNaWNyb3NvZnQgWWFIZWksU2ltSGVpLE5vdG8gU2FucyBDSksgU0Msc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZmlsbD0iIzQwNWU2NCIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5aSE55CG5Lq6PC90ZXh0Pgo8L2c+CjxnIGRhdGEtY2hpbGQ9ImJvcnJvd19yZWNvcmQudXNlcl9pZCIgZGF0YS1wYXJlbnQ9InN5c191c2VyLmlkIj48dGl0bGU+Ym9ycm93X3JlY29yZC51c2VyX2lkIOKGkiBzeXNfdXNlci5pZDwvdGl0bGU+Cjxwb2x5bGluZSBwb2ludHM9IjE3MzAsMTIwNiAxNzMwLDEyODIgNzY2LDEyODIgNzY2LDEyMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE3NDMsMTIxOCAxNzE3LDEyMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE3NDMsMTIzMSAxNzE3LDEyMzEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9Ijc4MCwxMjA2IDc2NiwxMjMyIDc1MiwxMjA2IiBmaWxsPSJub25lIiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI3NjYiIGN5PSIxMjQ0IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIxMjUwIiB5PSIxMjY2IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiM0MDVlNjQiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWAn+mYheS6ujwvdGV4dD4KPC9nPgo8ZyBkYXRhLWNoaWxkPSJvcGVyYXRpb25fbG9nLm9wZXJhdG9yX2lkIiBkYXRhLXBhcmVudD0ic3lzX3VzZXIuaWQiPjx0aXRsZT5vcGVyYXRpb25fbG9nLm9wZXJhdG9yX2lkIOKGkiBzeXNfdXNlci5pZDwvdGl0bGU+Cjxwb2x5bGluZSBwb2ludHM9IjE5MjAsMTIwNiAxOTIwLDEzNjMgMjM2LDEzNjMgMjM2LDEyMDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjE5MzMsMTIxOCAxOTA3LDEyMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE5MjAiIGN5PSIxMjQ0IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8cG9seWxpbmUgcG9pbnRzPSIyNTAsMTIwNiAyMzYsMTIzMiAyMjIsMTIwNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iMjM2IiBjeT0iMTI0NCIgcj0iOSIgZmlsbD0iI2Y3ZmFmOSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiLz4KPHRleHQgeD0iMTA3OCIgeT0iMTM0NiIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7mk43kvZzkuro8L3RleHQ+CjwvZz4KPHRleHQgeD0iNTAiIHk9IjU3NyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI3IiBmaWxsPSIjMDg2NTU0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWbvuS+izwvdGV4dD4KPHBvbHlsaW5lIHBvaW50cz0iNTMsNjE5IDE2NSw2MTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9IjY1LDYwNiA2NSw2MzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjxwb2x5bGluZSBwb2ludHM9Ijc4LDYwNiA3OCw2MzIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjx0ZXh0IHg9IjE4OCIgeT0iNjI3IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5oGw5aW95LiA5p2hPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI1Myw2NjcgMTY1LDY2NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iNjUsNjU0IDY1LDY4MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGNpcmNsZSBjeD0iOTEiIGN5PSI2NjciIHI9IjkiIGZpbGw9IiNmN2ZhZjkiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIi8+Cjx0ZXh0IHg9IjE4OCIgeT0iNjc1IiBmb250LWZhbWlseT0iTWljcm9zb2Z0IFlhSGVpLFNpbUhlaSxOb3RvIFNhbnMgQ0pLIFNDLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjMiIGZpbGw9IiMxMTJmMzciIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+6Zu25p2h5oiW5LiA5p2hPC90ZXh0Pgo8cG9seWxpbmUgcG9pbnRzPSI1Myw3MTUgMTY1LDcxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDg2YjcyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBvbHlsaW5lIHBvaW50cz0iNTMsNzAxIDc5LDcxNSA1Myw3MjkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ4NmI3MiIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjkxIiBjeT0iNzE1IiByPSI5IiBmaWxsPSIjZjdmYWY5IiBzdHJva2U9IiM0ODZiNzIiIHN0cm9rZS13aWR0aD0iMyIvPgo8dGV4dCB4PSIxODgiIHk9IjcyMyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIzIiBmaWxsPSIjMTEyZjM3IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPumbtuadoeaIluWkmuadoTwvdGV4dD4KPHRleHQgeD0iNTIiIHk9Ijc3MCIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlBLICDkuLvplK4gICAgIFUgIOWNleWIl+WUr+S4gDwvdGV4dD4KPHRleHQgeD0iNTIiIHk9IjgwNiIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkZLICDlpJbplK4gICAgIEZLPyAg5Y+v56m65aSW6ZSuPC90ZXh0Pgo8dGV4dCB4PSI0OCIgeT0iMTQxMyIgZm9udC1mYW1pbHk9Ik1pY3Jvc29mdCBZYUhlaSxTaW1IZWksTm90byBTYW5zIENKSyBTQyxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIxIiBmaWxsPSIjNDA1ZTY0IiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuihqOS4reWIl+WHuuWFs+mUruWtl+auteOAgui/nue6v+err+eCueihqOekuuivpeerr+WFgeiuuOeahOiusOW9leaVsO+8jOWujOaVtOWtl+auteWPiue7hOWQiOe0ouW8leingeaVsOaNruW6k+iuvuiuoeOAgjwvdGV4dD4KPC9zdmc+Cg==" alt="图 2　11 张表及 15 条外键的物理 ER 图"><span>点击图面放大</span></button></p>
+<p><strong>图 2　书循数据库物理 ER 图</strong>　·　<a href="#" data-id="er">高清大图</a>　·　<a href="figures/ER-diagrams.pdf">两页 PDF 放大与打印</a>　·　<a href="figures/er.svg">矢量源图</a>　·　<a href="https://raw.githubusercontent.com/nierlingg851995493/G08-project/docs-updated/docs/figures/er.png">在线查看完整 ER 图</a></p>
+<blockquote>
+<p>离线阅读时，请先解压整个项目。双击 <a href="%E9%98%85%E8%AF%BB%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BE%E8%AE%A1.html">离线图文版</a> 即可在浏览器里放大三张图。若编辑器未启用链接，可直接打开 <code>docs/figures/ER-diagrams.pdf</code>，第一页是业务概念图，第二页是完整数据库图。也可在浏览器中打开同目录的 <code>er.png</code>。</p>
+</blockquote>
+<p><strong>预约单与副本。</strong> 从一张预约单看向副本，申请时可以没有条码，审核通过后至多指向一册。反过来，同一册可以在不同时间先后出现在多张预约单中。实物归还后，原单仍保留条码，后续读者也可以借到这一册。有效占用的唯一性由第 4.3 节的生成列与唯一索引共同保证。</p>
+<p><strong>预约单与借阅记录。</strong> <code>borrow_record.reservation_id</code> 同时具有非空、外键和唯一约束。每条借阅记录都必须指向一张存在的预约单，同一张预约单不能形成第二条借阅记录。外键本身没有要求每张预约单都必须发生借出。</p>
+<p><strong>异常及操作记录。</strong> 同一张预约单可能既有逾期又有遗失，两种异常分别保存。异常尚未处理时处理人可以为空。定时任务释放过期副本时也无需填写人工操作人。操作日志的目标可能是用户、书目或预约单，图中只连接数据库实际声明的操作人外键。</p>
+<h3>1.3　外键字段与基数对照</h3>
+<p>下表从子表字段出发，引用列均为父表的 <code>id</code>。数量按物理约束标注，<code>0..*</code> 表示允许零行到多行。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>子表外键</th>
+<th>父表</th>
+<th>每条子记录对应父记录</th>
+<th>每条父记录对应子记录</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>book.category_id</code></td>
+<td><code>book_category</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>书目归属分类</td>
+</tr>
+<tr>
+<td><code>book_copy.book_id</code></td>
+<td><code>book</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>一个版本的不同实体</td>
+</tr>
+<tr>
+<td><code>course_book.book_id</code></td>
+<td><code>book</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>教材被多门课程选用</td>
+</tr>
+<tr>
+<td><code>course_book.course_id</code></td>
+<td><code>course</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>课程选择教材</td>
+</tr>
+<tr>
+<td><code>reservation.book_id</code></td>
+<td><code>book</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>预约的书目</td>
+</tr>
+<tr>
+<td><code>reservation.copy_id</code></td>
+<td><code>book_copy</code></td>
+<td><code>0..1</code></td>
+<td><code>0..*</code></td>
+<td>通过后才有实物，历史单可重复引用</td>
+</tr>
+<tr>
+<td><code>reservation.user_id</code></td>
+<td><code>sys_user</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>申请人</td>
+</tr>
+<tr>
+<td><code>borrow_record.copy_id</code></td>
+<td><code>book_copy</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>同一册可先后出借多次</td>
+</tr>
+<tr>
+<td><code>borrow_record.reservation_id</code></td>
+<td><code>reservation</code></td>
+<td>1</td>
+<td><code>0..1</code></td>
+<td>原单 ID 唯一</td>
+</tr>
+<tr>
+<td><code>borrow_record.user_id</code></td>
+<td><code>sys_user</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>实际借阅人</td>
+</tr>
+<tr>
+<td><code>incident_record.handler_id</code></td>
+<td><code>sys_user</code></td>
+<td><code>0..1</code></td>
+<td><code>0..*</code></td>
+<td>结清前允许为空</td>
+</tr>
+<tr>
+<td><code>incident_record.reservation_id</code></td>
+<td><code>reservation</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>一张单可有多类异常</td>
+</tr>
+<tr>
+<td><code>status_log.operator_id</code></td>
+<td><code>sys_user</code></td>
+<td><code>0..1</code></td>
+<td><code>0..*</code></td>
+<td>系统任务无需人工账号</td>
+</tr>
+<tr>
+<td><code>status_log.reservation_id</code></td>
+<td><code>reservation</code></td>
+<td>1</td>
+<td><code>0..*</code></td>
+<td>按单保留多条状态变更</td>
+</tr>
+<tr>
+<td><code>operation_log.operator_id</code></td>
+<td><code>sys_user</code></td>
+<td><code>0..1</code></td>
+<td><code>0..*</code></td>
+<td>关键操作的经办人</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.4　数据库约束与业务校验</h3>
+<ul>
+<li><code>course_book</code> 的双列唯一键防止同一课程重复关联同一教材。<code>CatalogService.link</code> 校验书目类型，关联中的教材不能直接改成普通图书。</li>
+<li><code>reservation.copy_id</code> 可以为空。已取消、超时或已归还的单据可能保留历史条码。当前占用关系由 <code>active_copy</code> 判定。</li>
+<li>借阅人与副本均有各自的外键。<code>CirculationService.checkout</code> 从已锁定的原预约单取这两个 ID，保证与申请一致，前端不能另行指定。</li>
+<li><code>operation_log.target_type</code> 与 <code>target_id</code> 组合定位用户、书目、预约等不同目标，没有指向某个固定表的物理外键。自动释放时两类日志的操作人均可为空。</li>
+</ul>
+<h2 id="s8">2　空库初始化</h2>
+<p>先显式选择新建的空库，依次执行 <code>schema.sql</code> 和 <code>seed.sql</code> 各一次。脚本不删除已有表。首次启动以外部 <code>DEMO_PASSWORD</code> 初始化模拟账号，更新条件限定为 <code>password_hash = 'UNINITIALIZED'</code>。下列计数取自导入后、运行测试前的空库，后续操作会增加业务记录。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>数据表</th>
+<th>内容</th>
+<th style="text-align:right">初始行数</th>
+<th style="text-align:right">字段数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sys_user</code></td>
+<td>用户</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td><code>book_category</code></td>
+<td>图书分类</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><code>book</code></td>
+<td>图书书目</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td><code>book_copy</code></td>
+<td>馆藏副本</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td><code>course</code></td>
+<td>课程</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td><code>course_book</code></td>
+<td>课程教材关联</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td>预约业务单</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td><code>borrow_record</code></td>
+<td>借阅记录</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td><code>incident_record</code></td>
+<td>异常处理记录</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td><code>status_log</code></td>
+<td>预约状态日志</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td><code>operation_log</code></td>
+<td>操作日志</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>11 张表</strong></td>
+<td style="text-align:right"><strong>242</strong></td>
+<td style="text-align:right"><strong>77</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>22 个模拟账号包括 20 名学生、1 名馆员和 1 名管理员。20 种书目各有 3 册副本。20 张初始预约包含 10 张历史归档单与 10 张待审核单。初始历史记录只用于展示，实际验收单据见<a href="business-flow-record.md">业务流程记录</a>。</p>
+<h2 id="s9">3　表结构与字段字典</h2>
+<p>字段类型、是否允许空值及默认值来自 MySQL 的 <code>information_schema.COLUMNS</code>。表中 <code>—</code> 表示没有显式的非空默认值。所有主键均为自增 BIGINT。MySQL 将脚本中的 BOOLEAN 展示为 TINYINT(1)。DATETIME 按上海时间解释，金额采用 DECIMAL，对应 Java 的 BigDecimal。</p>
+<h3>3.1　用户 · <code>sys_user</code></h3>
+<p>一个账号保存一套身份与凭证版本。注册只能生成学生，登录和请求鉴权均检查启用状态。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>账号主键</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td>VARCHAR(32)</td>
+<td>否</td>
+<td>—</td>
+<td>唯一</td>
+<td>登录名</td>
+</tr>
+<tr>
+<td><code>password_hash</code></td>
+<td>VARCHAR(100)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>BCrypt 密码哈希，模拟用户首次启动前为 UNINITIALIZED</td>
+</tr>
+<tr>
+<td><code>display_name</code></td>
+<td>VARCHAR(40)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>模拟显示名称</td>
+</tr>
+<tr>
+<td><code>role</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>STUDENT、LIBRARIAN、ADMIN 三选一</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>TINYINT(1)</td>
+<td>否</td>
+<td>1</td>
+<td>—</td>
+<td>是否允许登录</td>
+</tr>
+<tr>
+<td><code>token_version</code></td>
+<td>INT</td>
+<td>否</td>
+<td>0</td>
+<td>—</td>
+<td>旧令牌失效的版本号</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>CURRENT_TIMESTAMP</td>
+<td>—</td>
+<td>注册时间</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2　图书分类 · <code>book_category</code></h3>
+<p>分类组织同类书目。管理员维护名称，书目按分类 ID 引用。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>分类主键</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>VARCHAR(40)</td>
+<td>否</td>
+<td>—</td>
+<td>唯一</td>
+<td>唯一分类名</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3　图书书目 · <code>book</code></h3>
+<p>书目描述某个版本的图书。按记录计种数，按关联副本计册数。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>书目主键</td>
+</tr>
+<tr>
+<td><code>category_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>book_category.id</code></td>
+<td>所属分类</td>
+</tr>
+<tr>
+<td><code>isbn</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>—</td>
+<td>唯一</td>
+<td>同一书目的唯一标识</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>VARCHAR(150)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>书名</td>
+</tr>
+<tr>
+<td><code>author</code></td>
+<td>VARCHAR(80)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>作者或编写组</td>
+</tr>
+<tr>
+<td><code>publisher</code></td>
+<td>VARCHAR(80)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>出版社</td>
+</tr>
+<tr>
+<td><code>edition</code></td>
+<td>VARCHAR(40)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>版次</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>TEXTBOOK 教材或 GENERAL 普通图书</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td>DECIMAL(7,2)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>非负定价，单位为元</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>VARCHAR(1000)</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>图书介绍</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>TINYINT(1)</td>
+<td>否</td>
+<td>1</td>
+<td>—</td>
+<td>上架标记</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.4　馆藏副本 · <code>book_copy</code></h3>
+<p>一本实体书对应一个条码。用状态汇总库存，分配时以实物行为单位加锁。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>副本主键</td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>book.id</code></td>
+<td>所属书目</td>
+</tr>
+<tr>
+<td><code>barcode</code></td>
+<td>VARCHAR(40)</td>
+<td>否</td>
+<td>—</td>
+<td>唯一</td>
+<td>唯一实物条码</td>
+</tr>
+<tr>
+<td><code>location</code></td>
+<td>VARCHAR(80)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>馆藏位置</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>AVAILABLE</td>
+<td>—</td>
+<td>可借、保留、借出、维修、遗失或报废</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.5　课程 · <code>course</code></h3>
+<p>课程代码唯一，保留专业与学期供检索。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>课程主键</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>VARCHAR(30)</td>
+<td>否</td>
+<td>—</td>
+<td>唯一</td>
+<td>唯一课程代码</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>VARCHAR(80)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>课程名称</td>
+</tr>
+<tr>
+<td><code>major</code></td>
+<td>VARCHAR(80)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>所属专业</td>
+</tr>
+<tr>
+<td><code>semester</code></td>
+<td>VARCHAR(30)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>开课学期</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.6　课程教材关联 · <code>course_book</code></h3>
+<p>解决课程与教材的多对多关系。每种配对最多一条。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>关联主键</td>
+</tr>
+<tr>
+<td><code>course_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>course.id</code></td>
+<td>课程</td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>book.id</code></td>
+<td>课程用书，服务层要求为教材</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.7　预约业务单 · <code>reservation</code></h3>
+<p>全流程以预约单为核心。提交时确定学生和书目，通过审核才绑定实物。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>预约单主键</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>sys_user.id</code></td>
+<td>学生账号</td>
+</tr>
+<tr>
+<td><code>book_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>book.id</code></td>
+<td>申请书目</td>
+</tr>
+<tr>
+<td><code>copy_id</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>关联 <code>book_copy.id</code></td>
+<td>审核分配的实体，历史单可以保留该值</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>当前预约状态，受九值 CHECK 约束</td>
+</tr>
+<tr>
+<td><code>request_key</code></td>
+<td>VARCHAR(64)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>同一学生的幂等请求键</td>
+</tr>
+<tr>
+<td><code>note</code></td>
+<td>VARCHAR(300)</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>学生填写的预约备注</td>
+</tr>
+<tr>
+<td><code>pickup_deadline</code></td>
+<td>DATETIME</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>审核后生成的取书截止时间</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>CURRENT_TIMESTAMP</td>
+<td>—</td>
+<td>申请时间</td>
+</tr>
+<tr>
+<td><code>updated_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>CURRENT_TIMESTAMP</td>
+<td>—</td>
+<td>业务层在流转时写入的更新时间</td>
+</tr>
+<tr>
+<td><code>active_book</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>存储生成列</td>
+<td>有效业务的书目 ID，其他状态为 NULL</td>
+</tr>
+<tr>
+<td><code>active_copy</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>唯一、存储生成列</td>
+<td>占用中的副本 ID，其他状态为 NULL</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.8　借阅记录 · <code>borrow_record</code></h3>
+<p>只有现场交书才建立这一行。以预约单 ID 唯一约束防止同一单重复借出。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>借阅记录主键</td>
+</tr>
+<tr>
+<td><code>reservation_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>唯一、关联 <code>reservation.id</code></td>
+<td>原预约单</td>
+</tr>
+<tr>
+<td><code>copy_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>book_copy.id</code></td>
+<td>实际交付的副本</td>
+</tr>
+<tr>
+<td><code>user_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>sys_user.id</code></td>
+<td>实际借阅人</td>
+</tr>
+<tr>
+<td><code>borrowed_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>交书时间</td>
+</tr>
+<tr>
+<td><code>due_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>应还时间，必须晚于借出</td>
+</tr>
+<tr>
+<td><code>returned_at</code></td>
+<td>DATETIME</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>实际归还时间，未归还或遗失时为空</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.9　异常处理记录 · <code>incident_record</code></h3>
+<p>一张单可同时涉及多类异常，每类最多一条。记录金额与结清结果。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>异常主键</td>
+</tr>
+<tr>
+<td><code>reservation_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>reservation.id</code></td>
+<td>关联的预约单</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>OVERDUE、LOST 或 DAMAGE</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>OPEN</td>
+<td>—</td>
+<td>OPEN 待处理，RESOLVED 已处理</td>
+</tr>
+<tr>
+<td><code>amount</code></td>
+<td>DECIMAL(9,2)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>非负模拟金额，单位为元</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>VARCHAR(300)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>异常说明</td>
+</tr>
+<tr>
+<td><code>handler_id</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>关联 <code>sys_user.id</code></td>
+<td>结清异常的处理人</td>
+</tr>
+<tr>
+<td><code>resolution</code></td>
+<td>VARCHAR(300)</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>处理意见</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>CURRENT_TIMESTAMP</td>
+<td>—</td>
+<td>异常登记时间</td>
+</tr>
+<tr>
+<td><code>resolved_at</code></td>
+<td>DATETIME</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>结清时间</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.10　预约状态日志 · <code>status_log</code></h3>
+<p>保存每次从旧状态到新状态的变更。按单号和日志 ID 重建时间线。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>日志主键</td>
+</tr>
+<tr>
+<td><code>reservation_id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>关联 <code>reservation.id</code></td>
+<td>发生流转的预约单</td>
+</tr>
+<tr>
+<td><code>from_status</code></td>
+<td>VARCHAR(20)</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>初次建单为空，之后记录原状态</td>
+</tr>
+<tr>
+<td><code>to_status</code></td>
+<td>VARCHAR(20)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>本次到达的状态</td>
+</tr>
+<tr>
+<td><code>operator_id</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>关联 <code>sys_user.id</code></td>
+<td>经办人，自动失效时为空</td>
+</tr>
+<tr>
+<td><code>remark</code></td>
+<td>VARCHAR(300)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>变更备注或原因</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>CURRENT_TIMESTAMP</td>
+<td>—</td>
+<td>记录时间</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.11　操作日志 · <code>operation_log</code></h3>
+<p>记录不同模块的关键动作。管理员可沿预约类操作追查对应单据。</p>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>类型</th>
+<th>可空</th>
+<th>默认值</th>
+<th>键或生成方式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>BIGINT</td>
+<td>否</td>
+<td>—</td>
+<td>主键、自增</td>
+<td>操作主键</td>
+</tr>
+<tr>
+<td><code>operator_id</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>关联 <code>sys_user.id</code></td>
+<td>经办人，系统任务可为空</td>
+</tr>
+<tr>
+<td><code>action</code></td>
+<td>VARCHAR(40)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>动作标识</td>
+</tr>
+<tr>
+<td><code>target_type</code></td>
+<td>VARCHAR(40)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>目标实体类型</td>
+</tr>
+<tr>
+<td><code>target_id</code></td>
+<td>BIGINT</td>
+<td>是</td>
+<td>—</td>
+<td>—</td>
+<td>目标记录 ID，按类型解释</td>
+</tr>
+<tr>
+<td><code>remark</code></td>
+<td>VARCHAR(300)</td>
+<td>否</td>
+<td>—</td>
+<td>—</td>
+<td>操作摘要</td>
+</tr>
+<tr>
+<td><code>created_at</code></td>
+<td>DATETIME</td>
+<td>否</td>
+<td>CURRENT_TIMESTAMP</td>
+<td>—</td>
+<td>操作时间</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s10">4　索引与完整性</h2>
+<p>本次空库实测共 41 个索引，包含 11 个主键、11 个非主键唯一索引和 19 个普通索引。主键均为各表的 <code>PRIMARY (id)</code>。下面按业务作用列出其余索引，包括 InnoDB 为外键建立的辅助索引。组合索引字段按实际索引顺序列出。</p>
+<h3>4.1　唯一索引</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>数据表</th>
+<th>索引名</th>
+<th>字段顺序</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sys_user</code></td>
+<td><code>username</code></td>
+<td><code>username</code></td>
+<td>登录定位并防止重名账号</td>
+</tr>
+<tr>
+<td><code>book_category</code></td>
+<td><code>name</code></td>
+<td><code>name</code></td>
+<td>分类名称去重</td>
+</tr>
+<tr>
+<td><code>book</code></td>
+<td><code>isbn</code></td>
+<td><code>isbn</code></td>
+<td>书目标识去重、精确检索</td>
+</tr>
+<tr>
+<td><code>book_copy</code></td>
+<td><code>barcode</code></td>
+<td><code>barcode</code></td>
+<td>每册实物的唯一身份</td>
+</tr>
+<tr>
+<td><code>course</code></td>
+<td><code>code</code></td>
+<td><code>code</code></td>
+<td>课程编码去重</td>
+</tr>
+<tr>
+<td><code>course_book</code></td>
+<td><code>uk_course_book</code></td>
+<td><code>course_id, book_id</code></td>
+<td>防止同一门课重复关联同一本教材</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>uk_active_copy</code></td>
+<td><code>active_copy</code></td>
+<td>一册实物至多被一张有效占用单绑定</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>uk_request</code></td>
+<td><code>user_id, request_key</code></td>
+<td>同一学生同一幂等请求只创建一单</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>uk_user_active_book</code></td>
+<td><code>user_id, active_book</code></td>
+<td>同一学生同一书目至多存在一笔有效预约或借阅</td>
+</tr>
+<tr>
+<td><code>borrow_record</code></td>
+<td><code>reservation_id</code></td>
+<td><code>reservation_id</code></td>
+<td>同一预约最多生成一条实际借出记录</td>
+</tr>
+<tr>
+<td><code>incident_record</code></td>
+<td><code>uk_incident_type</code></td>
+<td><code>reservation_id, type</code></td>
+<td>每单每种异常只登记一次</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2　普通索引</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>数据表</th>
+<th>索引名</th>
+<th>字段顺序</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>book</code></td>
+<td><code>category_id</code></td>
+<td><code>category_id</code></td>
+<td>支持关联 <code>book_category.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>book</code></td>
+<td><code>idx_book_filter</code></td>
+<td><code>kind, enabled, category_id</code></td>
+<td>按类型、上架标记、分类组合筛选</td>
+</tr>
+<tr>
+<td><code>book</code></td>
+<td><code>idx_book_title</code></td>
+<td><code>title</code></td>
+<td>可支持标题等值或前缀匹配。当前包含匹配带前置通配符，不保证用此索引定位</td>
+</tr>
+<tr>
+<td><code>book_copy</code></td>
+<td><code>idx_copy_allocate</code></td>
+<td><code>book_id, status, id</code></td>
+<td>按书目和 AVAILABLE 状态选择 ID 最小的可分配副本</td>
+</tr>
+<tr>
+<td><code>course_book</code></td>
+<td><code>book_id</code></td>
+<td><code>book_id</code></td>
+<td>支持关联 <code>book.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>book_id</code></td>
+<td><code>book_id</code></td>
+<td>支持关联 <code>book.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>copy_id</code></td>
+<td><code>copy_id</code></td>
+<td>支持关联 <code>book_copy.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>idx_reservation_expire</code></td>
+<td><code>status, pickup_deadline</code></td>
+<td>按 READY 和截止时间筛选待释放单</td>
+</tr>
+<tr>
+<td><code>reservation</code></td>
+<td><code>idx_reservation_owner</code></td>
+<td><code>user_id, status, created_at</code></td>
+<td>按读者、状态筛选并支持时间范围查询</td>
+</tr>
+<tr>
+<td><code>borrow_record</code></td>
+<td><code>copy_id</code></td>
+<td><code>copy_id</code></td>
+<td>支持关联 <code>book_copy.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>borrow_record</code></td>
+<td><code>idx_borrow_due</code></td>
+<td><code>returned_at, due_at</code></td>
+<td>辅助查询仍未归还且已超过应还时间的记录</td>
+</tr>
+<tr>
+<td><code>borrow_record</code></td>
+<td><code>idx_borrow_period</code></td>
+<td><code>borrowed_at</code></td>
+<td>按实际借出时间筛选统计周期</td>
+</tr>
+<tr>
+<td><code>borrow_record</code></td>
+<td><code>user_id</code></td>
+<td><code>user_id</code></td>
+<td>支持关联 <code>sys_user.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>incident_record</code></td>
+<td><code>handler_id</code></td>
+<td><code>handler_id</code></td>
+<td>支持关联 <code>sys_user.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>incident_record</code></td>
+<td><code>idx_incident_status</code></td>
+<td><code>status, created_at</code></td>
+<td>筛选待处理异常及时间范围</td>
+</tr>
+<tr>
+<td><code>status_log</code></td>
+<td><code>idx_timeline</code></td>
+<td><code>reservation_id, id</code></td>
+<td>单据详情按日志 ID 顺序读取</td>
+</tr>
+<tr>
+<td><code>status_log</code></td>
+<td><code>operator_id</code></td>
+<td><code>operator_id</code></td>
+<td>支持关联 <code>sys_user.id</code> 的外键检查和连接查询</td>
+</tr>
+<tr>
+<td><code>operation_log</code></td>
+<td><code>idx_operation</code></td>
+<td><code>created_at, id</code></td>
+<td>按时间和 ID 定位操作记录</td>
+</tr>
+<tr>
+<td><code>operation_log</code></td>
+<td><code>operator_id</code></td>
+<td><code>operator_id</code></td>
+<td>支持关联 <code>sys_user.id</code> 的外键检查和连接查询</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.3　有效业务唯一约束与历史记录保留</h3>
+<div class="tab"><table>
+<thead>
+<tr>
+<th>预约状态</th>
+<th>active_book</th>
+<th>active_copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PENDING</td>
+<td>book_id</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>READY、BORROWED、LOST_PENDING</td>
+<td>book_id</td>
+<td>copy_id</td>
+</tr>
+<tr>
+<td>RETURNED、ARCHIVED、REJECTED、CANCELLED、EXPIRED</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+</tbody>
+</table></div>
+<p>两列由 MySQL 通过 <code>CASE WHEN</code> 计算并存储，应用不直接写入。唯一索引允许多行带 NULL 的键。当一张单归还后，原来的 <code>book_id</code> 与 <code>copy_id</code> 仍可用于追溯，两个有效占用列却变为空，所以同一学生可以再次预约该书目。对于遗失单，归档会解除唯一占用限制，但副本状态仍为 LOST，分配查询只选择 AVAILABLE。</p>
+<h3>4.4　查询与写入中的约束应用</h3>
+<ol>
+<li><strong>分配最后一册。</strong> 审核时先锁预约、读者和书目，再以 <code>FOR UPDATE SKIP LOCKED</code> 选择一册可借书。更新副本同时核对旧状态和受影响行数，唯一索引再限制重复占用。</li>
+<li><strong>处理多表写入。</strong> 现场借出时，副本更新、借阅记录插入、预约状态更新、两类日志写入在同一事务内完成。事务回滚测试在写状态日志时模拟故障。</li>
+<li><strong>查单不重复。</strong> SQL 先按 <code>reservation_id</code> 汇总待处理异常，再关联读者、书目、副本和借阅记录。同一笔申请即使有多项异常，分页列表仍保留一行。可选的副本与借阅记录采用左连接。</li>
+<li><strong>统计不重复。</strong> 期间借出量先按 <code>copy_id</code> 汇总，再关联实物。某一册两次借出，分子增加两次，分母只计一册。分母为查询时的有效库存。</li>
+<li><strong>区分约束层次。</strong> <code>CHECK</code> 限制状态取值、价格、金额及应还时间等。允许从哪个旧状态进入新状态，由服务层校验，再以旧状态作为更新条件。</li>
+</ol>
+<p><a href="../backend/src/main/resources/mapper/BusinessMapper.xml">查询与聚合 SQL</a>　·　<a href="../backend/src/main/java/edu/campus/shuxun/mapper/BusinessMapper.java">行锁及条件更新</a>　·　<a href="../backend/src/main/java/edu/campus/shuxun/service/CirculationService.java">借阅服务</a></p>
+</article></main>
+<dialog id="zoom" aria-label="图示放大查看"><div class="bar"><strong id="title"></strong><button id="less">缩小</button><button id="fit">适应窗口</button><button id="more">放大</button><button id="close">关闭</button></div><div id="view"><img id="big" alt=""></div></dialog>
+<script>
+const $=x=>document.getElementById(x),dlg=$('zoom'),pic=$('big'),view=$('view');
+let z=1,ratio=1;
+function size(t){
+ const ax=(view.scrollLeft+view.clientWidth/2)/view.scrollWidth,ay=(view.scrollTop+view.clientHeight/2)/view.scrollHeight;
+ z=Math.min(7,Math.max(1,t));pic.style.width=Math.floor(Math.min(view.clientWidth,view.clientHeight*ratio)*z)+'px';pic.style.height='auto';
+ view.scrollLeft=ax*view.scrollWidth-view.clientWidth/2;view.scrollTop=ay*view.scrollHeight-view.clientHeight/2;pic.style.cursor=z>=2?'zoom-out':'zoom-in'
+}
+document.querySelectorAll('[data-id]').forEach(el=>el.onclick=e=>{
+ e.preventDefault(); const src=document.querySelector('button[data-id="'+el.dataset.id+'"] img');
+ ratio=src.naturalWidth/src.naturalHeight;pic.src=src.src;pic.alt=src.alt;$('title').textContent=src.alt;dlg.showModal();size(1);
+});
+$('close').onclick=()=>dlg.close();$('fit').onclick=()=>size(1);$('more').onclick=()=>size(z*1.4);$('less').onclick=()=>size(z/1.4);pic.onclick=()=>size(z>=2?1:2.2);
+window.onresize=()=>{if(dlg.open)size(z)};
+const obs=new IntersectionObserver(entries=>entries.forEach(ent=>{if(ent.isIntersecting){document.querySelectorAll('nav .current').forEach(a=>a.classList.remove('current'));const a=document.querySelector('nav a[href="#'+ent.target.id+'"]');if(a)a.classList.add('current')}}),{rootMargin:'-5% 0px -75% 0px'});document.querySelectorAll('h1,h2').forEach(n=>obs.observe(n));
+</script></body></html>

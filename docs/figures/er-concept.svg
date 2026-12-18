@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1664" height="890" viewBox="0 0 1664 890" role="img"><title>书循  /  教材选用与借阅业务关系</title>
+<rect x="0" y="0" width="1664" height="890" rx="0" fill="#f7faf9" stroke="none" stroke-width="2"/>
+<rect x="48" y="34" width="9" height="44" rx="4" fill="#086554" stroke="none" stroke-width="2"/>
+<text x="78" y="69" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="39" fill="#112f37" font-weight="700" text-anchor="start">书循  /  教材选用与借阅业务关系</text>
+<text x="1616" y="67" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="24" fill="#086554" font-weight="700" text-anchor="end">核心实体与联系     ·     概念模型</text>
+<polyline points="48,103 1616,103" fill="none" stroke="#c7dbd5" stroke-width="2" stroke-linejoin="round"/>
+<rect x="92" y="165" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="222" y="214" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">课程</text>
+<text x="222" y="251" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">课程代码</text>
+<rect x="702" y="165" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="832" y="214" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">书目</text>
+<text x="832" y="251" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">书号与版次</text>
+<rect x="1312" y="165" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="1442" y="214" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">馆藏副本</text>
+<text x="1442" y="251" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">馆藏条码</text>
+<rect x="92" y="455" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="222" y="504" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">读者</text>
+<text x="222" y="541" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">学生账号</text>
+<rect x="702" y="455" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="832" y="504" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">预约单</text>
+<text x="832" y="541" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">预约单号</text>
+<rect x="1312" y="455" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="1442" y="504" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">借阅记录</text>
+<text x="1442" y="541" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">借出与归还时间</text>
+<rect x="702" y="699" width="260" height="110" rx="3" fill="#fff" stroke="#086554" stroke-width="3"/>
+<text x="832" y="748" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="31" fill="#112f37" font-weight="700" text-anchor="middle">异常记录</text>
+<text x="832" y="785" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="middle">类型与处理状态</text>
+<polyline points="352,220 702,220" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="425,220 527,169 629,220 527,271 425,220" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="527" y="229" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">选用</text>
+<text x="385" y="206" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">M</text>
+<text x="669" y="206" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<polyline points="962,220 1312,220" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1035,220 1137,169 1239,220 1137,271 1035,220" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="1137" y="229" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">馆藏</text>
+<text x="995" y="206" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<text x="1279" y="206" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<polyline points="352,510 702,510" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="425,510 527,459 629,510 527,561 425,510" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="527" y="519" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">提交</text>
+<text x="385" y="496" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<text x="669" y="496" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<polyline points="962,510 1312,510" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1035,510 1137,459 1239,510 1137,561 1035,510" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="1137" y="519" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">形成</text>
+<text x="995" y="496" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<text x="1279" y="496" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<polyline points="832,275 832,455" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="730,365 832,314 934,365 832,416 730,365" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="832" y="374" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">申请</text>
+<text x="860" y="303" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<text x="860" y="445" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<polyline points="1442,275 1442,455" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1340,365 1442,314 1544,365 1442,416 1340,365" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="1442" y="374" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">出借</text>
+<text x="1470" y="303" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<text x="1470" y="445" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<polyline points="930,455 1344,275" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1035,365 1137,314 1239,365 1137,416 1035,365" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="1137" y="374" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">分配</text>
+<text x="965" y="414" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<text x="1295" y="277" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<polyline points="832,565 832,699" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="730,632 832,581 934,632 832,683 730,632" fill="#e4f3ed" stroke="#287467" stroke-width="3" stroke-linejoin="round"/>
+<text x="832" y="641" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="25" fill="#086554" font-weight="700" text-anchor="middle">涉及</text>
+<text x="865" y="591" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">1</text>
+<text x="865" y="695" font-family="Consolas,monospace" font-size="25" fill="#205079" font-weight="700" text-anchor="middle">N</text>
+<text x="94" y="665" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="#086554" font-weight="700" text-anchor="start">图例</text>
+<text x="94" y="710" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">矩形表示实体，菱形表示联系。</text>
+<text x="94" y="749" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">1、M、N 标注最大基数，M 和 N 均表示多。</text>
+<text x="94" y="788" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">课程可选用多种教材，同一种教材可供多门课使用。</text>
+<text x="1075" y="665" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="#086554" font-weight="700" text-anchor="start">领取前后的区别</text>
+<text x="1075" y="710" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">审核前，预约单可以没有副本。</text>
+<text x="1075" y="749" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">领取前，预约单没有借阅记录。</text>
+<text x="1075" y="788" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">实际交付后，每单只产生一条借阅记录。</text>
+</svg>

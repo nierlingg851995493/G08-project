@@ -1,240 +1,303 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1258" width="1820" height="1258" xml:lang="zh"><title>书循   /   馆藏与借阅实体关系图</title><desc>11 个实体、15 条实际外键，端点为该端的数量。虚拟目标引用不画作外键。</desc>
-<defs><marker id="green" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#106354" d="M0 0 L10 5 L0 10 Z"/></marker><marker id="amber" markerWidth="11" markerHeight="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 10 10"><path fill="#9e4b19" d="M0 0 L10 5 L0 10 Z"/></marker></defs>
-<rect x="0" y="0" width="1820" height="1258" rx="0" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<rect x="45" y="43" width="8" height="41" rx="4" fill="#106354" stroke="none" stroke-width="2"/>
-<text x="74" y="75" font-family="Microsoft YaHei, sans-serif" font-size="36" font-weight="700" fill="#142F30" text-anchor="start" >书循   /   馆藏与借阅实体关系图</text>
-<text x="1774" y="70" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#106354" text-anchor="end" >G08     ·     T20      /      MySQL 8</text>
-<path d="M46 108 H1774" fill="none" stroke="#cbdcd6" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"  />
-<path d="M506 262 L394 262" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="course_book.course_id" data-parent="course.id"/>
-<rect x="455" y="249" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="479" y="268" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="410" y="249" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="421" y="268" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="450" y="236" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">选用</text>
-<path d="M854 262 L966 262" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="course_book.book_id" data-parent="book.id"/>
-<rect x="857" y="249" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="881" y="268" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="928" y="249" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="939" y="268" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="910" y="236" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">关联</text>
-<path d="M1314 262 L1426 262" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="book.category_id" data-parent="book_category.id"/>
-<rect x="1317" y="249" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1341" y="268" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1388" y="249" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1399" y="268" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="1370" y="236" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">归类</text>
-<path d="M680 490 L680 425 L1030 425 L1030 365" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="book_copy.book_id" data-parent="book.id"/>
-<rect x="656" y="455" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="680" y="474" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1019" y="374" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1030" y="393" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="852" y="414" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">拥有副本</text>
-<path d="M1215 490 L1215 365" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="reservation.book_id" data-parent="book.id"/>
-<rect x="1191" y="455" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1215" y="474" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1204" y="374" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1215" y="393" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="1215" y="434" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">申请书目</text>
-<path d="M966 595 L854 595" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="reservation.copy_id" data-parent="book_copy.id"/>
-<rect x="915" y="582" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="939" y="601" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="857" y="582" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="881" y="601" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..1</text>
-<text x="910" y="567" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">分配</text>
-<path d="M1426 595 L1314 595" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="status_log.reservation_id" data-parent="reservation.id"/>
-<rect x="1375" y="582" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1399" y="601" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1330" y="582" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1341" y="601" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="1370" y="567" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">记录</text>
-<path d="M606 823 L606 698" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="borrow_record.copy_id" data-parent="book_copy.id"/>
-<rect x="582" y="788" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="606" y="807" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="595" y="707" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="606" y="726" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="606" y="767" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">借出实物</text>
-<path d="M790 823 L790 760 L1018 760 L1018 698" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="borrow_record.reservation_id" data-parent="reservation.id"/>
-<rect x="766" y="788" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="790" y="807" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..1</text>
-<rect x="1007" y="707" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1018" y="726" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="905" y="748" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">产生借阅</text>
-<path d="M1132 823 L1132 698" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="incident_record.reservation_id" data-parent="reservation.id"/>
-<rect x="1108" y="788" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1132" y="807" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1121" y="707" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1132" y="726" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="1132" y="767" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">发生异常</text>
-<path d="M1260 698 L1260 760 L1496 760 L1496 823" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="reservation.user_id" data-parent="sys_user.id"/>
-<rect x="1236" y="707" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1260" y="726" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1485" y="788" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1496" y="807" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="1378" y="748" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">申请人</text>
-<path d="M1690 698 L1690 823" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="status_log.operator_id" data-parent="sys_user.id"/>
-<rect x="1666" y="707" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1690" y="726" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1666" y="788" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1690" y="807" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..1</text>
-<text x="1690" y="767" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">操作人</text>
-<path d="M1314 926 L1426 926" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="incident_record.handler_id" data-parent="sys_user.id"/>
-<rect x="1317" y="913" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1341" y="932" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1375" y="913" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1399" y="932" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..1</text>
-<text x="1370" y="900" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">处理人</text>
-<path d="M680 1031 L680 1094 L1515 1094 L1515 1031" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="borrow_record.user_id" data-parent="sys_user.id"/>
-<rect x="656" y="1040" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="680" y="1059" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1504" y="1040" width="22" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1515" y="1059" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >1</text>
-<text x="1092" y="1081" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">借阅人</text>
-<path d="M218 1031 L218 1170 L1690 1170 L1690 1031" fill="none" stroke="#647e80" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"  data-fk="operation_log.operator_id" data-parent="sys_user.id"/>
-<rect x="194" y="1040" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="218" y="1059" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..*</text>
-<rect x="1666" y="1040" width="48" height="26" rx="1" fill="#f6f9f7" stroke="none" stroke-width="2"/>
-<text x="1690" y="1059" font-family="Consolas, monospace" font-size="18" font-weight="700" fill="#255279" text-anchor="middle" >0..1</text>
-<text x="950" y="1158" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="500" fill="#4b6565" text-anchor="middle" paint-order="stroke" stroke="#f6f9f7" stroke-width="7" stroke-linejoin="round">操作人</text>
-<rect x="46" y="157" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="46" y="157" width="348" height="56" rx="11" fill="#142F30" stroke="none" stroke-width="2"/>
-<rect x="46" y="183" width="348" height="30" rx="0" fill="#142F30" stroke="none" stroke-width="2"/>
-<text x="63" y="193" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >课程</text>
-<text x="379" y="192" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >course</text>
-<text x="65" y="246" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="129" y="246" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="65" y="279" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >U</text>
-<text x="129" y="279" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >code</text>
-<text x="129" y="312" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >name, major</text>
-<text x="129" y="345" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >semester</text>
-<rect x="506" y="157" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="506" y="157" width="348" height="56" rx="11" fill="#142F30" stroke="none" stroke-width="2"/>
-<rect x="506" y="183" width="348" height="30" rx="0" fill="#142F30" stroke="none" stroke-width="2"/>
-<text x="523" y="193" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >课程教材关联</text>
-<text x="839" y="192" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >course_book</text>
-<text x="525" y="246" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="589" y="246" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="525" y="279" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="589" y="279" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >course_id</text>
-<text x="525" y="312" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="589" y="312" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >book_id</text>
-<text x="524" y="345" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="500" fill="#4b6565" text-anchor="start" >联合唯一  (course_id, book_id)</text>
-<rect x="966" y="157" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="966" y="157" width="348" height="56" rx="11" fill="#142F30" stroke="none" stroke-width="2"/>
-<rect x="966" y="183" width="348" height="30" rx="0" fill="#142F30" stroke="none" stroke-width="2"/>
-<text x="983" y="193" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >书目</text>
-<text x="1299" y="192" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >book</text>
-<text x="985" y="246" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="1049" y="246" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="985" y="279" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="1049" y="279" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >category_id</text>
-<text x="985" y="312" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >U</text>
-<text x="1049" y="312" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >isbn</text>
-<text x="1049" y="345" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >title, kind, enabled</text>
-<rect x="1426" y="157" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="1426" y="157" width="348" height="56" rx="11" fill="#142F30" stroke="none" stroke-width="2"/>
-<rect x="1426" y="183" width="348" height="30" rx="0" fill="#142F30" stroke="none" stroke-width="2"/>
-<text x="1443" y="193" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >图书分类</text>
-<text x="1759" y="192" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >book_category</text>
-<text x="1445" y="246" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="1509" y="246" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="1445" y="279" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >U</text>
-<text x="1509" y="279" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >name</text>
-<rect x="506" y="490" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="506" y="490" width="348" height="56" rx="11" fill="#106354" stroke="none" stroke-width="2"/>
-<rect x="506" y="516" width="348" height="30" rx="0" fill="#106354" stroke="none" stroke-width="2"/>
-<text x="523" y="526" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >实物副本</text>
-<text x="839" y="525" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >book_copy</text>
-<text x="525" y="579" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="589" y="579" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="525" y="612" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="589" y="612" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >book_id</text>
-<text x="525" y="645" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >U</text>
-<text x="589" y="645" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >barcode</text>
-<text x="589" y="678" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >status, location</text>
-<rect x="966" y="490" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="966" y="490" width="348" height="56" rx="11" fill="#106354" stroke="none" stroke-width="2"/>
-<rect x="966" y="516" width="348" height="30" rx="0" fill="#106354" stroke="none" stroke-width="2"/>
-<text x="983" y="526" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >预约单</text>
-<text x="1299" y="525" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >reservation</text>
-<text x="985" y="579" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="1049" y="579" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="985" y="612" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="1049" y="612" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >user_id</text>
-<text x="985" y="645" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="1049" y="645" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >book_id</text>
-<text x="985" y="678" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK ?</text>
-<text x="1049" y="678" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >copy_id</text>
-<rect x="1426" y="490" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="1426" y="490" width="348" height="56" rx="11" fill="#255279" stroke="none" stroke-width="2"/>
-<rect x="1426" y="516" width="348" height="30" rx="0" fill="#255279" stroke="none" stroke-width="2"/>
-<text x="1443" y="526" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >状态日志</text>
-<text x="1759" y="525" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >status_log</text>
-<text x="1445" y="579" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="1509" y="579" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="1445" y="612" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="1509" y="612" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >reservation_id</text>
-<text x="1445" y="645" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK ?</text>
-<text x="1509" y="645" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >operator_id</text>
-<text x="1509" y="678" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >from_status, to_status</text>
-<rect x="46" y="823" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="46" y="823" width="348" height="56" rx="11" fill="#255279" stroke="none" stroke-width="2"/>
-<rect x="46" y="849" width="348" height="30" rx="0" fill="#255279" stroke="none" stroke-width="2"/>
-<text x="63" y="859" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >操作日志</text>
-<text x="379" y="858" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >operation_log</text>
-<text x="65" y="912" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="129" y="912" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="65" y="945" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK ?</text>
-<text x="129" y="945" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >operator_id</text>
-<text x="129" y="978" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >target_type, target_id</text>
-<text x="129" y="1011" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >action, created_at</text>
-<rect x="506" y="823" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="506" y="823" width="348" height="56" rx="11" fill="#106354" stroke="none" stroke-width="2"/>
-<rect x="506" y="849" width="348" height="30" rx="0" fill="#106354" stroke="none" stroke-width="2"/>
-<text x="523" y="859" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >借阅记录</text>
-<text x="839" y="858" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >borrow_record</text>
-<text x="525" y="912" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="589" y="912" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="525" y="945" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK U</text>
-<text x="589" y="945" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >reservation_id</text>
-<text x="525" y="978" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="589" y="978" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >copy_id</text>
-<text x="525" y="1011" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="589" y="1011" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >user_id</text>
-<rect x="966" y="823" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="966" y="823" width="348" height="56" rx="11" fill="#255279" stroke="none" stroke-width="2"/>
-<rect x="966" y="849" width="348" height="30" rx="0" fill="#255279" stroke="none" stroke-width="2"/>
-<text x="983" y="859" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >异常处理</text>
-<text x="1299" y="858" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >incident_record</text>
-<text x="985" y="912" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="1049" y="912" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="985" y="945" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK</text>
-<text x="1049" y="945" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >reservation_id</text>
-<text x="985" y="978" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#255279" text-anchor="start" >FK ?</text>
-<text x="1049" y="978" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >handler_id</text>
-<text x="1049" y="1011" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >type, amount, status</text>
-<rect x="1426" y="823" width="348" height="208" rx="12" fill="#fff" stroke="#c9d9d5" stroke-width="2"/>
-<rect x="1426" y="823" width="348" height="56" rx="11" fill="#142F30" stroke="none" stroke-width="2"/>
-<rect x="1426" y="849" width="348" height="30" rx="0" fill="#142F30" stroke="none" stroke-width="2"/>
-<text x="1443" y="859" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff" text-anchor="start" >用户</text>
-<text x="1759" y="858" font-family="Consolas, monospace" font-size="19" font-weight="500" fill="#ecf5f1" text-anchor="end" >sys_user</text>
-<text x="1445" y="912" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >PK</text>
-<text x="1509" y="912" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >id</text>
-<text x="1445" y="945" font-family="Consolas, monospace" font-size="17" font-weight="700" fill="#106354" text-anchor="start" >U</text>
-<text x="1509" y="945" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >username</text>
-<text x="1509" y="978" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >role, enabled</text>
-<text x="1509" y="1011" font-family="Consolas, monospace" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >token_version</text>
-<text x="49" y="511" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#106354" text-anchor="start" >读图方法</text>
-<text x="49" y="552" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#255279" text-anchor="start" >1</text>
-<text x="178" y="552" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >恰好一条</text>
-<text x="49" y="587" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#255279" text-anchor="start" >0..1</text>
-<text x="178" y="587" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >至多一条</text>
-<text x="49" y="622" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#255279" text-anchor="start" >0..*</text>
-<text x="178" y="622" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >零至多条</text>
-<text x="49" y="657" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#255279" text-anchor="start" >PK / U</text>
-<text x="178" y="657" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >主键 / 单列唯一</text>
-<text x="49" y="692" font-family="Consolas, monospace" font-size="19" font-weight="700" fill="#255279" text-anchor="start" >FK / FK ?</text>
-<text x="178" y="692" font-family="Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#142F30" text-anchor="start" >外键 / 可空外键</text>
-<text x="49" y="744" font-family="Microsoft YaHei, sans-serif" font-size="17" font-weight="400" fill="#4b6565" text-anchor="start" >连线两端的数字表示该端可关联的记录数。</text>
-<text x="46" y="1228" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="400" fill="#4b6565" text-anchor="start" >每张表仅列关键字段。同一副本可在不同时段出借多次，完整的字段、约束与索引见数据库设计说明。</text>
-<text x="1774" y="1228" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="600" fill="#106354" text-anchor="end" >11 张表     /     15 条外键</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2064" height="1440" viewBox="0 0 2064 1440" role="img"><title>书循  /  数据库实体关系图</title>
+<rect x="0" y="0" width="2064" height="1440" rx="0" fill="#f7faf9" stroke="none" stroke-width="2"/>
+<rect x="48" y="34" width="9" height="44" rx="4" fill="#086554" stroke="none" stroke-width="2"/>
+<text x="78" y="69" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="39" fill="#112f37" font-weight="700" text-anchor="start">书循  /  数据库实体关系图</text>
+<text x="2016" y="67" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="24" fill="#086554" font-weight="700" text-anchor="end">MySQL 8     ·     11 张表     /     15 条外键</text>
+<polyline points="48,103 2016,103" fill="none" stroke="#c7dbd5" stroke-width="2" stroke-linejoin="round"/>
+<g id="table-course">
+<rect x="48" y="154" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="48" y="154" width="378" height="62" rx="13" fill="#112f37" stroke="none" stroke-width="2"/>
+<rect x="48" y="199" width="378" height="17" rx="0" fill="#112f37" stroke="none" stroke-width="2"/>
+<text x="66" y="195" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">课程</text>
+<text x="410" y="194" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">course</text>
+<text x="66" y="253" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="138" y="253" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="66" y="293" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">U</text>
+<text x="138" y="293" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">code</text>
+<text x="66" y="333" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="138" y="333" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">name, major</text>
+<text x="66" y="373" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="138" y="373" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">semester</text>
+</g>
+<g id="table-course_book">
+<rect x="578" y="154" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="578" y="154" width="378" height="62" rx="13" fill="#112f37" stroke="none" stroke-width="2"/>
+<rect x="578" y="199" width="378" height="17" rx="0" fill="#112f37" stroke="none" stroke-width="2"/>
+<text x="596" y="195" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">课程教材关联</text>
+<text x="940" y="194" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">course_book</text>
+<text x="596" y="253" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="668" y="253" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="596" y="293" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="668" y="293" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">course_id</text>
+<text x="596" y="333" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="668" y="333" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">book_id</text>
+<text x="595" y="373" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="20" fill="#405e64" font-weight="400" text-anchor="start">组合唯一  (course_id, book_id)</text>
+</g>
+<g id="table-book">
+<rect x="1108" y="154" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="1108" y="154" width="378" height="62" rx="13" fill="#112f37" stroke="none" stroke-width="2"/>
+<rect x="1108" y="199" width="378" height="17" rx="0" fill="#112f37" stroke="none" stroke-width="2"/>
+<text x="1126" y="195" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">书目</text>
+<text x="1470" y="194" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">book</text>
+<text x="1126" y="253" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="1198" y="253" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="1126" y="293" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="1198" y="293" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">category_id</text>
+<text x="1126" y="333" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">U</text>
+<text x="1198" y="333" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">isbn</text>
+<text x="1126" y="373" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="1198" y="373" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">title, kind, enabled</text>
+</g>
+<g id="table-book_category">
+<rect x="1638" y="154" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="1638" y="154" width="378" height="62" rx="13" fill="#112f37" stroke="none" stroke-width="2"/>
+<rect x="1638" y="199" width="378" height="17" rx="0" fill="#112f37" stroke="none" stroke-width="2"/>
+<text x="1656" y="195" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">图书分类</text>
+<text x="2000" y="194" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">book_category</text>
+<text x="1656" y="253" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="1728" y="253" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="1656" y="293" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">U</text>
+<text x="1728" y="293" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">name</text>
+</g>
+<g id="table-book_copy">
+<rect x="578" y="560" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="578" y="560" width="378" height="62" rx="13" fill="#086554" stroke="none" stroke-width="2"/>
+<rect x="578" y="605" width="378" height="17" rx="0" fill="#086554" stroke="none" stroke-width="2"/>
+<text x="596" y="601" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">馆藏副本</text>
+<text x="940" y="600" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">book_copy</text>
+<text x="596" y="659" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="668" y="659" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="596" y="699" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="668" y="699" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">book_id</text>
+<text x="596" y="739" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">U</text>
+<text x="668" y="739" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">barcode</text>
+<text x="596" y="779" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="668" y="779" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">location, status</text>
+</g>
+<g id="table-reservation">
+<rect x="1108" y="560" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="1108" y="560" width="378" height="62" rx="13" fill="#086554" stroke="none" stroke-width="2"/>
+<rect x="1108" y="605" width="378" height="17" rx="0" fill="#086554" stroke="none" stroke-width="2"/>
+<text x="1126" y="601" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">预约单</text>
+<text x="1470" y="600" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">reservation</text>
+<text x="1126" y="659" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="1198" y="659" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="1126" y="699" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="1198" y="699" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">user_id</text>
+<text x="1126" y="739" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="1198" y="739" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">book_id</text>
+<text x="1126" y="779" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK?</text>
+<text x="1198" y="779" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">copy_id</text>
+</g>
+<g id="table-status_log">
+<rect x="1638" y="560" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="1638" y="560" width="378" height="62" rx="13" fill="#205079" stroke="none" stroke-width="2"/>
+<rect x="1638" y="605" width="378" height="17" rx="0" fill="#205079" stroke="none" stroke-width="2"/>
+<text x="1656" y="601" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">状态日志</text>
+<text x="2000" y="600" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">status_log</text>
+<text x="1656" y="659" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="1728" y="659" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="1656" y="699" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="1728" y="699" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">reservation_id</text>
+<text x="1656" y="739" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK?</text>
+<text x="1728" y="739" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">operator_id</text>
+<text x="1656" y="779" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="1728" y="779" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">from_status, to_status</text>
+</g>
+<g id="table-operation_log">
+<rect x="48" y="966" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="48" y="966" width="378" height="62" rx="13" fill="#205079" stroke="none" stroke-width="2"/>
+<rect x="48" y="1011" width="378" height="17" rx="0" fill="#205079" stroke="none" stroke-width="2"/>
+<text x="66" y="1007" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">操作日志</text>
+<text x="410" y="1006" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">operation_log</text>
+<text x="66" y="1065" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="138" y="1065" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="66" y="1105" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK?</text>
+<text x="138" y="1105" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">operator_id</text>
+<text x="66" y="1145" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="138" y="1145" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">action, target_type</text>
+<text x="66" y="1185" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="138" y="1185" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">target_id, created_at</text>
+</g>
+<g id="table-borrow_record">
+<rect x="578" y="966" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="578" y="966" width="378" height="62" rx="13" fill="#086554" stroke="none" stroke-width="2"/>
+<rect x="578" y="1011" width="378" height="17" rx="0" fill="#086554" stroke="none" stroke-width="2"/>
+<text x="596" y="1007" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">借阅记录</text>
+<text x="940" y="1006" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">borrow_record</text>
+<text x="596" y="1065" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="668" y="1065" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="596" y="1105" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK U</text>
+<text x="668" y="1105" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">reservation_id</text>
+<text x="596" y="1145" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="668" y="1145" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">copy_id</text>
+<text x="596" y="1185" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="668" y="1185" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">user_id</text>
+</g>
+<g id="table-incident_record">
+<rect x="1108" y="966" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="1108" y="966" width="378" height="62" rx="13" fill="#205079" stroke="none" stroke-width="2"/>
+<rect x="1108" y="1011" width="378" height="17" rx="0" fill="#205079" stroke="none" stroke-width="2"/>
+<text x="1126" y="1007" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">异常记录</text>
+<text x="1470" y="1006" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">incident_record</text>
+<text x="1126" y="1065" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="1198" y="1065" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="1126" y="1105" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK</text>
+<text x="1198" y="1105" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">reservation_id</text>
+<text x="1126" y="1145" font-family="Consolas,monospace" font-size="21" fill="#205079" font-weight="700" text-anchor="start">FK?</text>
+<text x="1198" y="1145" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">handler_id</text>
+<text x="1126" y="1185" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="1198" y="1185" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">type, status, amount</text>
+</g>
+<g id="table-sys_user">
+<rect x="1638" y="966" width="378" height="240" rx="13" fill="white" stroke="#bbd1ce" stroke-width="2"/>
+<rect x="1638" y="966" width="378" height="62" rx="13" fill="#112f37" stroke="none" stroke-width="2"/>
+<rect x="1638" y="1011" width="378" height="17" rx="0" fill="#112f37" stroke="none" stroke-width="2"/>
+<text x="1656" y="1007" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="26" fill="white" font-weight="700" text-anchor="start">用户</text>
+<text x="2000" y="1006" font-family="Consolas,monospace" font-size="22" fill="white" font-weight="400" text-anchor="end">sys_user</text>
+<text x="1656" y="1065" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">PK</text>
+<text x="1728" y="1065" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">id</text>
+<text x="1656" y="1105" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start">U</text>
+<text x="1728" y="1105" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">username</text>
+<text x="1656" y="1145" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="1728" y="1145" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">role, enabled</text>
+<text x="1656" y="1185" font-family="Consolas,monospace" font-size="21" fill="#086554" font-weight="700" text-anchor="start"></text>
+<text x="1728" y="1185" font-family="Consolas,monospace" font-size="22" fill="#112f37" font-weight="400" text-anchor="start">token_version</text>
+</g>
+<g data-child="course_book.course_id" data-parent="course.id"><title>course_book.course_id → course.id</title>
+<polyline points="426,274 578,274" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="438,261 438,287" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="451,261 451,287" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="578,288 552,274 578,260" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="540" cy="274" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="502" y="244" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">选用</text>
+</g>
+<g data-child="course_book.book_id" data-parent="book.id"><title>course_book.book_id → book.id</title>
+<polyline points="1108,274 956,274" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1096,287 1096,261" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1083,287 1083,261" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="956,260 982,274 956,288" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="994" cy="274" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1032" y="244" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">教材</text>
+</g>
+<g data-child="book.category_id" data-parent="book_category.id"><title>book.category_id → book_category.id</title>
+<polyline points="1638,274 1486,274" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1626,287 1626,261" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1613,287 1613,261" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1486,260 1512,274 1486,288" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1524" cy="274" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1562" y="244" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">所属分类</text>
+</g>
+<g data-child="book_copy.book_id" data-parent="book.id"><title>book_copy.book_id → book.id</title>
+<polyline points="1174,394 1174,476 767,476 767,560" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1187,406 1161,406" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1187,419 1161,419" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="753,560 767,534 781,560" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="767" cy="522" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="969" y="456" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">馆藏实物</text>
+</g>
+<g data-child="reservation.book_id" data-parent="book.id"><title>reservation.book_id → book.id</title>
+<polyline points="1360,394 1360,560" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1373,406 1347,406" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1373,419 1347,419" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1346,560 1360,534 1374,560" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1360" cy="522" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1425" y="483" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">申请书目</text>
+</g>
+<g data-child="reservation.copy_id" data-parent="book_copy.id"><title>reservation.copy_id → book_copy.id</title>
+<polyline points="956,680 1108,680" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="968,667 968,693" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="994" cy="680" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<polyline points="1108,694 1082,680 1108,666" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1070" cy="680" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1032" y="650" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">分配副本</text>
+</g>
+<g data-child="status_log.reservation_id" data-parent="reservation.id"><title>status_log.reservation_id → reservation.id</title>
+<polyline points="1486,680 1638,680" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1498,667 1498,693" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1511,667 1511,693" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1638,694 1612,680 1638,666" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1600" cy="680" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1562" y="650" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">状态变更</text>
+</g>
+<g data-child="borrow_record.copy_id" data-parent="book_copy.id"><title>borrow_record.copy_id → book_copy.id</title>
+<polyline points="665,800 665,966" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="678,812 652,812" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="678,825 652,825" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="651,966 665,940 679,966" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="665" cy="928" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="736" y="892" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">出借实物</text>
+</g>
+<g data-child="borrow_record.reservation_id" data-parent="reservation.id"><title>borrow_record.reservation_id → reservation.id</title>
+<polyline points="1168,800 1168,883 882,883 882,966" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1181,812 1155,812" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1181,825 1155,825" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="869,954 895,954" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="882" cy="928" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1015" y="864" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">产生借阅</text>
+</g>
+<g data-child="incident_record.reservation_id" data-parent="reservation.id"><title>incident_record.reservation_id → reservation.id</title>
+<polyline points="1288,800 1288,966" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1301,812 1275,812" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1301,825 1275,825" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1274,966 1288,940 1302,966" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1288" cy="928" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1221" y="917" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">涉及异常</text>
+</g>
+<g data-child="reservation.user_id" data-parent="sys_user.id"><title>reservation.user_id → sys_user.id</title>
+<polyline points="1728,966 1728,883 1426,883 1426,800" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1715,954 1741,954" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1715,941 1741,941" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1440,800 1426,826 1412,800" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1426" cy="838" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1577" y="864" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">申请人</text>
+</g>
+<g data-child="status_log.operator_id" data-parent="sys_user.id"><title>status_log.operator_id → sys_user.id</title>
+<polyline points="1920,966 1920,800" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1907,954 1933,954" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1920" cy="928" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<polyline points="1934,800 1920,826 1906,800" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1920" cy="838" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1852" y="889" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">操作人</text>
+</g>
+<g data-child="incident_record.handler_id" data-parent="sys_user.id"><title>incident_record.handler_id → sys_user.id</title>
+<polyline points="1638,1086 1486,1086" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1626,1099 1626,1073" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1600" cy="1086" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<polyline points="1486,1072 1512,1086 1486,1100" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1524" cy="1086" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1562" y="1057" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">处理人</text>
+</g>
+<g data-child="borrow_record.user_id" data-parent="sys_user.id"><title>borrow_record.user_id → sys_user.id</title>
+<polyline points="1730,1206 1730,1282 766,1282 766,1206" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1743,1218 1717,1218" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1743,1231 1717,1231" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="780,1206 766,1232 752,1206" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="766" cy="1244" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1250" y="1266" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">借阅人</text>
+</g>
+<g data-child="operation_log.operator_id" data-parent="sys_user.id"><title>operation_log.operator_id → sys_user.id</title>
+<polyline points="1920,1206 1920,1363 236,1363 236,1206" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="1933,1218 1907,1218" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1920" cy="1244" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<polyline points="250,1206 236,1232 222,1206" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="236" cy="1244" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="1078" y="1346" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="500" text-anchor="middle">操作人</text>
+</g>
+<text x="50" y="577" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="27" fill="#086554" font-weight="700" text-anchor="start">图例</text>
+<polyline points="53,619 165,619" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="65,606 65,632" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="78,606 78,632" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<text x="188" y="627" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="23" fill="#112f37" font-weight="400" text-anchor="start">恰好一条</text>
+<polyline points="53,667 165,667" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="65,654 65,680" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="91" cy="667" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="188" y="675" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="23" fill="#112f37" font-weight="400" text-anchor="start">零条或一条</text>
+<polyline points="53,715 165,715" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<polyline points="53,701 79,715 53,729" fill="none" stroke="#486b72" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="91" cy="715" r="9" fill="#f7faf9" stroke="#486b72" stroke-width="3"/>
+<text x="188" y="723" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="23" fill="#112f37" font-weight="400" text-anchor="start">零条或多条</text>
+<text x="52" y="770" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">PK  主键     U  单列唯一</text>
+<text x="52" y="806" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="22" fill="#405e64" font-weight="400" text-anchor="start">FK  外键     FK?  可空外键</text>
+<text x="48" y="1413" font-family="Microsoft YaHei,SimHei,Noto Sans CJK SC,sans-serif" font-size="21" fill="#405e64" font-weight="400" text-anchor="start">表中列出关键字段。连线端点表示该端允许的记录数，完整字段及组合索引见数据库设计。</text>
 </svg>

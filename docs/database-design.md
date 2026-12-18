@@ -2,41 +2,63 @@
 
 **第八组 G08　｜　T20　｜　MySQL 8 · InnoDB · utf8mb4**
 
-数据库把“读者想借哪种书”和“读者拿走哪一册”分开保存。`book` 描述书名和版本，`book_copy` 记录实物及条码。申请时先关联书目，审核通过再关联一册副本，交书时才新增借阅记录。这使撤单不增加借出次数，遗失也不会让库存凭空增加。
+数据库分别记录申请的书目和实际交付的副本。`book` 描述书名和版本，`book_copy` 记录实物及条码。申请时先关联书目，审核通过再关联一册副本，交书时才新增借阅记录。因此，撤销预约不计入借出次数，遗失赔偿结清后也不会增加可借库存。
 
 [建表脚本](../database/schema.sql)　·　[模拟数据](../database/seed.sql)　·　[空库实测元数据](api-test/database-verification.json)　·　[业务状态图](requirements.md)
 
-## 1　实体关系图
+## 1　实体关系设计
 
-![图中展示 11 个实体、15 条外键及其两端的基数](figures/er.png)
+### 1.1　课程选书与图书流通的概念模型
 
-[打开可缩放的矢量 ER 图](figures/er.svg)
+学生按课程选择教材，向图书馆申请某一版书。馆员在审核时分配条码，在现场交付实物时才建立借阅记录。图 1 用矩形表示实体、菱形表示联系，端点的 1、M、N 表示最大关联数量。每个矩形的第二行列出有助于识别业务对象的信息。这里选取与借阅直接相关的七个实体，分类、日志以及课程教材中间表见图 2。
 
-连线两端的数字表示给定另一端的一行时，这一端允许的记录数。例如预约单与借阅记录之间，任意一条借阅记录必须属于一张预约单，一张预约单则对应零条或一条借阅记录。图中只画数据库实际声明的外键，业务层的附加限制另列。
+![图 1　课程、书目、读者、预约单、馆藏副本、借阅记录与异常记录的业务关系](figures/er-concept.png)
 
-### 1.1　关系与基数
+**图 1　教材选用与借阅业务概念 ER 图**　·　[高清大图](figures/er-concept.png)　·　[矢量源图](figures/er-concept.svg)
+
+课程与教材是多对多关系。一门课程可以指定多本教材，一本教材也可以被多门课程共用。落到数据库后，每一次选用都在 `course_book` 保存一行。关联的是书目，同一书目的不同馆藏条码不用重复选课。
+
+图中的读者是 `sys_user` 中具有学生身份的用户。同一位读者可以先后发起多次申请。申请时只须确定书目，馆员审核通过后才有对应副本。图中预约单与借阅记录两端的 1 表示上限。待领取、取消或过期的申请没有借阅记录，实际办理借出才产生一条。
+
+### 1.2　数据库表与外键关系
+
+图 2 采用乌鸦脚表示法，列出建表脚本中的全部 11 张表和 15 条外键。读图时，从一张表中选定一行，看连线另一端的符号。双竖线表示恰好一条，圆圈与竖线表示零条或一条，圆圈与三叉线表示零条或多条。表内 `PK` 表示主键，`U` 表示单列唯一，`FK` 表示外键，`FK?` 表示可空外键。字段详见第 3 节，完整索引见第 4 节。
+
+![图 2　11 张表及 15 条外键的物理 ER 图](figures/er.png)
+
+**图 2　书循数据库物理 ER 图**　·　[高清大图](figures/er.png)　·　[两页 PDF 放大与打印](figures/ER-diagrams.pdf)　·　[矢量源图](figures/er.svg)　·　[在线查看完整 ER 图](https://raw.githubusercontent.com/nierlingg851995493/G08-project/docs-updated/docs/figures/er.png)
+
+> 离线阅读时，请先解压整个项目。双击 [离线图文版](阅读需求分析与数据库设计.html) 即可在浏览器里放大三张图。若编辑器未启用链接，可直接打开 `docs/figures/ER-diagrams.pdf`，第一页是业务概念图，第二页是完整数据库图。也可在浏览器中打开同目录的 `er.png`。
+
+**预约单与副本。** 从一张预约单看向副本，申请时可以没有条码，审核通过后至多指向一册。反过来，同一册可以在不同时间先后出现在多张预约单中。实物归还后，原单仍保留条码，后续读者也可以借到这一册。有效占用的唯一性由第 4.3 节的生成列与唯一索引共同保证。
+
+**预约单与借阅记录。** `borrow_record.reservation_id` 同时具有非空、外键和唯一约束。每条借阅记录都必须指向一张存在的预约单，同一张预约单不能形成第二条借阅记录。外键本身没有要求每张预约单都必须发生借出。
+
+**异常及操作记录。** 同一张预约单可能既有逾期又有遗失，两种异常分别保存。异常尚未处理时处理人可以为空。定时任务释放过期副本时也无需填写人工操作人。操作日志的目标可能是用户、书目或预约单，图中只连接数据库实际声明的操作人外键。
+
+### 1.3　外键字段与基数对照
 
 下表从子表字段出发，引用列均为父表的 `id`。数量按物理约束标注，`0..*` 表示允许零行到多行。
 
 | 子表外键 | 父表 | 每条子记录对应父记录 | 每条父记录对应子记录 | 含义 |
 |---|---|---|---|---|
-| `book.category_id` | `book_category` | 1 | 0..* | 书目归属分类 |
-| `book_copy.book_id` | `book` | 1 | 0..* | 一个版本的不同实体 |
-| `course_book.book_id` | `book` | 1 | 0..* | 教材被多门课程选用 |
-| `course_book.course_id` | `course` | 1 | 0..* | 课程选择教材 |
-| `reservation.book_id` | `book` | 1 | 0..* | 预约的书目 |
-| `reservation.copy_id` | `book_copy` | 0..1 | 0..* | 通过后才有实物，历史单可重复引用 |
-| `reservation.user_id` | `sys_user` | 1 | 0..* | 申请人 |
-| `borrow_record.copy_id` | `book_copy` | 1 | 0..* | 同一册可先后出借多次 |
-| `borrow_record.reservation_id` | `reservation` | 1 | 0..1 | 原单 ID 唯一 |
-| `borrow_record.user_id` | `sys_user` | 1 | 0..* | 实际借阅人 |
-| `incident_record.handler_id` | `sys_user` | 0..1 | 0..* | 结清前允许为空 |
-| `incident_record.reservation_id` | `reservation` | 1 | 0..* | 一张单可有多类异常 |
-| `status_log.operator_id` | `sys_user` | 0..1 | 0..* | 系统任务无需人工账号 |
-| `status_log.reservation_id` | `reservation` | 1 | 0..* | 按单保留多条状态变更 |
-| `operation_log.operator_id` | `sys_user` | 0..1 | 0..* | 关键操作的经办人 |
+| `book.category_id` | `book_category` | 1 | `0..*` | 书目归属分类 |
+| `book_copy.book_id` | `book` | 1 | `0..*` | 一个版本的不同实体 |
+| `course_book.book_id` | `book` | 1 | `0..*` | 教材被多门课程选用 |
+| `course_book.course_id` | `course` | 1 | `0..*` | 课程选择教材 |
+| `reservation.book_id` | `book` | 1 | `0..*` | 预约的书目 |
+| `reservation.copy_id` | `book_copy` | `0..1` | `0..*` | 通过后才有实物，历史单可重复引用 |
+| `reservation.user_id` | `sys_user` | 1 | `0..*` | 申请人 |
+| `borrow_record.copy_id` | `book_copy` | 1 | `0..*` | 同一册可先后出借多次 |
+| `borrow_record.reservation_id` | `reservation` | 1 | `0..1` | 原单 ID 唯一 |
+| `borrow_record.user_id` | `sys_user` | 1 | `0..*` | 实际借阅人 |
+| `incident_record.handler_id` | `sys_user` | `0..1` | `0..*` | 结清前允许为空 |
+| `incident_record.reservation_id` | `reservation` | 1 | `0..*` | 一张单可有多类异常 |
+| `status_log.operator_id` | `sys_user` | `0..1` | `0..*` | 系统任务无需人工账号 |
+| `status_log.reservation_id` | `reservation` | 1 | `0..*` | 按单保留多条状态变更 |
+| `operation_log.operator_id` | `sys_user` | `0..1` | `0..*` | 关键操作的经办人 |
 
-### 1.2　数据库与业务层的分工
+### 1.4　数据库约束与业务校验
 
 - `course_book` 的双列唯一键防止同一课程重复关联同一教材。`CatalogService.link` 校验书目类型，关联中的教材不能直接改成普通图书。
 - `reservation.copy_id` 可以为空。已取消、超时或已归还的单据可能保留历史条码。当前占用关系由 `active_copy` 判定。
@@ -267,7 +289,7 @@
 | `operation_log` | `idx_operation` | `created_at, id` | 按时间和 ID 定位操作记录 |
 | `operation_log` | `operator_id` | `operator_id` | 支持关联 `sys_user.id` 的外键检查和连接查询 |
 
-### 4.3　生成列为什么能保留历史
+### 4.3　有效业务唯一约束与历史记录保留
 
 | 预约状态 | active_book | active_copy |
 |---|---|---|
@@ -277,7 +299,7 @@
 
 两列由 MySQL 通过 `CASE WHEN` 计算并存储，应用不直接写入。唯一索引允许多行带 NULL 的键。当一张单归还后，原来的 `book_id` 与 `copy_id` 仍可用于追溯，两个有效占用列却变为空，所以同一学生可以再次预约该书目。对于遗失单，归档会解除唯一占用限制，但副本状态仍为 LOST，分配查询只选择 AVAILABLE。
 
-### 4.4　查询与写入如何使用这些约束
+### 4.4　查询与写入中的约束应用
 
 1. **分配最后一册。** 审核时先锁预约、读者和书目，再以 `FOR UPDATE SKIP LOCKED` 选择一册可借书。更新副本同时核对旧状态和受影响行数，唯一索引再限制重复占用。
 2. **处理多表写入。** 现场借出时，副本更新、借阅记录插入、预约状态更新、两类日志写入在同一事务内完成。事务回滚测试在写状态日志时模拟故障。
